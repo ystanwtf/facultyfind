@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#72aaf2">
+    <title>FacultyFind | Teacher dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="teacher-dashboard-body">
+    <main class="teacher-dashboard">
+      <header class="teacher-header">
+        <div class="teacher-brand-row">
+          <div class="teacher-brand"><img src="images/facultyfind-logo.png" alt="FacultyFind"></div>
+          <a class="notification-button" href="#request-card" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          </a>
+        </div>
+        <h1 data-user-greeting>Good Morning!</h1>
+        <p>Manage your availability and schedule.</p>
+      </header>
+
+      <section class="teacher-panel availability-panel" aria-labelledby="availability-heading">
+        <h2 id="availability-heading">Your current availability</h2>
+        <span class="availability-pill" id="teacher-availability">Available</span>
+        <p class="availability-until" id="availability-until">Active until 11:00 AM</p>
+        <div class="availability-actions">
+          <button type="button" id="unavailable-button">Unavailable</button>
+          <button type="button" id="update-availability">Update Availability</button>
+        </div>
+      </section>
+
+      <section class="teacher-panel classes-panel" aria-labelledby="classes-heading">
+        <div class="panel-title-row">
+          <h2 id="classes-heading">Today's classes</h2>
+          <a class="calendar-icon-link" href="#calendar-heading" aria-label="Open calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+          </a>
+        </div>
+        <div class="schedule-row">
+          <time>9:00 AM</time>
+          <div><h3>Sample Class</h3><p>Room 204 · BSCS-3B</p><small>Ends at 10:30 AM</small></div>
+        </div>
+        <div class="schedule-row">
+          <time>1:00 PM</time>
+          <div><h3>Sample Class</h3><p>Room 105 · BSCS-2A</p><small>Ends at 2:30 PM</small></div>
+        </div>
+      </section>
+
+      <section class="teacher-panel request-panel" aria-labelledby="requests-heading" id="request-card">
+        <div class="request-title-row">
+          <div><h2 id="requests-heading">Incoming poke requests</h2><p>Student A · Academic consultation</p></div>
+          <span class="new-request-count">2 new</span>
+        </div>
+        <div class="request-actions">
+          <button type="button" class="confirm-request" data-request-action="Confirmed">Confirm</button>
+          <button type="button" class="decline-request" data-request-action="Declined">Decline</button>
+        </div>
+        <p class="request-footnote" id="request-status">Student names and requests shown here are illustrative.</p>
+      </section>
+
+      <section class="teacher-panel calendar-panel" aria-labelledby="calendar-heading">
+        <div class="calendar-title-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+          <h2 id="calendar-heading">My calendar</h2>
+          <a href="#calendar-heading" aria-label="Manage calendar">›</a>
+        </div>
+        <p>Manage classes, meetings, seminars, approved leave, official travel, and other recorded commitments.</p>
+        <a class="manage-calendar-button" href="#calendar-heading">Manage Calendar</a>
+      </section>
+
+      <nav class="bottom-nav teacher-bottom-nav" aria-label="Main navigation">
+        <a href="teacher-dashboard.html" class="nav-item active" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg></a>
+        <a href="#calendar-heading" class="nav-item" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></a>
+        <a href="#request-card" class="nav-item" aria-label="Requests"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/></svg></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8z"/></svg></a>
+      </nav>
+      <p id="status" class="status teacher-status" role="status"></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      const availability = document.querySelector("#teacher-availability");
+      const availabilityUntil = document.querySelector("#availability-until");
+      document.querySelector("#unavailable-button").addEventListener("click", () => {
+        availability.textContent = "Unavailable";
+        availability.classList.add("is-unavailable");
+        availabilityUntil.textContent = "Your availability is paused";
+      });
+      document.querySelector("#update-availability").addEventListener("click", () => {
+        availability.textContent = "Available";
+        availability.classList.remove("is-unavailable");
+        availabilityUntil.textContent = "Active until 11:00 AM";
+      });
+      document.querySelectorAll("[data-request-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelector("#request-status").textContent =
+            `Request ${button.dataset.requestAction.toLowerCase()}.`;
+          document.querySelector("#request-card").classList.add("request-responded");
+        });
+      });
+    </script>
+  </body>
+</html>
+

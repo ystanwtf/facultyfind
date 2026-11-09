@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  color: #09245d;
+  background: linear-gradient(145deg, #0b3f9b, #eaf2ff 55%, #ffc928);
+}
+
+.card {
+  width: min(100%, 390px);
+  padding: 28px 24px;
+  border: 1px solid #d7e1f1;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 50px rgba(4, 28, 78, 0.2);
+}
+
+.brand {
+  margin: 0 0 36px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #09245d;
+}
+
+.brand span {
+  color: #f2b900;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.choice,
+.primary,
+.back {
+  font: inherit;
+  cursor: pointer;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 17px;
+  border: 1px solid #9aafd0;
+  border-radius: 14px;
+  background: white;
+  color: #09245d;
+  text-align: left;
+  font-weight: 700;
+}
+
+.choice:hover {
+  border-color: #174da3;
+  background: #f2f6ff;
+}
+
+label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #9aafd0;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #ffc928, #092d78);
+  color: white;
+  font-weight: 700;
+}
+
+.back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #174da3;
+}
+
+#message {
+  min-height: 24px;
+}

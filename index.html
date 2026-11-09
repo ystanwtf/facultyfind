@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#fff">
+    <title>
+      FacultyFind | Welcome
+    </title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="welcome-body">
+    <main class="phone welcome-screen">
+      <div class="corner corner-top">
+      </div>
+      <div class="corner corner-bottom">
+      </div>
+      <div class="dot-grid dots-top">
+      </div>
+      <div class="dot-grid dots-bottom">
+      </div>
+      <div class="welcome-content">
+        <a class="logo" href="index.html">
+          <img class="brand-logo" src="images/facultyfind-logo.png" alt="FacultyFind — Find, Check, Connect">
+        </a>
+        <h1>
+          Welcome to FacultyFind!
+        </h1>
+        <p class="intro">
+          Choose your account type to continue
+        </p>
+        <a class="role-button" href="signin.html?role=student">
+          <span class="role-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="m4 18 20-10 20 10-20 10L4 18Z"/>
+              <path d="M12 23v9c7 6 17 6 24 0v-9M44 19v12"/>
+            </svg>
+          </span>
+          <strong>
+            Student
+          </strong>
+          <span class="arrow">
+            →
+          </span>
+        </a>
+        <a class="role-button" href="signin.html?role=teacher">
+          <span class="role-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M8 9h32v22H8zM4 38h40M15 31v7m18-7v7"/>
+              <circle cx="24" cy="18" r="4"/>
+              <path d="M16 27c1-5 15-5 16 0"/>
+            </svg>
+          </span>
+          <strong>
+            Teacher
+          </strong>
+          <span class="arrow">
+            →
+          </span>
+        </a>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script src="js/supabase.js">
+    </script>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>
