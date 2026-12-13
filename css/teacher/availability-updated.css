@@ -1,0 +1,13 @@
+/* Availability updated confirmation */
+.success-hero { text-align: center; display: grid; justify-items: center; gap: 8px; margin: 16px 0 34px; }
+.success-icon { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--green); color: var(--green); display: grid; place-items: center; }
+.success-icon svg { width: 30px; height: 30px; }
+.success-title { font: 700 20px var(--font-head); margin: 18px 0 0; }
+.success-hero .small { margin: 0; font-size: 13px; }
+
+.summary-card { padding: 18px 16px; }
+.summary-card .card-title { padding-left: 4px; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 10px 18px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.summary-label { font: 500 15px var(--font-body); margin: 14px 0 4px; }
+.summary-value { margin: 0 0 0 6px; font-size: 13px; }
+.note-card { margin-bottom: 16px; }

@@ -1,0 +1,27 @@
+/* Teacher dashboard */
+.page-title { font-size: 21px; }
+.bell { position: relative; margin-top: 10px; }
+.bell svg { width: 26px; height: 26px; }
+.bell-dot { position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); border: 2px solid #fff; }
+
+.availability-card { padding: 16px 12px 12px; }
+.availability-summary { display: grid; justify-items: start; gap: 6px; padding: 0 8px 10px; }
+.availability-summary p { margin: 0; }
+
+.class-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.class-item { display: grid; grid-template-columns: 68px 1fr; gap: 6px; font-size: 13.5px; }
+.class-item .time { font-weight: 500; }
+.class-item .subject { font-weight: 500; }
+.class-item .meta { font-size: 11px; line-height: 1.35; padding-left: 0; }
+.class-item .badge { margin-top: 4px; font-size: 10px; padding: 1px 8px; }
+
+.count-pill { background: rgba(255, 255, 255, 0.85); border-radius: var(--radius-pill); padding: 3px 9px; font-size: 12px; }
+.request-preview-meta { font-size: 12px; margin: 8px 0 12px; }
+.request-preview-actions { display: flex; gap: 10px; }
+.request-preview-actions .btn { height: 42px; }
+.request-preview-foot { font-size: 11px; margin: 10px 0 0; display: block; text-align: center; text-decoration: underline; }
+
+.calendar-link-title { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.calendar-link-title svg { width: 30px; height: 30px; }
+.calendar-copy { margin: 10px 0 12px; line-height: 1.35; }
+.availability-card .btn { font-size: 14px; padding: 0 10px; white-space: nowrap; }

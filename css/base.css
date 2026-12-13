@@ -1,0 +1,141 @@
+/* FacultyFind reset and design tokens. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Montserrat:wght@400;500;600&family=Poppins:wght@700&display=swap");
+
+:root {
+  --navy: #071f5b;
+  --blue: #174da3;
+  --gold: #f5bf19;
+  --muted: #64718a;
+  --line: #9eb1cf;
+  --phone: 390px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  font-family: "DM Sans",Arial,sans-serif;
+  color: var(--navy);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Mobile: the student, auth and admin screens are fixed 402x874 design
+   canvases. Scale the canvas to the real device viewport so the page itself
+   never scrolls and the bottom navigation is never cut off. */
+@media (max-width: 600px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  body > main:not(:has(> .screen)) {
+    width: 402px !important;
+    height: 874px !important;
+    min-height: 874px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    justify-self: start !important;
+    align-self: start !important;
+    transform: scale(calc(100vw / 402px), calc(100dvh / 874px));
+    transform-origin: top left;
+  }
+}
+
+/* Student screens use the same dock geometry as the teacher shell:
+   the navigation must sit at the same place on every screen. */
+body > main .bottom-nav {
+  position: absolute !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: 18px !important;
+  left: 14px !important;
+  width: auto !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  margin: 0 !important;
+  padding: 0 7px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  border-radius: 22px !important;
+}
+
+body > main .bottom-nav .nav-item {
+  flex: 0 0 auto !important;
+  width: 62px !important;
+  height: 46px !important;
+  transform: none !important;
+}
+
+body > main .bottom-nav .nav-item.active::before {
+  width: 62px !important;
+  height: 46px !important;
+  border-radius: 23px !important;
+}
+
+/* The admin dock uses its own class; keep it on the same teacher geometry. */
+body > main .admin-bottom-nav {
+  position: absolute !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: 18px !important;
+  left: 14px !important;
+  width: auto !important;
+  height: 62px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  border-radius: 22px !important;
+}
+
+body > main .admin-bottom-nav a,
+body > main .admin-bottom-nav button,
+body > main .admin-bottom-nav .selected {
+  position: static !important;
+  flex: 0 0 auto !important;
+  width: 62px !important;
+  height: 46px !important;
+  border-radius: 23px !important;
+}
+
+/* Admin Settings > System Preferences > Reduce motion.
+   The explicit attribute wins over the operating-system preference so the
+   switch can turn motion back on for this browser; with no saved value the
+   operating-system preference still applies. */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion]) *,
+  html:not([data-reduce-motion]) *::before,
+  html:not([data-reduce-motion]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

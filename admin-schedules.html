@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Teacher Schedule Management</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-schedules.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-schedules-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <h1 class="admin-schedule-title">
+        <a class="admin-schedule-back" href="admin-dashboard.html" aria-label="Back to dashboard">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m5-6-5 6 5 6"/></svg>
+        </a>
+        <span>Teacher Schedule Management</span>
+      </h1>
+      <p class="admin-schedule-subtitle">Add, edit, and manage administrator-created faculty class schedules.</p>
+
+      <section class="admin-schedule-overview" aria-label="Schedule overview">
+        <div class="admin-schedule-stat"><strong id="schedule-total">—</strong><span>Total Schedules</span></div>
+        <div class="admin-schedule-stat"><strong id="schedule-faculty">—</strong><span>Faculty</span></div>
+        <div class="admin-schedule-stat"><strong id="schedule-hours">—</strong><span>Weekly Hours</span></div>
+      </section>
+
+      <label class="admin-schedule-search">
+        <span class="visually-hidden">Search schedules</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m15.9 15.9 5.1 5.1"/></svg>
+        <input id="schedule-search" type="search" placeholder="Search faculty, subject, section, or room..." autocomplete="off">
+      </label>
+
+      <div class="admin-schedule-day-filter" id="schedule-day-filter" role="group" aria-label="Filter by teaching day"></div>
+
+      <div class="admin-schedule-list-head">
+        <h2>Weekly Schedules</h2>
+        <a class="admin-schedule-add" href="admin-add-schedule.html">+ Add Schedule</a>
+      </div>
+
+      <section class="admin-schedule-list" id="schedule-list" aria-live="polite" aria-label="Administrator class schedules">
+        <p class="admin-schedule-empty">Loading schedules…</p>
+      </section>
+
+      <p class="admin-schedule-toast" id="schedule-toast" role="status" hidden></p>
+
+      <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const list = document.querySelector("#schedule-list");
+        const search = document.querySelector("#schedule-search");
+        const dayFilter = document.querySelector("#schedule-day-filter");
+        const toast = document.querySelector("#schedule-toast");
+        const totals = {
+          total: document.querySelector("#schedule-total"),
+          faculty: document.querySelector("#schedule-faculty"),
+          hours: document.querySelector("#schedule-hours"),
+        };
+        const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let schedules = [];
+        let faculty = [];
+        let selectedDay = "all";
+
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+          })[character]);
+
+        const minutesOf = (value) => {
+          const [hours, minutes] = String(value || "").split(":").map(Number);
+          return (hours || 0) * 60 + (minutes || 0);
+        };
+
+        const formatTime = (value) => {
+          const [hourValue, minuteValue] = String(value || "").split(":").map(Number);
+          if (!Number.isFinite(hourValue)) return "";
+          const suffix = hourValue >= 12 ? "PM" : "AM";
+          const hour = hourValue % 12 || 12;
+          return `${hour}:${String(minuteValue || 0).padStart(2, "0")} ${suffix}`;
+        };
+
+        const formatHours = (totalMinutes) => {
+          const hours = Math.round((totalMinutes / 60) * 10) / 10;
+          return `${hours} hr${hours === 1 ? "" : "s"}`;
+        };
+
+        const initials = (name) => String(name || "F")
+          .split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+
+        const renderDays = () => {
+          const options = [{ value: "all", label: "All" }, ...dayNames.map((name, value) => ({ value: String(value), label: name.slice(0, 3) }))];
+          dayFilter.innerHTML = options.map((option) => `
+            <button class="admin-schedule-day-chip" type="button" data-day="${option.value}" aria-pressed="${selectedDay === option.value}">${option.label}</button>
+          `).join("");
+        };
+
+        const card = (row) => {
+          const teacher = faculty.find((member) => member.id === row.faculty_id) || {};
+          const name = teacher.full_name || "Faculty member";
+          const code = teacher.faculty_code || "";
+          const section = String(row.section || "").trim();
+          const room = String(row.room || "").trim();
+          const meta = [
+            section ? `Section ${section}` : "",
+            room ? (/^room\b/i.test(room) ? room : `Room ${room}`) : "",
+          ].filter(Boolean).join(" · ");
+          return `
+            <a class="admin-schedule-card" href="admin-edit-schedule.html?id=${encodeURIComponent(row.id)}">
+              <span class="admin-schedule-card-main">
+                <strong>${escapeHtml(row.subject || "Class")}</strong>
+                <span>${escapeHtml(name)}${code ? ` · ${escapeHtml(code)}` : ""}</span>
+                ${meta ? `<small>${escapeHtml(meta)}</small>` : ""}
+              </span>
+              <span class="admin-schedule-card-time">
+                <strong>${escapeHtml(dayNames[Number(row.day_of_week)] || "")}</strong>
+                <span>${escapeHtml(formatTime(row.start_time))} – ${escapeHtml(formatTime(row.end_time))}</span>
+              </span>
+              <svg class="admin-schedule-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>`;
+        };
+
+        const facultyCard = (member) => {
+          const name = member.full_name || member.email || "Faculty member";
+          const detail = [
+            member.faculty_code || "",
+            member.department || "",
+            member.position || "",
+          ].filter(Boolean).join(" · ");
+          return `
+            <a class="admin-schedule-faculty-card" href="admin-add-schedule.html?faculty=${encodeURIComponent(member.id)}">
+              <span class="admin-schedule-faculty-avatar" aria-hidden="true">${escapeHtml(initials(name))}</span>
+              <span class="admin-schedule-faculty-copy">
+                <strong>${escapeHtml(name)}</strong>
+                <small>${escapeHtml(detail || "Faculty account")}</small>
+              </span>
+              <span class="admin-schedule-faculty-action">+ Schedule</span>
+            </a>`;
+        };
+
+        const render = () => {
+          const query = search.value.trim().toLowerCase();
+          const rows = schedules.filter((row) => {
+            const teacher = faculty.find((member) => member.id === row.faculty_id) || {};
+            const haystack = `${row.subject || ""} ${row.section || ""} ${row.room || ""} ${teacher.full_name || ""} ${teacher.faculty_code || ""}`.toLowerCase();
+            return (selectedDay === "all" || String(row.day_of_week) === selectedDay)
+              && haystack.includes(query);
+          });
+          const facultyMatches = query
+            ? faculty.filter((member) => {
+              const haystack = `${member.full_name || ""} ${member.email || ""} ${member.faculty_code || ""} ${member.department || ""} ${member.position || ""}`.toLowerCase();
+              return haystack.includes(query);
+            })
+            : [];
+
+          if (!schedules.length && !facultyMatches.length) {
+            list.innerHTML = '<p class="admin-schedule-empty">No administrator-added schedules yet. Use “+ Add Schedule” to create the first one.</p>';
+            return;
+          }
+
+          const parts = [];
+          if (facultyMatches.length) {
+            parts.push('<h3 class="admin-schedule-group-label">Faculty</h3>');
+            parts.push(...facultyMatches.map(facultyCard));
+          }
+          if (rows.length) {
+            if (facultyMatches.length) parts.push('<h3 class="admin-schedule-group-label">Schedules</h3>');
+            parts.push(...rows.map(card));
+          }
+          if (!parts.length) {
+            list.innerHTML = '<p class="admin-schedule-empty">No faculty or schedules match this search or day filter.</p>';
+            return;
+          }
+          list.innerHTML = parts.join("");
+        };
+
+        const renderTotals = () => {
+          const totalMinutes = schedules.reduce((sum, row) =>
+            sum + Math.max(0, minutesOf(row.end_time) - minutesOf(row.start_time)), 0);
+          totals.total.textContent = String(schedules.length);
+          totals.faculty.textContent = String(new Set(schedules.map((row) => row.faculty_id)).size);
+          totals.hours.textContent = formatHours(totalMinutes);
+        };
+
+        dayFilter.addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-day]");
+          if (!button) return;
+          selectedDay = button.dataset.day;
+          dayFilter.querySelectorAll("button").forEach((chip) => {
+            chip.setAttribute("aria-pressed", String(chip.dataset.day === selectedDay));
+          });
+          render();
+        });
+        search.addEventListener("input", render);
+
+        const showToast = () => {
+          const params = new URLSearchParams(location.search);
+          if (params.get("saved")) {
+            toast.textContent = "Schedule saved.";
+          } else if (params.get("deleted")) {
+            toast.textContent = "Schedule removed.";
+          }
+          if (!toast.textContent) return;
+          toast.hidden = false;
+          history.replaceState(null, "", location.pathname);
+          setTimeout(() => { toast.hidden = true; }, 3200);
+        };
+
+        renderDays();
+        showToast();
+
+        try {
+          const client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) { location.replace("admin-login.html"); return; }
+
+          const { data, error } = await client.functions.invoke("admin-users", {
+            body: { action: "list_schedules" },
+          });
+          if (error) throw error;
+          schedules = data?.schedules || [];
+          faculty = data?.faculty || [];
+          renderTotals();
+          render();
+        } catch (error) {
+          console.error(error);
+          list.innerHTML = `<p class="admin-schedule-empty">${escapeHtml(
+            error.name === "FunctionsFetchError"
+              ? "Can't reach Supabase. Check your connection and make sure the admin-users function is deployed."
+              : error.message || "Could not load schedules.",
+          )}</p>`;
+          totals.total.textContent = "0";
+          totals.faculty.textContent = "0";
+          totals.hours.textContent = "0 hrs";
+        }
+      })();
+    </script>
+  </body>
+</html>

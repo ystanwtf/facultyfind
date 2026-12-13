@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Security &amp; Access</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-settings.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-security-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <a class="admin-settings-back" href="admin-settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        <span>Settings</span>
+      </a>
+
+      <h1>Security &amp; Access</h1>
+      <p class="admin-settings-subtitle">Manage your account security and access settings.</p>
+
+      <section class="admin-security-status-card" aria-labelledby="admin-security-status-title">
+        <span class="admin-security-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 7.7 7 9 4-1.3 7-4.4 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <h2 id="admin-security-status-title">Account Security</h2>
+          <p>Your account security settings are active.</p>
+        </div>
+        <span class="admin-settings-badge">Protected</span>
+      </section>
+
+      <form class="admin-security-form" id="admin-security-form" novalidate>
+        <label class="admin-settings-field">
+          <span>Current Password</span>
+          <span class="admin-security-input">
+            <input name="current_password" type="password" autocomplete="current-password" placeholder="Enter current password" required>
+            <button class="admin-security-eye" type="button" data-password-toggle="current_password" aria-label="Show current password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="admin-settings-field">
+          <span>New Password</span>
+          <span class="admin-security-input">
+            <input name="new_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Enter new password" required>
+            <button class="admin-security-eye" type="button" data-password-toggle="new_password" aria-label="Show new password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="admin-settings-field">
+          <span>Confirm New Password</span>
+          <span class="admin-security-input">
+            <input name="confirm_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Confirm new password" required>
+            <button class="admin-security-eye" type="button" data-password-toggle="confirm_password" aria-label="Show confirm password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </button>
+          </span>
+        </label>
+        <p class="admin-security-hint">Password must meet the system's security requirements.</p>
+        <p class="admin-security-status" id="admin-security-status" role="status" aria-live="polite"></p>
+        <button class="admin-security-update" type="submit">Update Password</button>
+      </form>
+
+      <section class="admin-security-info-card" aria-label="Account security details">
+        <dl>
+          <div>
+            <dt>Two-Factor Authentication</dt>
+            <dd><span class="admin-settings-badge is-muted">Not enabled</span></dd>
+          </div>
+          <div>
+            <dt>Security &amp; Access</dt>
+            <dd id="admin-security-updated" title="Last account update">—</dd>
+          </div>
+          <div>
+            <dt>Account Status</dt>
+            <dd><span class="admin-settings-badge">Active</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <p class="admin-security-signout-status" id="admin-signout-status" role="status" aria-live="polite"></p>
+      <button class="admin-security-signout" id="admin-signout-others" type="button">Sign Out Other Session</button>
+
+      <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger selected" aria-current="page" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/app.js?v=20261126d"></script>
+    <script>
+      (() => {
+        const client = getSupabaseClient();
+        const form = document.querySelector("#admin-security-form");
+        const status = document.querySelector("#admin-security-status");
+        const updated = document.querySelector("#admin-security-updated");
+        const signoutButton = document.querySelector("#admin-signout-others");
+        const signoutStatus = document.querySelector("#admin-signout-status");
+        const submit = form.querySelector("[type=submit]");
+        const inputs = [...form.querySelectorAll("input")];
+        const toggles = [...form.querySelectorAll("[data-password-toggle]")];
+        let busy = false;
+
+        const setStatus = (element, message, success = false) => {
+          element.textContent = message;
+          element.classList.toggle("is-success", success);
+        };
+
+        const formatDate = (value) => {
+          if (!value) return "—";
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) return "—";
+          return date.toLocaleDateString([], { month: "long", day: "numeric", year: "numeric" });
+        };
+
+        const setBusy = (value) => {
+          busy = value;
+          inputs.forEach((input) => { input.disabled = value; });
+          toggles.forEach((button) => { button.disabled = value; });
+          submit.disabled = value;
+          signoutButton.disabled = value;
+        };
+
+        const resetToggles = () => {
+          toggles.forEach((button) => {
+            const input = form.elements.namedItem(button.dataset.passwordToggle);
+            if (input) input.type = "password";
+            button.classList.remove("is-visible");
+            button.setAttribute("aria-pressed", "false");
+            const label = button.dataset.passwordToggle === "current_password"
+              ? "current password"
+              : button.dataset.passwordToggle === "confirm_password"
+                ? "confirm password"
+                : "new password";
+            button.setAttribute("aria-label", `Show ${label}`);
+          });
+        };
+
+        toggles.forEach((button) => {
+          button.addEventListener("click", () => {
+            const input = form.elements.namedItem(button.dataset.passwordToggle);
+            if (!input) return;
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            button.classList.toggle("is-visible", show);
+            button.setAttribute("aria-pressed", String(show));
+            const label = button.dataset.passwordToggle === "current_password"
+              ? "current password"
+              : button.dataset.passwordToggle === "confirm_password"
+                ? "confirm password"
+                : "new password";
+            button.setAttribute("aria-label", `${show ? "Hide" : "Show"} ${label}`);
+            input.focus({ preventScroll: true });
+          });
+        });
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (busy) return;
+          const currentPassword = form.elements.namedItem("current_password").value;
+          const newPassword = form.elements.namedItem("new_password").value;
+          const confirmPassword = form.elements.namedItem("confirm_password").value;
+
+          if (!currentPassword) {
+            setStatus(status, "Enter your current password.");
+            form.elements.namedItem("current_password").focus();
+            return;
+          }
+          if (newPassword.length < 8) {
+            setStatus(status, "Use at least 8 characters for the new password.");
+            form.elements.namedItem("new_password").focus();
+            return;
+          }
+          if (newPassword === currentPassword) {
+            setStatus(status, "Choose a new password that is different from the current one.");
+            form.elements.namedItem("new_password").focus();
+            return;
+          }
+          if (newPassword !== confirmPassword) {
+            setStatus(status, "New passwords do not match.");
+            form.elements.namedItem("confirm_password").focus();
+            return;
+          }
+
+          setBusy(true);
+          setStatus(status, "Updating password…");
+          try {
+            const { data: sessionData, error: sessionError } = await client.auth.getSession();
+            if (sessionError) throw sessionError;
+            const email = sessionData.session?.user?.email;
+            if (!email) {
+              location.replace("admin-login.html");
+              return;
+            }
+
+            const { error: verifyError } = await client.auth.signInWithPassword({
+              email,
+              password: currentPassword,
+            });
+            if (verifyError) {
+              throw new Error(
+                verifyError.code === "invalid_credentials" || /invalid login credentials/i.test(verifyError.message)
+                  ? "Current password is incorrect."
+                  : verifyError.message || "Could not verify your current password."
+              );
+            }
+
+            const { data: updateData, error: updateError } = await client.auth.updateUser({ password: newPassword });
+            if (updateError) throw updateError;
+
+            updated.textContent = formatDate(updateData.user?.updated_at);
+            setStatus(status, "Password updated successfully.", true);
+            form.reset();
+            resetToggles();
+            window.facultyFindSettings?.activity.add("Administrator password updated");
+            form.elements.namedItem("current_password").focus();
+          } catch (error) {
+            setStatus(status, error.message || "Could not update the password.");
+            form.elements.namedItem("current_password").focus();
+          } finally {
+            setBusy(false);
+          }
+        });
+
+        signoutButton.addEventListener("click", async () => {
+          signoutButton.disabled = true;
+          setStatus(signoutStatus, "Signing out other sessions…");
+          try {
+            const { error } = await client.auth.signOut({ scope: "others" });
+            if (error) throw error;
+            setStatus(signoutStatus, "Other sessions have been signed out.", true);
+            window.facultyFindSettings?.activity.add("Signed out other sessions");
+          } catch (error) {
+            setStatus(signoutStatus, error.message || "Could not sign out other sessions.");
+          } finally {
+            signoutButton.disabled = false;
+          }
+        });
+
+        (async () => {
+          try {
+            const { data, error } = await client.auth.getSession();
+            if (error) throw error;
+            if (!data.session) {
+              location.replace("admin-login.html");
+              return;
+            }
+            updated.textContent = formatDate(data.session.user.updated_at);
+          } catch (error) {
+            setStatus(status, error.message || "Could not load your account security details.");
+          }
+        })();
+      })();
+    </script>
+  </body>
+</html>

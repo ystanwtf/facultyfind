@@ -3,65 +3,287 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#72aaf2">
+    <meta name="theme-color" content="#9bc6f5">
     <title>FacultyFind | Search</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/faculty-search.css">
   </head>
-  <body class="subpage-body">
-    <main class="subpage-frame">
-      <header class="subpage-header">
-        <div class="subpage-brand"><img src="images/facultyfind-logo.png" alt="FacultyFind"></div>
-        <h1>Find faculty</h1>
-        <p>Search the STCS faculty directory.</p>
-      </header>
-      <section class="subpage-panel search-panel">
-        <label class="subpage-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg>
-          <input id="faculty-search-input" type="search" placeholder="Search faculty by name..." aria-label="Search faculty by name">
-        </label>
-        <label class="subpage-select-label" for="faculty-department">Department</label>
-        <select id="faculty-department" class="subpage-select">
-          <option value="all">All STCS departments</option>
-          <option value="computer-science">Computer Science</option>
-          <option value="information-systems">Information Systems</option>
-          <option value="industrial-technology">Industrial Technology</option>
-        </select>
-        <article class="subpage-result" data-name="Faculty Teacher" data-department="computer-science">
-          <div class="subpage-avatar" aria-hidden="true">FT</div>
-          <div class="subpage-result-copy">
-            <h2>Faculty Teacher</h2>
-            <p>School of Technology and Computer Studies</p>
-            <span class="availability-pill">Available</span>
-          </div>
-          <a href="faculty-details.html" aria-label="View Faculty Teacher details">›</a>
-          <a class="subpage-action" href="faculty-details.html">View Faculty Details</a>
+  <body class="faculty-search-body">
+    <main class="faculty-search-screen">
+      <div class="search-wallpaper" aria-hidden="true"></div>
+
+      <section class="search-underlay" aria-hidden="true">
+        <h2>Faculty Availability</h2>
+        <article class="underlay-faculty">
+          <span class="underlay-avatar faculty-avatar">
+            <img class="underlay-avatar-bg" src="images/figma/faculty-avatar-bg.svg" alt="">
+            <img class="underlay-avatar-icon" src="images/figma/teacher-profile.svg" alt="">
+          </span>
+          <span class="underlay-faculty-copy"><strong>Faculty Teacher</strong><small>Department / Faculty role</small></span>
+          <span class="underlay-available">Available</span>
+          <span class="underlay-chevron"><img src="images/figma/arrow-down.svg" alt=""></span>
+          <p>Availability confirmed by faculty member.</p>
+          <a>View Faculty Details</a>
         </article>
-        <p class="subpage-empty" id="search-empty" hidden>No faculty match your search.</p>
+        <article class="underlay-class">
+          <span class="underlay-avatar class-avatar">
+            <img class="underlay-avatar-bg" src="images/figma/class-avatar-bg.svg" alt="">
+            <img class="underlay-presentation" src="images/figma/presentation.svg" alt="">
+          </span><span class="underlay-class-copy"><strong>Faculty Teacher</strong><small>Department / Faculty role</small></span>
+          <span class="underlay-in-class">In class</span>
+          <img class="underlay-divider" src="images/figma/line.svg" alt="">
+          <p class="underlay-room"><img src="images/figma/location.svg" alt="">Room 204</p>
+          <small class="underlay-section">Section: BSCS-3B</small>
+          <p class="underlay-class-end">Class ends at 10:30 AM</p>
+        </article>
+        <article class="underlay-requests"><img src="images/figma/requests.svg" alt=""><strong>My poke requests</strong><small>Track Pending, Confirmed, and Declined requests.</small><img class="underlay-request-arrow" src="images/figma/arrow-left.svg" alt=""></article>
       </section>
-      <nav class="bottom-nav subpage-nav" aria-label="Main navigation">
-        <a href="student-dashboard.html" class="nav-item" data-nav-route="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg></a>
-        <a href="faculty-search.html" class="nav-item active" aria-label="Search faculty" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></a>
-        <a href="student-dashboard.html#availability-title" class="nav-item" data-nav-route="calendar" aria-label="Availability"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></a>
-        <a href="student-dashboard.html#student-requests" class="nav-item" data-nav-route="requests" aria-label="Requests"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/></svg></a>
-        <a href="profile.html" class="nav-item" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8z"/></svg></a>
+
+      <div class="search-glass" aria-hidden="true"></div>
+
+      <header class="search-header">
+        <div class="search-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+        <p class="search-tagline">Find your faculty, without the wait.</p>
+        <h1 data-user-greeting>Good Morning!</h1>
+        <a class="search-notification" href="notifications.html" aria-label="Notifications">
+          <img src="images/figma/notification.svg" alt="">
+        </a>
+      </header>
+
+      <section class="search-controls" aria-label="Search faculty">
+        <label class="faculty-search-field">
+          <img src="images/figma/search-field.svg" alt="">
+          <input id="faculty-search-input" type="search" placeholder="Search faculty by name..." aria-label="Search by faculty name">
+        </label>
+        <button class="department-trigger" id="department-trigger" type="button" aria-expanded="false" aria-controls="department-menu">
+          <span id="department-value">All Program</span>
+          <img src="images/figma/arrow-down.svg" alt="">
+        </button>
+        <div class="department-menu" id="department-menu" hidden>
+          <label class="department-search-field">
+            <img src="images/figma/search-field.svg" alt="">
+            <input id="department-search-input" type="search" placeholder="Search Department..." aria-label="Search department">
+          </label>
+          <div class="department-options" id="department-options">
+            <button type="button" data-department="all">All Programs <span>›</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-empty-state" id="search-empty-state" aria-live="polite">
+        <h2 id="search-state-title">Search Faculty</h2>
+        <p id="search-state-copy">Search for a faculty member by name</p>
+      </section>
+
+      <section class="search-results" id="search-results" aria-live="polite" hidden></section>
+
+      <nav class="bottom-nav search-bottom-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item active" aria-label="Search faculty" aria-current="page"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item" aria-label="Availability"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item" aria-label="Notifications"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><img src="images/figma/profile.svg" alt=""></a>
       </nav>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/app.js"></script>
     <script>
-      const searchInput = document.querySelector("#faculty-search-input");
-      const departmentSelect = document.querySelector("#faculty-department");
-      const resultCard = document.querySelector(".subpage-result");
-      const noResults = document.querySelector("#search-empty");
-      function filterDirectory() {
-        const matchesName = resultCard.dataset.name.toLowerCase().includes(searchInput.value.trim().toLowerCase());
-        const matchesDepartment = departmentSelect.value === "all" || resultCard.dataset.department === departmentSelect.value;
-        resultCard.hidden = !(matchesName && matchesDepartment);
-        noResults.hidden = !resultCard.hidden;
-      }
-      searchInput.addEventListener("input", filterDirectory);
-      departmentSelect.addEventListener("change", filterDirectory);
+      (() => {
+        const facultySearchInput = document.querySelector("#faculty-search-input");
+        const emptyState = document.querySelector("#search-empty-state");
+        const results = document.querySelector("#search-results");
+        const searchStateTitle = document.querySelector("#search-state-title");
+        const searchStateCopy = document.querySelector("#search-state-copy");
+        const departmentTrigger = document.querySelector("#department-trigger");
+        const departmentMenu = document.querySelector("#department-menu");
+        const departmentValue = document.querySelector("#department-value");
+        const departmentSearchInput = document.querySelector("#department-search-input");
+        const departmentOptions = document.querySelector("#department-options");
+        let faculty = [];
+        let selectedDepartment = "all";
+        let loadError = "";
+        let loading = true;
+
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+          })[character]);
+        const initials = (name) => String(name || "F")
+          .split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+        const minutesOf = (value) => {
+          const [hours, minutes] = String(value || "").split(":").map(Number);
+          return hours * 60 + (minutes || 0);
+        };
+        const phNow = () => {
+          const parts = Object.fromEntries(
+            new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Manila", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+            }).formatToParts(new Date()).map((part) => [part.type, part.value]),
+          );
+          const weekday = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[parts.weekday];
+          return { weekday, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+        };
+        const statusFor = (teacher, availability, classes) => {
+          const now = phNow();
+          const inClass = (classes || []).some((item) =>
+            Number(item.day_of_week) === now.weekday
+            && now.minutes >= minutesOf(item.start_time)
+            && now.minutes < minutesOf(item.end_time));
+          if (inClass) return "in-class";
+          const active = availability
+            && availability.status === "available"
+            && (!availability.expires_at || new Date(availability.expires_at).getTime() > Date.now());
+          return active ? "available" : "unavailable";
+        };
+        const statusLabel = (status) =>
+          status === "in-class" ? "In Class" : status === "available" ? "Available" : "Unavailable";
+        const detailsHref = (teacher) => {
+          const params = new URLSearchParams({
+            id: teacher.id,
+            name: teacher.name,
+            department: teacher.department,
+            status: teacher.status,
+          });
+          return `faculty-details.html?${params.toString()}`;
+        };
+
+        const toggleDepartment = (open) => {
+          departmentTrigger.setAttribute("aria-expanded", String(open));
+          departmentMenu.hidden = !open;
+        };
+
+        const render = () => {
+          if (loading) {
+            results.hidden = true;
+            emptyState.hidden = false;
+            searchStateTitle.textContent = "Loading Faculty…";
+            searchStateCopy.textContent = "Please wait while we load the faculty directory.";
+            return;
+          }
+
+          const query = facultySearchInput.value.trim().toLowerCase();
+          const matches = faculty.filter((teacher) => {
+            const haystack = `${teacher.name} ${teacher.code} ${teacher.department} ${teacher.position}`.toLowerCase();
+            return haystack.includes(query)
+              && (selectedDepartment === "all" || teacher.department === selectedDepartment);
+          });
+
+          if (loadError) {
+            results.hidden = true;
+            emptyState.hidden = false;
+            searchStateTitle.textContent = "Faculty unavailable";
+            searchStateCopy.textContent = loadError;
+            return;
+          }
+
+          if (!matches.length) {
+            results.hidden = true;
+            emptyState.hidden = false;
+            searchStateTitle.textContent = faculty.length ? "No Faculty Found" : "No Faculty Yet";
+            searchStateCopy.textContent = faculty.length
+              ? "No faculty members match your search. Try another name or department."
+              : "Faculty accounts will appear here once they are registered.";
+            return;
+          }
+
+          emptyState.hidden = true;
+          results.hidden = false;
+          results.innerHTML = matches.map((teacher) => {
+            const href = detailsHref(teacher);
+            return `
+              <article class="search-match-card">
+                <div class="search-match-avatar">${escapeHtml(initials(teacher.name))}</div>
+                <div class="search-match-copy">
+                  <strong>${escapeHtml(teacher.name)}</strong>
+                  <small>${escapeHtml(teacher.department)}${teacher.position ? ` · ${escapeHtml(teacher.position)}` : ""}</small>
+                  <span class="search-status status-${teacher.status}">${statusLabel(teacher.status)}</span>
+                </div>
+                <a href="${href}" aria-label="View ${escapeHtml(teacher.name)} details">›</a>
+                <a class="search-match-action" href="${href}">View Faculty Details</a>
+              </article>`;
+          }).join("");
+        };
+
+        const renderDepartments = () => {
+          const departments = [...new Set(faculty.map((teacher) => teacher.department).filter(Boolean))].sort();
+          departmentOptions.replaceChildren(
+            ...[["all", "All Programs"], ...departments.map((name) => [name, name])].map(([value, label]) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.dataset.department = value;
+              button.append(document.createTextNode(label), Object.assign(document.createElement("span"), { textContent: "›" }));
+              return button;
+            }),
+          );
+        };
+
+        departmentTrigger.addEventListener("click", () => {
+          toggleDepartment(departmentTrigger.getAttribute("aria-expanded") !== "true");
+        });
+        departmentOptions.addEventListener("click", (event) => {
+          const option = event.target.closest("[data-department]");
+          if (!option) return;
+          selectedDepartment = option.dataset.department;
+          departmentValue.textContent = selectedDepartment === "all" ? "All Program" : selectedDepartment;
+          toggleDepartment(false);
+          render();
+        });
+        departmentSearchInput.addEventListener("input", () => {
+          const query = departmentSearchInput.value.trim().toLowerCase();
+          departmentOptions.querySelectorAll("[data-department]").forEach((option) => {
+            option.hidden = !option.textContent.toLowerCase().includes(query);
+          });
+        });
+        facultySearchInput.addEventListener("input", render);
+
+        render();
+
+        (async () => {
+          try {
+            const client = getSupabaseClient();
+            const { data: sessionData } = await client.auth.getSession();
+            if (!sessionData.session) {
+              loadError = "Sign in as a student to search the faculty directory.";
+              loading = false;
+              render();
+              return;
+            }
+            const [directoryResult, availabilityResult, classesResult] = await Promise.all([
+              client.from("faculty_directory").select("id, faculty_code, full_name, department, position").order("full_name"),
+              client.from("faculty_availability").select("faculty_id, status, expires_at"),
+              client.from("class_schedules").select("faculty_id, day_of_week, start_time, end_time"),
+            ]);
+            if (directoryResult.error) throw directoryResult.error;
+            if (availabilityResult.error) console.warn(availabilityResult.error);
+            if (classesResult.error) console.warn(classesResult.error);
+
+            const availabilities = new Map((availabilityResult.data || []).map((row) => [row.faculty_id, row]));
+            const classes = new Map();
+            (classesResult.data || []).forEach((row) => {
+              if (!classes.has(row.faculty_id)) classes.set(row.faculty_id, []);
+              classes.get(row.faculty_id).push(row);
+            });
+
+            faculty = (directoryResult.data || []).map((teacher) => ({
+              id: teacher.id,
+              name: teacher.full_name || "Faculty",
+              code: teacher.faculty_code || "",
+              department: teacher.department || "Unassigned department",
+              position: teacher.position || "",
+              status: statusFor(teacher, availabilities.get(teacher.id), classes.get(teacher.id)),
+            }));
+            renderDepartments();
+            loading = false;
+            render();
+          } catch (error) {
+            console.error(error);
+            loadError = error.message || "Could not load the faculty directory. Please try again.";
+            loading = false;
+            render();
+          }
+        })();
+      })();
     </script>
   </body>
 </html>

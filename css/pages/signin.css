@@ -1,0 +1,766 @@
+/* signin.html — complete screen stylesheet. */
+.phone {
+  width: min(100%,var(--phone));
+  min-height: 100svh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.scenic-body {
+  background: #e9edf4;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--navy);
+  font: 800 1.45rem Manrope,Arial,sans-serif;
+  letter-spacing: -.06em;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo small {
+  display: block;
+  margin-top: 1px;
+  font: 700 .43rem "DM Sans",sans-serif;
+  letter-spacing: .24em;
+  color: var(--navy);
+}
+
+.scenic-screen {
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #1652a5 url("../../images/login-landscape.svg") center/cover no-repeat;
+}
+
+.signin-card {
+  width: 100%;
+  padding: 24px 22px 20px;
+  border: 1px solid #ffffff9c;
+  border-radius: 19px;
+  background: #e8f1ff99;
+  backdrop-filter: blur(13px);
+  box-shadow: 0 18px 48px #061c4b55;
+  text-align: center;
+}
+
+.signin-card .logo {
+  margin-bottom: 20px;
+}
+
+.signin-card h1 {
+  margin: 0 0 18px;
+  font: 800 .95rem Manrope,Arial,sans-serif;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0 11px;
+  height: 40px;
+  border: 1px solid #ffffffa6;
+  border-radius: 22px;
+  background: #ffffff70;
+  text-align: left;
+}
+
+.input-wrap>span {
+  font-size: .9rem;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 500 .76rem "DM Sans",sans-serif;
+  color: var(--navy);
+}
+
+.input-wrap input::placeholder {
+  color: #526583;
+}
+
+.eye {
+  border: 0;
+  background: none;
+  color: var(--navy);
+  padding: 4px;
+  font-size: .85rem;
+}
+
+.forgot-row {
+  text-align: right;
+  margin: -3px 4px 12px;
+  font-size: .61rem;
+}
+
+.forgot-row a, .signup-prompt a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.gradient-button {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(100deg,#ffc928 0%,#e9b500 22%,#153e8e 70%,#071f5b 100%);
+  color: white;
+  font: 700 .78rem "DM Sans",sans-serif;
+  cursor: pointer;
+}
+
+.signup-prompt {
+  margin: 8px 0 4px;
+  font-size: .62rem;
+}
+
+.or-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin: 8px auto;
+  color: white;
+  font-size: .63rem;
+}
+
+.or-row span {
+  height: 1px;
+  width: 33%;
+  background: #ffffffc9;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+}
+
+.socials button {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.socials .google {
+  color: #4285f4;
+}
+
+.status {
+  min-height: 1.1em;
+  margin: 5px 0;
+  color: var(--navy);
+  font-size: .7rem;
+}
+
+.signup-screen .gradient-button {
+  margin-top: 9px;
+  height: 30px;
+  font-size: .69rem;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden] {
+  display: none;
+}
+
+header {
+  width: min(100%,var(--phone));
+  margin: 0 auto;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #dce4f0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav a, nav button {
+  font-size: .7rem;
+  color: #435574;
+}
+
+article {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: white;
+  margin-top: 14px;
+}
+
+article h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+@media (min-width:600px) {
+.phone {
+  min-height: min(844px,calc(100vh - 40px));
+  margin: 20px auto;
+  border-radius: 25px;
+  box-shadow: 0 18px 55px #09245d28;
+}
+
+.scenic-screen {
+  padding: 40px 24px;
+}
+
+.signin-card {
+  max-width: 350px;
+}
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.logo {
+  width: min(250px,100%);
+  height: 66px;
+  overflow: hidden;
+}
+
+.welcome-content .logo {
+  margin-bottom: 8px;
+}
+
+.scenic-screen {
+  background: #1652a5 url("../../images/login-background.png") center/cover no-repeat;
+}
+
+.signin-card .logo {
+  margin: 0 auto 16px;
+}
+
+.signin-card {
+  position: relative;
+}
+
+.close-button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #102d69;
+  font: 400 1.5rem/1 Arial,sans-serif;
+  background: #ffffff82;
+  text-decoration: none;
+}
+
+.close-button:hover {
+  background: #fff;
+  text-decoration: none;
+}
+
+.welcome-content .logo {
+  width: 218px;
+  height: 56px;
+  margin-bottom: 10px;
+}
+
+.signin-card {
+  width: min(100%,330px);
+  padding: 26px 19px 19px;
+  border-radius: 20px;
+}
+
+.signin-card .logo {
+  width: 218px;
+  height: 56px;
+  margin: 0 auto 17px;
+}
+
+.signin-card h1 {
+  margin-bottom: 17px;
+}
+
+.signup-screen .gradient-button {
+  height: 34px;
+  margin-top: 10px;
+}
+
+@media (min-width:600px) {
+.signin-card {
+  width: min(100%,330px);
+}
+}
+
+:root {
+  --phone: 402px;
+}
+
+.phone {
+  width: min(100%, 402px);
+  height: 874px;
+  min-height: 874px;
+  overflow-y: auto;
+}
+
+@media (min-width: 600px) {
+.phone {
+  height: 874px;
+  min-height: 874px;
+}
+}
+
+.scenic-body {
+  min-height: 100svh;
+  background: #000 !important;
+  display: grid;
+  place-items: center;
+}
+
+html, body {
+  background: #000 !important;
+}
+
+.welcome-content .logo {
+  position: absolute;
+  top: 148px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.admin-dashboard-card .brand-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.admin-dashboard-card .status {
+  min-height: 0;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.admin-login-card .logo {
+  width: 218px;
+  height: 56px;
+  margin: 0 auto 13px;
+}
+
+.admin-login-card .input-wrap {
+  height: 42px;
+  margin: 10px 0;
+  border-color: #ffffffd4;
+  background: #ffffff75;
+}
+
+.admin-login-card .input-wrap > span {
+  color: #263e61;
+  font-size: 14px;
+}
+
+.admin-login-card .input-wrap input {
+  font-size: 12px;
+}
+
+.admin-login-card .input-wrap input::placeholder {
+  color: #7788a2;
+}
+
+.admin-login-card .forgot-row {
+  margin: -1px 4px 9px;
+  font-size: 11px;
+}
+
+.admin-login-card .gradient-button {
+  height: 44px;
+  font-size: 13px;
+}
+
+.scenic-screen {
+  width: min(100vw, 402px);
+  min-height: 874px;
+  height: 874px;
+  margin: 20px auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scenic-screen {
+  position: relative;
+  background: #f4f7fa;
+}
+
+.scenic-screen.student-login-screen {
+  background: #f4f7fa url("../../images/figma-login-student.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen {
+  background: #f4f7fa url("../../images/figma-login-teacher.png") center / 100% 100% no-repeat;
+}
+
+.signin-card {
+  position: absolute;
+  top: 201px;
+  left: 26px;
+  width: 333px;
+  height: 536px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  text-align: center;
+}
+
+.signin-card form {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.signin-card form > * {
+  pointer-events: auto;
+}
+
+.signin-card .close-button, .admin-login-card .close-button {
+  position: absolute;
+  top: 13px;
+  left: 288px;
+  right: auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  color: #C3CBDA;
+  background: transparent;
+  box-shadow: 0 1px 5px #0c17332e;
+  font: 400 17px/1 Arial, sans-serif;
+  text-decoration: none;
+}
+
+.signin-card .close-button:hover, .admin-login-card .close-button:hover {
+  background: #ffffff2e;
+  text-decoration: none;
+}
+
+.signin-card .logo, .admin-login-card .logo {
+  position: absolute;
+  top: 53px;
+  left: 37px;
+  width: 261px;
+  height: 89px;
+  max-width: none;
+  margin: 0;
+  transform: none;
+  overflow: visible;
+}
+
+.scenic-screen.teacher-login-screen .signin-card .logo, .admin-login-card .logo {
+  top: 62px;
+  left: 43px;
+}
+
+.admin-login-card .logo {
+  top: 61px;
+}
+
+.signin-card .logo img, .admin-login-card .logo img {
+  position: absolute;
+  top: -54px;
+  left: -19px;
+  display: block;
+  width: 300px;
+  height: 200px;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.signin-card h1 {
+  position: absolute;
+  top: 166px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #001E55;
+  font: 800 20px/26px Manrope, Arial, sans-serif;
+  letter-spacing: .02em;
+}
+
+.signin-card form > .input-wrap, .admin-login-card form > .input-wrap {
+  position: absolute;
+  left: 17px;
+  width: 299px;
+  height: 44px;
+  margin: 0;
+  padding: 0 13px 0 15px;
+  gap: 9px;
+  border: 1px solid #404040;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.signin-card form > .input-wrap:nth-of-type(1), .admin-login-card form > .input-wrap:nth-of-type(1) {
+  top: 213px;
+}
+
+.signin-card form > .input-wrap:nth-of-type(2), .admin-login-card form > .input-wrap:nth-of-type(2) {
+  top: 274px;
+}
+
+.signin-card .input-wrap > span, .admin-login-card .input-wrap > span {
+  display: flex;
+  color: #111;
+  font-size: 0;
+}
+
+.signin-card .input-wrap > span svg, .admin-login-card .input-wrap > span svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signin-card form > .input-wrap:nth-of-type(2) > span svg, .admin-login-card form > .input-wrap:nth-of-type(2) > span svg {
+  width: 27px;
+  height: 27px;
+}
+
+.signin-card .input-wrap input, .admin-login-card .input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0f2447;
+  font: 500 14px/1 "DM Sans", Arial, sans-serif;
+}
+
+.signin-card .input-wrap input::placeholder, .admin-login-card .input-wrap input::placeholder {
+  color: #8C9BB5;
+  opacity: 1;
+}
+
+.signin-card .input-wrap:focus-within, .admin-login-card .input-wrap:focus-within {
+  border-color: #404040;
+  box-shadow: none;
+}
+
+.signin-card .eye, .admin-login-card .eye {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+.signin-card .eye svg, .admin-login-card .eye svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signin-card form > .forgot-row, .admin-login-card form > .forgot-row {
+  position: absolute;
+  top: 330px;
+  left: 17px;
+  right: 30px;
+  margin: 0;
+  text-align: right;
+  font: 600 13px/18px "DM Sans", Arial, sans-serif;
+}
+
+.signin-card form > .forgot-row a, .admin-login-card form > .forgot-row a {
+  color: #173E78;
+  text-decoration: none;
+}
+
+.signin-card form > .gradient-button, .admin-login-card form > .gradient-button {
+  position: absolute;
+  top: 359px;
+  left: 17px;
+  width: 299px;
+  height: 45px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(90deg,#F5B40A 0%,#BD9A3A 20%,#8E8264 30%,#6B7383 40%,#4461A8 50%,#2E54B1 60%,#25489C 75%,#0C2964 100%);
+  color: #fff;
+  font: 700 15px/45px Manrope, Arial, sans-serif;
+  letter-spacing: .01em;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.signin-card form > .gradient-button span, .admin-login-card form > .gradient-button span {
+  background: linear-gradient(90deg,#FFB900 0%,#D9A722 25%,#8E8264 55%,#6B7383 75%,#56628A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.signin-card > #status, .admin-login-card > #status {
+  position: absolute;
+  top: 410px;
+  left: 17px;
+  width: 299px;
+  margin: 0;
+  font: 500 12px/16px "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+.signin-card > #status:empty, .admin-login-card > #status:empty {
+  display: none;
+}
+
+.signin-card .signup-prompt {
+  position: absolute;
+  top: 414px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #1F1F1F;
+  font: 500 11px/15px "DM Sans", Arial, sans-serif;
+}
+
+.signin-card .signup-prompt a {
+  color: #2A55B0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signin-card .or-row {
+  position: absolute;
+  top: 440px;
+  left: 32px;
+  right: 35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #001E55;
+  font: 700 11px/14px Manrope, Arial, sans-serif;
+}
+
+.signin-card .or-row span {
+  flex: 1;
+  height: 1px;
+  border: 0;
+  background: #DFE3EB;
+}
+
+.signin-card .socials {
+  position: absolute;
+  top: 468px;
+  left: 98px;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+  margin: 0;
+}
+
+.signin-card .socials button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #E7EBF1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.signin-card .socials button svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: #050505;
+}
+
+.signin-card .socials .google svg {
+  width: 22px;
+  height: 22px;
+}
+
+.signin-card .socials button:nth-child(3) svg {
+  width: 23px;
+  height: 23px;
+}
+
+.signup-screen .gradient-button {
+  height: 44px;
+  margin-top: 1px;
+  border: 1px solid #08265a;
+  border-radius: 24px;
+  font-size: 14px;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden], .signup-screen #teacher-details[hidden], .signup-screen #student-details[hidden] {
+  display: none;
+}
+
+.signup-screen > #status {
+  position: absolute;
+  top: 817px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.signup-screen > #status:empty {
+  display: none;
+}

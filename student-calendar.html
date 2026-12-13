@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#63a7f5">
+    <title>FacultyFind | Student Calendar</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/student-calendar.css?v=20261117">
+  </head>
+  <body class="student-reference-body">
+    <main class="student-reference-screen student-calendar-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <div class="notifications-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+      <h1 class="student-calendar-title">My Calendar</h1>
+      <p class="student-calendar-subtitle">View your upcoming appointments.</p>
+
+      <section class="calendar-month-card" aria-label="Monthly calendar">
+        <h2 id="calendar-month-label">Calendar</h2>
+        <div class="calendar-weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>TH</span><span>F</span><span>S</span></div>
+        <div class="calendar-days" id="calendar-days" aria-label="Days of the month"></div>
+        <div class="calendar-legend" id="calendar-legend" hidden><span class="legend-confirmed">Confirmed</span><span class="legend-pending">Pending</span></div>
+      </section>
+
+      <h2 class="upcoming-appointments-title">Upcoming Appointments</h2>
+      <div class="upcoming-appointments-list" id="upcoming-appointments" aria-live="polite">
+        <p class="appointments-empty">No appointments yet. Book a consultation from a faculty profile to see it here.</p>
+      </div>
+
+      <nav class="bottom-nav student-reference-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item active" aria-label="Calendar" aria-current="page"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item" aria-label="Notifications"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><img src="images/figma/profile.svg" alt=""></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student/appointments.js?v=20261126g"></script>
+    <script>
+      (() => {
+        const {
+          mine,
+          escapeHtml,
+          statusOf,
+          statusLabel,
+          parseDate,
+          dateTime,
+          formatDateLabel,
+          formatClock,
+          requestHref,
+        } = window.FacultyFindAppointments;
+
+        const monthLabel = document.querySelector("#calendar-month-label");
+        const daysList = document.querySelector("#calendar-days");
+        const legend = document.querySelector("#calendar-legend");
+        const upcomingList = document.querySelector("#upcoming-appointments");
+
+        const renderMonth = (requests) => {
+          const today = new Date();
+          const year = today.getFullYear();
+          const month = today.getMonth();
+          const monthName = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(today);
+          monthLabel.textContent = monthName;
+
+          const marks = new Map();
+          requests.forEach((request) => {
+            const date = parseDate(request.date);
+            if (!date || date.getFullYear() !== year || date.getMonth() !== month) return;
+            const status = statusOf(request);
+            const day = date.getDate();
+            if (status === "confirmed") marks.set(day, "confirmed");
+            else if (status === "pending" && !marks.has(day)) marks.set(day, "pending");
+          });
+
+          const firstWeekday = new Date(year, month, 1).getDay();
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+          const cells = [];
+          for (let index = 0; index < firstWeekday; index += 1) {
+            cells.push('<span class="calendar-blank" aria-hidden="true"></span>');
+          }
+          for (let day = 1; day <= daysInMonth; day += 1) {
+            const state = marks.get(day);
+            const dayClass = state === "confirmed" ? "confirmed-day" : state === "pending" ? "pending-day" : "";
+            const stateLabel = state === "confirmed" ? "confirmed appointment" : state === "pending" ? "pending appointment" : "";
+            cells.push(`<span class="${dayClass}"${stateLabel ? ` aria-label="${day}, ${stateLabel}"` : ""}>${day}</span>`);
+          }
+          daysList.innerHTML = cells.join("");
+          daysList.setAttribute("aria-label", `Days in ${monthName}`);
+          legend.hidden = marks.size === 0;
+        };
+
+        const renderUpcoming = (requests) => {
+          const startOfToday = new Date();
+          startOfToday.setHours(0, 0, 0, 0);
+          const upcoming = requests
+            .filter((request) => statusOf(request) !== "declined")
+            .map((request) => ({ request, when: dateTime(request) }))
+            .filter(({ when }) => when && when >= startOfToday)
+            .sort((a, b) => a.when - b.when);
+
+          if (!upcoming.length) {
+            upcomingList.innerHTML = '<p class="appointments-empty">No appointments yet. Book a consultation from a faculty profile to see it here.</p>';
+            return;
+          }
+
+          upcomingList.innerHTML = upcoming.map(({ request }) => {
+            const status = statusOf(request);
+            const subtitle = [request.faculty, request.facultyDepartment || request.purpose]
+              .filter(Boolean)
+              .map(escapeHtml)
+              .join(" · ");
+            return `
+              <a class="upcoming-appointment appointment-${status}" href="${requestHref(request)}">
+                <h3>${escapeHtml(formatDateLabel(request.date))} · ${escapeHtml(formatClock(request.time))}</h3>
+                <p>${subtitle}</p>
+                <span class="appointment-state">${statusLabel(request)}</span>
+              </a>`;
+          }).join("");
+        };
+
+        const load = async () => {
+          const requests = await mine();
+          renderMonth(requests);
+          renderUpcoming(requests);
+        };
+
+        load().catch((error) => {
+          console.error(error);
+          upcomingList.innerHTML = '<p class="appointments-empty">Could not load your appointments. Please try again.</p>';
+        });
+      })();
+    </script>
+  </body>
+</html>

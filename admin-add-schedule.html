@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Add Teacher Schedule</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-schedules.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-schedule-form-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <h1 class="admin-schedule-title">
+        <a class="admin-schedule-back" href="admin-schedules.html" aria-label="Back to teacher schedules">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m5-6-5 6 5 6"/></svg>
+        </a>
+        <span>Add Teacher Schedule</span>
+      </h1>
+      <p class="admin-schedule-subtitle">Create a class schedule for a faculty member.</p>
+
+      <section class="admin-schedule-form-card" aria-labelledby="schedule-form-title">
+        <h2 id="schedule-form-title">Schedule Details</h2>
+        <form class="admin-schedule-form" id="schedule-form" novalidate>
+          <label class="admin-schedule-field" for="schedule-faculty">
+            <span>Faculty Member</span>
+            <select id="schedule-faculty" name="faculty_id" required>
+              <option value="">Loading faculty…</option>
+            </select>
+          </label>
+          <label class="admin-schedule-field" for="schedule-subject">
+            <span>Subject</span>
+            <input id="schedule-subject" name="subject" type="text" placeholder="Enter subject name" autocomplete="off" required>
+          </label>
+          <label class="admin-schedule-field" for="schedule-section">
+            <span>Class Section</span>
+            <input id="schedule-section" name="section" type="text" placeholder="Enter class section" autocomplete="off" required>
+          </label>
+          <label class="admin-schedule-field" for="schedule-room">
+            <span>Classroom</span>
+            <input id="schedule-room" name="room" type="text" placeholder="Enter classroom" autocomplete="off" required>
+          </label>
+          <label class="admin-schedule-field" for="schedule-day">
+            <span>Teaching Day</span>
+            <select id="schedule-day" name="day_of_week" required>
+              <option value="">Select teaching day</option>
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </label>
+          <div class="admin-schedule-time-row">
+            <label class="admin-schedule-field" for="schedule-start">
+              <span>Start Time</span>
+              <input id="schedule-start" name="start_time" type="time" required>
+            </label>
+            <label class="admin-schedule-field" for="schedule-end">
+              <span>End Time</span>
+              <input id="schedule-end" name="end_time" type="time" required>
+            </label>
+          </div>
+          <p class="admin-schedule-form-error" id="schedule-form-error" role="alert"></p>
+          <div class="admin-schedule-form-actions">
+            <button class="admin-schedule-save" id="schedule-save" type="submit">Save Schedule</button>
+            <a class="admin-schedule-cancel" href="admin-schedules.html">Cancel</a>
+          </div>
+        </form>
+      </section>
+
+      <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const form = document.querySelector("#schedule-form");
+        const facultySelect = document.querySelector("#schedule-faculty");
+        const subject = document.querySelector("#schedule-subject");
+        const section = document.querySelector("#schedule-section");
+        const room = document.querySelector("#schedule-room");
+        const daySelect = document.querySelector("#schedule-day");
+        const start = document.querySelector("#schedule-start");
+        const end = document.querySelector("#schedule-end");
+        const saveButton = document.querySelector("#schedule-save");
+        const error = document.querySelector("#schedule-form-error");
+
+        const functionError = async (failure) => {
+          if (failure?.context?.json) {
+            try {
+              const body = await failure.context.json();
+              if (body?.error) return body.error;
+            } catch {
+              // Fall through to the generic message.
+            }
+          }
+          return failure?.message || "Could not save the schedule.";
+        };
+
+        const setBusy = (busy) => {
+          saveButton.disabled = busy;
+          saveButton.textContent = busy ? "Saving…" : "Save Schedule";
+        };
+
+        try {
+          const client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) { location.replace("admin-login.html"); return; }
+
+          const { data, error: loadError } = await client.functions.invoke("admin-users", {
+            body: { action: "list_schedules" },
+          });
+          if (loadError) throw loadError;
+
+          const faculty = data?.faculty || [];
+          if (!faculty.length) {
+            facultySelect.innerHTML = '<option value="">No faculty accounts available</option>';
+            saveButton.disabled = true;
+            error.textContent = "Create a faculty account before adding a class schedule.";
+            return;
+          }
+
+          facultySelect.innerHTML = faculty.map((member) => {
+            const name = member.full_name || member.email || "Faculty member";
+            const code = member.faculty_code ? ` — ${member.faculty_code}` : "";
+            const department = member.department ? ` (${member.department})` : "";
+            return `<option value="${escapeOption(member.id)}">${escapeOption(name + code + department)}</option>`;
+          }).join("");
+
+          const requested = new URLSearchParams(location.search).get("faculty") || "";
+          if (requested) {
+            const match = faculty.find((member) => member.id === requested);
+            if (match) facultySelect.value = match.id;
+          }
+
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            error.textContent = "";
+            const payload = {
+              action: "save_schedule",
+              faculty_id: facultySelect.value || "",
+              subject: subject.value.trim(),
+              section: section.value.trim(),
+              room: room.value.trim(),
+              day_of_week: daySelect.value,
+              start_time: start.value,
+              end_time: end.value,
+            };
+            if (!payload.faculty_id) { error.textContent = "Select a faculty member."; return; }
+            if (!payload.subject || !payload.section || !payload.room) {
+              error.textContent = "Complete the subject, class section, and classroom.";
+              return;
+            }
+            if (payload.day_of_week === "") { error.textContent = "Select a teaching day."; return; }
+            if (!payload.start_time || !payload.end_time) { error.textContent = "Select the start and end times."; return; }
+            if (payload.end_time <= payload.start_time) { error.textContent = "End time must be after start time."; return; }
+
+            setBusy(true);
+            try {
+              const { data: saved, error: saveError } = await client.functions.invoke("admin-users", {
+                body: payload,
+              });
+              if (saveError) throw saveError;
+              if (!saved?.saved) throw new Error(saved?.error || "The schedule could not be saved.");
+              location.href = "admin-schedules.html?saved=1";
+            } catch (failure) {
+              error.textContent = await functionError(failure);
+              setBusy(false);
+            }
+          });
+        } catch (failure) {
+          console.error(failure);
+          facultySelect.innerHTML = '<option value="">Faculty unavailable</option>';
+          saveButton.disabled = true;
+          error.textContent = await functionError(failure);
+        }
+
+        function escapeOption(value) {
+          return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+          })[character]);
+        }
+      })();
+    </script>
+  </body>
+</html>

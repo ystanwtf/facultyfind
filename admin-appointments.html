@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Appointment Management</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-appointments.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-appointments-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <header class="admin-app-header"><img src="images/facultyfind-logo.png" alt="FacultyFind"><button class="admin-bell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></header>
+
+      <h1 class="appointment-title">
+        <a class="appointment-back" href="admin-dashboard.html" aria-label="Back to dashboard">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m5-6-5 6 5 6"/></svg>
+        </a>
+        <span>Appointment Management</span>
+      </h1>
+      <p class="appointment-subtitle">Monitor Student-Faculty Appointments.</p>
+
+      <h2 class="appointment-overview-title">Appointment Overview</h2>
+      <section class="appointment-overview" aria-label="Appointment overview">
+        <button class="overview-card is-active" type="button" data-overview="all" aria-pressed="true">
+          <span class="overview-label">Total</span>
+          <strong id="appointments-total">—</strong>
+        </button>
+        <button class="overview-card" type="button" data-overview="pending" aria-pressed="false">
+          <span class="overview-label">Pending</span>
+          <strong id="appointments-pending">—</strong>
+        </button>
+        <button class="overview-card" type="button" data-overview="confirmed" aria-pressed="false">
+          <span class="overview-label">Approved</span>
+          <strong id="appointments-approved">—</strong>
+        </button>
+        <button class="overview-card" type="button" data-overview="declined" aria-pressed="false">
+          <span class="overview-label">Rejected</span>
+          <strong id="appointments-rejected">—</strong>
+        </button>
+      </section>
+
+      <label class="appointment-search">
+        <span class="visually-hidden">Search appointments</span>
+        <input id="appointment-search" type="search" placeholder="Search Appointment..." autocomplete="off">
+      </label>
+
+      <div class="appointment-filters">
+        <div class="filter-control" data-filter="date">
+          <button class="filter-button" id="date-filter-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="date-filter-menu">
+            <span id="date-filter-label">Date</span>
+            <svg class="filter-chevron" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 6 5 5 5-5"/></svg>
+          </button>
+          <div class="filter-menu" id="date-filter-menu" role="menu" aria-labelledby="date-filter-button" hidden>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="all" aria-checked="true">All dates</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="today" aria-checked="false">Today</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="week" aria-checked="false">This week</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="month" aria-checked="false">This month</button>
+          </div>
+        </div>
+        <div class="filter-control" data-filter="status">
+          <button class="filter-button" id="status-filter-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="status-filter-menu">
+            <span id="status-filter-label">Status</span>
+            <svg class="filter-chevron" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 6 5 5 5-5"/></svg>
+          </button>
+          <div class="filter-menu" id="status-filter-menu" role="menu" aria-labelledby="status-filter-button" hidden>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="all" aria-checked="true">All statuses</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="pending" aria-checked="false">Pending</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="confirmed" aria-checked="false">Approved</button>
+            <button class="filter-option" type="button" role="menuitemradio" data-value="declined" aria-checked="false">Rejected</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="appointment-list-title">Appointment List</h2>
+      <section class="appointment-list" id="appointment-list" aria-live="polite" aria-label="Appointment list">
+        <p class="appointment-empty">Loading appointments…</p>
+      </section>
+
+            <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+
+      <div class="appointment-modal" id="appointment-modal" hidden>
+        <div class="appointment-modal-backdrop" data-close-dialog></div>
+        <section class="appointment-dialog" role="dialog" aria-modal="true" aria-labelledby="appointment-dialog-title" tabindex="-1">
+          <div class="appointment-dialog-head">
+            <h2 id="appointment-dialog-title">Appointment Details</h2>
+            <button class="appointment-dialog-close" type="button" data-close-dialog aria-label="Close appointment details">×</button>
+          </div>
+          <div class="appointment-dialog-body" id="appointment-dialog-body"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const list = document.querySelector("#appointment-list");
+        const searchInput = document.querySelector("#appointment-search");
+        const dateFilterButton = document.querySelector("#date-filter-button");
+        const statusFilterButton = document.querySelector("#status-filter-button");
+        const dateFilterLabel = document.querySelector("#date-filter-label");
+        const statusFilterLabel = document.querySelector("#status-filter-label");
+        const modal = document.querySelector("#appointment-modal");
+        const dialog = modal.querySelector(".appointment-dialog");
+        const dialogBody = document.querySelector("#appointment-dialog-body");
+        const overviewCards = Array.from(document.querySelectorAll("[data-overview]"));
+        const totals = {
+          all: document.querySelector("#appointments-total"),
+          pending: document.querySelector("#appointments-pending"),
+          confirmed: document.querySelector("#appointments-approved"),
+          declined: document.querySelector("#appointments-rejected"),
+        };
+        const dateLabels = { all: "Date", today: "Today", week: "This Week", month: "This Month" };
+        const statusLabels = { all: "Status", pending: "Pending", confirmed: "Approved", declined: "Rejected" };
+        const statusMeta = {
+          pending: { label: "Pending", className: "is-pending" },
+          confirmed: { label: "Approved", className: "is-approved" },
+          declined: { label: "Rejected", className: "is-rejected" },
+        };
+        const personIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.2" r="4.3"/><path d="M3.3 21.4c.2-4.7 3.9-7.4 8.7-7.4s8.5 2.7 8.7 7.4Z"/></svg>';
+        const filters = { date: "all", status: "all" };
+        const appointments = [];
+        const appointmentsById = new Map();
+        let previousFocus = null;
+
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+          })[character]);
+
+        const metaFor = (status) =>
+          statusMeta[status] || { label: status ? status.charAt(0).toUpperCase() + status.slice(1) : "Unknown", className: "" };
+
+        const manilaDateKey = (date = new Date()) => {
+          const parts = Object.fromEntries(
+            new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit",
+            }).formatToParts(date).map((part) => [part.type, part.value]),
+          );
+          return `${parts.year}-${parts.month}-${parts.day}`;
+        };
+
+        const toDateKey = (date) => date.toISOString().slice(0, 10);
+        const todayKey = manilaDateKey();
+        const weekRange = (() => {
+          const date = new Date(`${todayKey}T12:00:00Z`);
+          const offset = date.getUTCDay() === 0 ? 6 : date.getUTCDay() - 1;
+          const start = new Date(date);
+          start.setUTCDate(date.getUTCDate() - offset);
+          const end = new Date(start);
+          end.setUTCDate(start.getUTCDate() + 6);
+          return { start: toDateKey(start), end: toDateKey(end) };
+        })();
+
+        const formatDate = (value, options = {}) => {
+          if (!value) return "—";
+          const [year, month, day] = String(value).split("-").map(Number);
+          if (!year || !month || !day) return String(value);
+          return new Intl.DateTimeFormat("en-US", {
+            month: options.short ? "short" : "long",
+            day: "numeric",
+            year: "numeric",
+            ...(options.weekday ? { weekday: "long" } : {}),
+            timeZone: "UTC",
+          }).format(new Date(Date.UTC(year, month - 1, day)));
+        };
+
+        const formatTime = (value) => {
+          const [hourValue, minuteValue] = String(value || "").split(":").map(Number);
+          if (Number.isNaN(hourValue)) return "—";
+          const suffix = hourValue >= 12 ? "PM" : "AM";
+          const hour = hourValue % 12 || 12;
+          return `${hour}:${String(minuteValue || 0).padStart(2, "0")} ${suffix}`;
+        };
+
+        const formatTimestamp = (value) => {
+          if (!value) return "—";
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) return "—";
+          return new Intl.DateTimeFormat("en-US", {
+            month: "short", day: "numeric", year: "numeric",
+            hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila",
+          }).format(date);
+        };
+
+        const matchesDateFilter = (appointment) => {
+          if (!appointment.date) return filters.date === "all";
+          if (filters.date === "today") return appointment.date === todayKey;
+          if (filters.date === "week") return appointment.date >= weekRange.start && appointment.date <= weekRange.end;
+          if (filters.date === "month") return appointment.date.slice(0, 7) === todayKey.slice(0, 7);
+          return true;
+        };
+
+        const syncFilterUi = () => {
+          dateFilterLabel.textContent = dateLabels[filters.date];
+          statusFilterLabel.textContent = statusLabels[filters.status];
+          dateFilterButton.classList.toggle("is-active", filters.date !== "all");
+          statusFilterButton.classList.toggle("is-active", filters.status !== "all");
+          document.querySelectorAll("#date-filter-menu .filter-option").forEach((option) => {
+            option.setAttribute("aria-checked", String(option.dataset.value === filters.date));
+          });
+          document.querySelectorAll("#status-filter-menu .filter-option").forEach((option) => {
+            option.setAttribute("aria-checked", String(option.dataset.value === filters.status));
+          });
+          overviewCards.forEach((card) => {
+            const active = card.dataset.overview === filters.status;
+            card.classList.toggle("is-active", active);
+            card.setAttribute("aria-pressed", String(active));
+          });
+        };
+
+        const render = () => {
+          const query = searchInput.value.trim().toLowerCase();
+          const matches = appointments.filter((appointment) => {
+            const haystack = [
+              appointment.student, appointment.studentNumber, appointment.course,
+              appointment.faculty, appointment.purpose,
+            ].join(" ").toLowerCase();
+            return haystack.includes(query)
+              && matchesDateFilter(appointment)
+              && (filters.status === "all" || appointment.status === filters.status);
+          });
+
+          totals.all.textContent = appointments.length;
+          totals.pending.textContent = appointments.filter((appointment) => appointment.status === "pending").length;
+          totals.confirmed.textContent = appointments.filter((appointment) => appointment.status === "confirmed").length;
+          totals.declined.textContent = appointments.filter((appointment) => appointment.status === "declined").length;
+
+          if (!appointments.length) {
+            list.innerHTML = '<p class="appointment-empty">No appointment requests yet. Student requests will appear here.</p>';
+            return;
+          }
+          if (!matches.length) {
+            list.innerHTML = '<p class="appointment-empty">No appointments match your search or filters.</p>';
+            return;
+          }
+
+          list.innerHTML = matches.map((appointment) => {
+            const meta = metaFor(appointment.status);
+            return `
+              <article class="appointment-card">
+                <span class="appointment-avatar" aria-hidden="true">${personIcon}</span>
+                <div class="appointment-card-info">
+                  <strong>${escapeHtml(appointment.student)}</strong>
+                  <span>Faculty: ${escapeHtml(appointment.faculty)}</span>
+                  <span>${escapeHtml(appointment.purpose)}</span>
+                </div>
+                <button class="appointment-view" type="button" data-view="${escapeHtml(appointment.id)}" aria-label="View appointment for ${escapeHtml(appointment.student)}">
+                  View
+                  <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16m-4-4 4 4-4 4"/></svg>
+                </button>
+                <span class="appointment-badge ${meta.className}">${escapeHtml(meta.label)}</span>
+              </article>`;
+          }).join("");
+        };
+
+        const closeMenus = (except) => {
+          document.querySelectorAll(".filter-control").forEach((control) => {
+            if (control === except) return;
+            control.querySelector(".filter-menu").hidden = true;
+            control.querySelector(".filter-button").setAttribute("aria-expanded", "false");
+          });
+        };
+
+        const closeDialog = () => {
+          if (modal.hidden) return;
+          modal.hidden = true;
+          if (previousFocus instanceof HTMLElement) previousFocus.focus();
+        };
+
+        const openDialog = (appointment) => {
+          const meta = metaFor(appointment.status);
+          const studentDetail = [appointment.studentNumber, appointment.course].filter(Boolean);
+          const responded = appointment.respondedAt
+            ? `<div><dt>Responded</dt><dd>${escapeHtml(formatTimestamp(appointment.respondedAt))}</dd></div>`
+            : "";
+          const declineReason = appointment.declineReason
+            ? `<div class="is-full"><dt>Reason for rejection</dt><dd>${escapeHtml(appointment.declineReason)}</dd></div>`
+            : "";
+
+          dialogBody.innerHTML = `
+            <div class="appointment-dialog-person">
+              <span class="appointment-avatar appointment-dialog-avatar" aria-hidden="true">${personIcon}</span>
+              <div class="appointment-dialog-person-copy">
+                <strong>${escapeHtml(appointment.student)}</strong>
+                <small>${studentDetail.length ? studentDetail.map((part) => escapeHtml(part)).join(" · ") : "Student account"}</small>
+              </div>
+              <span class="appointment-badge appointment-badge-static ${meta.className}">${escapeHtml(meta.label)}</span>
+            </div>
+            <dl class="appointment-dialog-grid">
+              <div><dt>Faculty</dt><dd>${escapeHtml(appointment.faculty)}</dd></div>
+              <div><dt>Purpose</dt><dd>${escapeHtml(appointment.purpose)}</dd></div>
+              <div><dt>Appointment Date</dt><dd>${escapeHtml(formatDate(appointment.date, { weekday: true }))}</dd></div>
+              <div><dt>Time</dt><dd>${escapeHtml(formatTime(appointment.time))}</dd></div>
+              <div><dt>Submitted</dt><dd>${escapeHtml(formatTimestamp(appointment.createdAt))}</dd></div>
+              ${responded}
+              ${declineReason}
+              <div class="is-full"><dt>Message</dt><dd class="appointment-dialog-message">${escapeHtml(appointment.message || "No message provided.")}</dd></div>
+            </dl>
+            <button class="appointment-dialog-done" type="button" data-close-dialog>Close</button>`;
+
+          closeMenus();
+          previousFocus = document.activeElement;
+          modal.hidden = false;
+          dialog.scrollTop = 0;
+          dialog.focus();
+        };
+
+        searchInput.addEventListener("input", render);
+
+        document.querySelectorAll(".filter-button").forEach((button) => {
+          button.addEventListener("click", () => {
+            const control = button.closest(".filter-control");
+            const menu = control.querySelector(".filter-menu");
+            const willOpen = menu.hidden;
+            closeMenus(control);
+            menu.hidden = !willOpen;
+            button.setAttribute("aria-expanded", String(willOpen));
+          });
+        });
+
+        document.querySelectorAll(".filter-menu").forEach((menu) => {
+          menu.addEventListener("click", (event) => {
+            const option = event.target.closest("button[data-value]");
+            if (!option) return;
+            const kind = menu.closest(".filter-control").dataset.filter;
+            if (kind === "date") filters.date = option.dataset.value;
+            else filters.status = option.dataset.value;
+            syncFilterUi();
+            closeMenus();
+            render();
+          });
+        });
+
+        overviewCards.forEach((card) => {
+          card.addEventListener("click", () => {
+            filters.status = card.dataset.overview;
+            syncFilterUi();
+            closeMenus();
+            render();
+          });
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest(".filter-control")) closeMenus();
+        });
+
+        list.addEventListener("click", (event) => {
+          const trigger = event.target.closest("[data-view]");
+          if (!trigger) return;
+          const appointment = appointmentsById.get(trigger.dataset.view);
+          if (appointment) openDialog(appointment);
+        });
+
+        modal.addEventListener("click", (event) => {
+          if (event.target.closest("[data-close-dialog]")) closeDialog();
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          if (!modal.hidden) closeDialog();
+          else closeMenus();
+        });
+
+        syncFilterUi();
+
+        try {
+          const client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) {
+            location.replace("admin-login.html");
+            return;
+          }
+
+          const [requestsResult, usersResult, directoryResult] = await Promise.all([
+            client
+              .from("poke_requests")
+              .select("id, student_id, student_name, student_number, course, faculty_id, purpose, message, status, decline_reason, responded_at, appointment_date, appointment_time, created_at")
+              .eq("request_type", "appointment")
+              .order("created_at", { ascending: false }),
+            client.functions.invoke("admin-users", { method: "GET" }),
+            client.from("faculty_directory").select("id, full_name, department, position"),
+          ]);
+
+          if (requestsResult.error) throw requestsResult.error;
+          if (usersResult.error) console.warn(usersResult.error);
+          if (directoryResult.error) console.warn(directoryResult.error);
+
+          const directory = new Map((directoryResult.data || []).map((teacher) => [teacher.id, teacher]));
+          const accounts = new Map((usersResult.data?.users || []).map((user) => [user.id, user]));
+
+          (requestsResult.data || []).forEach((row) => {
+            const directoryTeacher = directory.get(row.faculty_id) || {};
+            const account = accounts.get(row.faculty_id) || {};
+            const appointment = {
+              id: row.id,
+              student: row.student_name || "Student",
+              studentNumber: row.student_number || "",
+              course: row.course || "",
+              facultyId: row.faculty_id,
+              faculty: directoryTeacher.full_name || account.full_name || "Faculty",
+              purpose: row.purpose || "Consultation",
+              message: row.message || "",
+              status: String(row.status || "pending").toLowerCase(),
+              declineReason: row.decline_reason || "",
+              respondedAt: row.responded_at || "",
+              date: row.appointment_date || "",
+              time: String(row.appointment_time || "").slice(0, 5),
+              createdAt: row.created_at || "",
+            };
+            appointments.push(appointment);
+            appointmentsById.set(appointment.id, appointment);
+          });
+
+          render();
+        } catch (error) {
+          console.error(error);
+          Object.values(totals).forEach((total) => { total.textContent = "—"; });
+          list.innerHTML = `<p class="appointment-empty">${escapeHtml(
+            error?.name === "FunctionsFetchError"
+              ? "Can't reach Supabase. Check your connection and make sure the admin-users function is deployed."
+              : error?.message || "Could not load appointments.",
+          )}</p>`;
+        }
+      })();
+    </script>
+  </body>
+</html>

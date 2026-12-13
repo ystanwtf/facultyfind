@@ -1,0 +1,29 @@
+/* Teacher class schedule */
+.schedule-screen { padding: 18px 14px 100px; }
+.schedule-screen .page-title { font-size: 19px; margin: 8px 0; letter-spacing: 0; }
+.schedule-heading { display: flex; align-items: center; gap: 5px; }
+.schedule-heading h1 { flex: 1; }
+.schedule-heading .icon-button { flex: none; width: 30px; }
+.schedule-screen .page-subtitle { font-size: 12px; margin: 0 8px 6px; }
+.faculty-picker { padding: 12px 10px; }
+.faculty-picker .field-label { font-size: 13px; }
+.faculty-picker .input { height: 32px; padding-left: 12px; font-size: 11px; border-color: var(--line); background: transparent; margin-top: 6px; }
+.faculty-summary { display: flex; gap: 10px; align-items: center; margin-top: 8px; padding: 10px 10px 0; border-top: 1px solid var(--glass-border); }
+.faculty-summary svg { width: 30px; height: 30px; }
+.faculty-summary h2 { margin: 0 0 2px; font-size: 12px; }
+.faculty-summary p { margin: 0 0 3px; font-size: 10px; }
+.faculty-summary .badge { font-size: 9px; padding: 1px 5px; }
+.schedule-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.schedule-stats .card { margin: 0; padding: 6px; text-align: center; font-size: 10px; }
+.schedule-stats strong { display: block; font-size: 12px; }
+.schedule-screen .section-title { margin: 9px 5px 5px; font-size: 12px; }
+.day-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 5px; background: var(--glass); border-radius: var(--radius-pill); box-shadow: var(--shadow); }
+.day-tab { border: 0; background: var(--glass-strong); font-size: 11px; padding: 0; height: 26px; border-radius: var(--radius-pill); cursor: pointer; }
+.day-tab[aria-pressed="true"] { background: var(--navy); color: var(--glass-border); }
+.schedule-card { margin-top: 8px; padding: 9px 12px; }
+.schedule-time { font-size: 10px; border-bottom: 1px solid var(--glass-border); padding: 0 4px 7px; margin: 0 0 8px; }
+.schedule-subject { font-size: 12px; margin: 0 2px 5px; overflow-wrap: anywhere; }
+.schedule-meta { display: flex; align-items: center; gap: 5px; font-size: 10px; margin: 3px 2px; }
+.schedule-meta svg { width: 15px; height: 15px; }
+.schedule-screen .btn-primary { height: 26px; font-size: 10px; margin-top: 6px; }
+.schedule-screen > .btn-primary { margin: 14px 10px 0; width: calc(100% - 20px); height: 30px; }

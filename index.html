@@ -7,7 +7,38 @@
     <title>
       FacultyFind | Welcome
     </title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+    <script>
+      (() => {
+        const linkQuery = new URLSearchParams(location.search);
+        const linkHash = new URLSearchParams(location.hash.slice(1));
+        const linkType = linkQuery.get("type") || linkHash.get("type");
+        const linkError = linkHash.get("error") || linkQuery.get("error");  
+        // Supabase may return a PKCE `code` without a `type` value. Treat it
+        // as an Auth callback as well, otherwise an invitation can fall
+        // through to the Welcome screen.
+        const hasAuthCallback = linkQuery.has("code") || linkHash.has("access_token") || linkHash.has("refresh_token");
+        if (!["invite", "recovery"].includes(linkType) && !linkError && !hasAuthCallback) return;
+
+        // Send invitation and recovery callbacks straight to the set-password
+        // screen. Expired or already-used links also land here so the user gets
+        // an explanation instead of an unexplained welcome screen.
+        const target = new URL("reset-password.html", location.href);
+        linkQuery.forEach((value, key) => {
+          if (!["error", "error_code", "error_description", "type"].includes(key)) {
+            target.searchParams.set(key, value);
+          }
+        });
+        if (linkType) target.searchParams.set("type", linkType);
+        if (linkError) {
+          target.searchParams.set("link_error", linkHash.get("error_code") || linkQuery.get("error_code") || "invalid_link");
+        } else {
+          target.hash = location.hash;
+        }
+        location.replace(target.href);
+      })();
+    </script>
   </head>
   <body class="welcome-body">
     <main class="phone welcome-screen">
@@ -58,6 +89,10 @@
             →
           </span>
         </a>
+        <div class="admin-welcome-link">
+          <p>Are you an Administrator?</p>
+          <a href="admin-login.html">Admin Login</a>
+        </div>
       </div>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">

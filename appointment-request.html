@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#63a7f5">
+    <title>FacultyFind | Appointment Request</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/appointment-request.css?v=20261117">
+  </head>
+  <body class="student-reference-body">
+    <main class="student-reference-screen appointment-request-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <div class="notifications-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+
+      <a class="appointment-back-link" href="student-dashboard.html"><span aria-hidden="true">‹</span>Appointment Request</a>
+      <h1 class="appointment-title">Book a Consultation</h1>
+      <p class="appointment-subtitle">Complete the form to request an appointment.</p>
+
+      <section class="appointment-faculty-card" aria-label="Selected faculty">
+        <p id="appointment-faculty-school">Faculty</p>
+        <h2 id="appointment-faculty-name">Selected Faculty</h2>
+        <span id="appointment-faculty-department">Choose a faculty member from Search</span>
+      </section>
+
+      <form id="appointment-form">
+        <label class="appointment-date-label" for="appointment-date">Appointment Date</label>
+        <div class="appointment-date-control">
+          <span id="appointment-date-label">Select Date</span>
+          <input id="appointment-date" type="date" required aria-label="Appointment date">
+          <button class="appointment-date-picker-button" id="open-date-picker" type="button" aria-label="Choose appointment date">
+            <img src="images/figma/calendar.svg" alt="">
+          </button>
+        </div>
+
+        <label class="appointment-time-label" for="appointment-hour">Available Time</label>
+        <section class="appointment-time-picker" aria-label="Select appointment time">
+          <p>Select Time</p>
+          <div class="appointment-time-fields">
+            <select id="appointment-hour" aria-label="Hour">
+              <option>08</option><option>09</option><option selected>10</option><option>11</option>
+            </select>
+            <span>:</span>
+            <select id="appointment-minute" aria-label="Minute"></select>
+            <button class="appointment-period is-selected" type="button" data-period="AM" aria-pressed="true">AM</button>
+            <button class="appointment-period" type="button" data-period="PM" aria-pressed="false">PM</button>
+          </div>
+          <div class="appointment-time-actions">
+            <button id="cancel-time" type="button">Cancel</button>
+            <button id="apply-time" type="button">Apply</button>
+          </div>
+          <output id="appointment-selected-time" class="sr-only" aria-live="polite">10:30 AM selected</output>
+        </section>
+
+        <label class="appointment-purpose-label" for="appointment-purpose">Purpose of Appointment</label>
+        <select id="appointment-purpose" class="appointment-purpose-select">
+          <option>Academic Consultation</option>
+          <option>Project Consultation</option>
+          <option>Other</option>
+        </select>
+        <button class="appointment-submit-button" type="submit">Submit Request</button>
+        <p class="appointment-submit-status" id="appointment-submit-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <nav class="bottom-nav student-reference-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item active" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item" aria-label="Calendar"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item" aria-label="Notifications"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><img src="images/figma/profile.svg" alt=""></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student/appointments.js?v=20261126g"></script>
+    <script>
+      (() => {
+        const appointmentParams = new URLSearchParams(location.search);
+        const facultyName = appointmentParams.get("faculty") || "Selected Faculty";
+        const facultyStatus = appointmentParams.get("status") || "unavailable";
+        const facultyDepartment = appointmentParams.get("department") || "Choose a faculty member from Search";
+        const facultyId = appointmentParams.get("id") || "";
+
+        document.querySelector("#appointment-faculty-name").textContent = facultyName;
+        document.querySelector("#appointment-faculty-department").textContent = facultyDepartment;
+        document.querySelector("#appointment-form").dataset.facultyStatus = facultyStatus;
+
+        const dateInput = document.querySelector("#appointment-date");
+        const pad = (value) => String(value).padStart(2, "0");
+        const now = new Date();
+        dateInput.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+        document.querySelector("#open-date-picker").addEventListener("click", () => {
+          try {
+            if (typeof dateInput.showPicker === "function") dateInput.showPicker();
+            else throw new Error("Native picker unavailable");
+          } catch {
+            dateInput.focus();
+            dateInput.click();
+          }
+        });
+        dateInput.addEventListener("change", () => {
+          if (!dateInput.value) return;
+          const [year, month, day] = dateInput.value.split("-").map(Number);
+          document.querySelector("#appointment-date-label").textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(year, month - 1, day));
+        });
+
+        let selectedPeriod = "AM";
+        let committedTime = { hour: "10", minute: "30", period: "AM" };
+        const hourSelect = document.querySelector("#appointment-hour");
+        const minuteSelect = document.querySelector("#appointment-minute");
+        const hourChoices = ["12", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"];
+
+        minuteSelect.replaceChildren(new Option("00", "00"), ...Array.from({ length: 60 }, (_, index) => {
+          const minute = pad(index + 1);
+          return new Option(minute, minute);
+        }));
+        minuteSelect.value = committedTime.minute;
+
+        const setHourChoices = (selectedHour) => {
+          hourSelect.replaceChildren(...hourChoices.map((hour) => new Option(hour, hour)));
+          hourSelect.value = hourChoices.includes(selectedHour) ? selectedHour : "10";
+        };
+        const syncPeriodButtons = () => {
+          document.querySelectorAll(".appointment-period").forEach((item) => {
+            const selected = item.dataset.period === selectedPeriod;
+            item.classList.toggle("is-selected", selected);
+            item.setAttribute("aria-pressed", String(selected));
+          });
+        };
+        const nextHour = (hour, period) => {
+          const value = Number(hour);
+          if (value === 11) return { hour: "12", period: period === "AM" ? "PM" : "AM" };
+          if (value === 12) return { hour: "01", period };
+          return { hour: pad(value + 1), period };
+        };
+        const currentSelection = () => ({
+          hour: hourSelect.value,
+          minute: minuteSelect.value,
+          period: selectedPeriod,
+        });
+        const commitSelection = () => {
+          let { hour, minute, period } = currentSelection();
+          if (minute === "60") {
+            const rolled = nextHour(hour, period);
+            hour = rolled.hour;
+            period = rolled.period;
+            minute = "00";
+            selectedPeriod = period;
+            setHourChoices(hour);
+            minuteSelect.value = minute;
+            syncPeriodButtons();
+          }
+          return { hour, minute, period };
+        };
+        const selectedTime = () => {
+          const { hour, minute, period } = currentSelection();
+          return `${hour}:${minute} ${period}`;
+        };
+
+        setHourChoices(committedTime.hour);
+        document.querySelectorAll(".appointment-period").forEach((button) => {
+          button.addEventListener("click", () => {
+            const previousHour = hourSelect.value;
+            selectedPeriod = button.dataset.period;
+            setHourChoices(previousHour);
+            syncPeriodButtons();
+          });
+        });
+        syncPeriodButtons();
+
+        document.querySelector("#apply-time").addEventListener("click", () => {
+          committedTime = commitSelection();
+          document.querySelector("#appointment-selected-time").textContent = `${selectedTime()} selected`;
+          document.querySelector(".appointment-time-picker").classList.add("time-applied");
+        });
+        document.querySelector("#cancel-time").addEventListener("click", () => {
+          selectedPeriod = committedTime.period;
+          setHourChoices(committedTime.hour);
+          minuteSelect.value = committedTime.minute;
+          syncPeriodButtons();
+        });
+
+        const form = document.querySelector("#appointment-form");
+        const submitButton = document.querySelector(".appointment-submit-button");
+        const submitStatus = document.querySelector("#appointment-submit-status");
+
+        const showStatus = (message, kind, action) => {
+          submitStatus.textContent = message;
+          if (action) {
+            const link = document.createElement("a");
+            link.href = action.href;
+            link.textContent = action.label;
+            submitStatus.append(" ", link);
+          }
+          submitStatus.className = `appointment-submit-status${kind === "success" ? " is-success" : kind === "error" ? " is-error" : ""}`;
+        };
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!dateInput.value) {
+            dateInput.reportValidity();
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.textContent = "Sending Request…";
+          showStatus("", "");
+          committedTime = commitSelection();
+
+          try {
+            const request = await window.FacultyFindAppointments.submit({
+              facultyId,
+              faculty: facultyName,
+              facultyDepartment,
+              date: dateInput.value,
+              time: `${committedTime.hour}:${committedTime.minute} ${committedTime.period}`,
+              purpose: document.querySelector("#appointment-purpose").value,
+            });
+            showStatus(`Appointment request sent to ${facultyName}.`, "success");
+            location.href = window.FacultyFindAppointments.requestHref(request);
+          } catch (error) {
+            if (error.code !== "SIGN_IN_REQUIRED") console.error(error);
+            const action = error.code === "SIGN_IN_REQUIRED"
+              ? { href: "signin.html?role=student", label: "Sign in" }
+              : null;
+            showStatus(error.message || "Could not send the appointment request. Please try again.", "error", action);
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Request";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

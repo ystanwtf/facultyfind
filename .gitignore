@@ -7,3 +7,11 @@ write-check.txt
 !.env.example
 *.pem
 *.key
+
+# Local dependencies, CLI cache and QA/reference artifacts
+node_modules/
+supabase/.temp/
+_qa_*/
+design-refs/
+*.docx
+*.pdf

@@ -1,0 +1,16 @@
+/* Teacher profile */
+.page-header { align-items: center; }
+.logo-large .logo-mark { width: 46px; height: 54px; }
+.logo-large .logo-name { font-size: 24px; }
+.logo-large .logo-tag { font-size: 7px; }
+#settings-btn svg { width: 26px; height: 26px; }
+.page-title { margin-top: 6px; }
+
+.profile-card { width: 82%; align-self: center; display: grid; justify-items: center; text-align: center; padding: 20px 16px 16px; }
+.profile-avatar { color: #000; }
+.profile-avatar svg { width: 94px; height: 94px; }
+.profile-name { font: 700 20px var(--font-head); margin: 12px 0 4px; }
+.profile-role { font-size: 13px; margin: 0 0 10px; }
+.profile-card .badge { font-size: 11px; letter-spacing: 0.5px; }
+.info-list-dl { margin: 0; padding: 0 2px; }
+.info-row dd { font-size: 13px; }

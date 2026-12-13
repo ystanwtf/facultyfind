@@ -1,0 +1,179 @@
+/* verify.html — complete screen stylesheet. */
+.scenic-screen {
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #1652a5 url("../../images/login-landscape.svg") center/cover no-repeat;
+}
+
+.status {
+  min-height: 1.1em;
+  margin: 5px 0;
+  color: var(--navy);
+  font-size: .7rem;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden] {
+  display: none;
+}
+
+.single {
+  width: min(100%,var(--phone));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  text-align: center;
+}
+
+.single h1 {
+  font-size: 1.5rem;
+}
+
+header {
+  width: min(100%,var(--phone));
+  margin: 0 auto;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #dce4f0;
+}
+
+header .brand {
+  font-size: 1.2rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav a, nav button {
+  font-size: .7rem;
+  color: #435574;
+}
+
+article {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: white;
+  margin-top: 14px;
+}
+
+article h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+@media (min-width:600px) {
+.single {
+  min-height: min(844px,calc(100vh - 40px));
+  margin: 20px auto;
+  border-radius: 25px;
+  box-shadow: 0 18px 55px #09245d28;
+}
+
+.scenic-screen {
+  padding: 40px 24px;
+}
+}
+
+.scenic-screen {
+  background: #1652a5 url("../../images/login-background.png") center/cover no-repeat;
+}
+
+:root {
+  --phone: 402px;
+}
+
+.single {
+  width: min(100%, 402px);
+  height: 874px;
+  min-height: 874px;
+  overflow-y: auto;
+}
+
+@media (min-width: 600px) {
+.single {
+  height: 874px;
+  min-height: 874px;
+}
+}
+
+html, body {
+  background: #000 !important;
+}
+
+.admin-dashboard-card .status {
+  min-height: 0;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.scenic-screen {
+  width: min(100vw, 402px);
+  min-height: 874px;
+  height: 874px;
+  margin: 20px auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scenic-screen {
+  position: relative;
+  background: #f4f7fa;
+}
+
+.scenic-screen.student-login-screen {
+  background: #f4f7fa url("../../images/figma-login-student.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen {
+  background: #f4f7fa url("../../images/figma-login-teacher.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen .signin-card .logo {
+  top: 62px;
+  left: 43px;
+}
+
+.signin-card > #status, .admin-login-card > #status {
+  position: absolute;
+  top: 410px;
+  left: 17px;
+  width: 299px;
+  margin: 0;
+  font: 500 12px/16px "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+.signin-card > #status:empty, .admin-login-card > #status:empty {
+  display: none;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden], .signup-screen #teacher-details[hidden], .signup-screen #student-details[hidden] {
+  display: none;
+}
+
+.signup-screen > #status {
+  position: absolute;
+  top: 817px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.signup-screen > #status:empty {
+  display: none;
+}

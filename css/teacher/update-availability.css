@@ -1,0 +1,45 @@
+/* Update availability */
+.status-options { display: grid; gap: 10px; margin-top: 12px; }
+.status-option {
+  position: relative;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.status-option input { position: absolute; opacity: 0; pointer-events: none; }
+.status-option-body { display: grid; gap: 10px; }
+.status-option-title { font-size: 14px; }
+.status-check { color: var(--green); opacity: 0; transition: opacity 0.15s ease; }
+.status-check svg { width: 20px; height: 20px; }
+.status-option:has(input:checked) { border-color: var(--blue); background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px var(--blue); }
+.status-option:has(input:checked) .status-check { opacity: 1; }
+.status-option:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+.expiry-card { width: 88%; padding: 16px 20px; }
+.expiry-card.is-disabled { opacity: 0.45; pointer-events: none; }
+.expiry-label { margin: 0 0 12px; font-size: 14px; }
+.time-picker { display: flex; align-items: center; gap: 10px; }
+.select-pill { position: relative; display: inline-flex; align-items: center; }
+.select-pill select {
+  appearance: none; border: 0; outline: none; cursor: pointer;
+  height: 32px; padding: 0 30px 0 16px; border-radius: var(--radius-pill);
+  background: rgba(23, 77, 163, 0.18); color: var(--navy); font-size: 14px;
+}
+.select-pill .icon { position: absolute; right: 8px; pointer-events: none; }
+.select-pill svg { width: 16px; height: 16px; }
+.time-colon { font-weight: 700; }
+.meridiem { display: flex; gap: 2px; margin-left: 4px; }
+.meridiem button { border: 0; background: none; padding: 4px 8px; font-size: 14px; color: rgba(7, 31, 91, 0.3); cursor: pointer; border-radius: 10px; }
+.meridiem button.active { color: var(--navy); }
+.applied { margin: 10px 0 0; min-height: 14px; color: var(--green); font-weight: 600; }
+.expiry-actions { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 8px; }
+.link-btn { border: 0; background: none; cursor: pointer; font-size: 15px; padding: 8px; }
+.apply-btn { border: 0; cursor: pointer; height: 40px; padding: 0 18px; border-radius: var(--radius-pill); background: var(--navy); color: #fff; font-size: 15px; }
+.apply-btn:hover { background: var(--blue); }
+
+.note-card { margin-bottom: 14px; }
+.save-btn { flex: none; }

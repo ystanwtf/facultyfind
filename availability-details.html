@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Availability · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/availability-details.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <a class="back-link" href="teacher-dashboard.html" data-back><span data-icon="back"></span>My Availability</a>
+
+      <h1 class="page-title">Current Status</h1>
+
+      <section class="card status-hero" id="status-hero">
+        <span class="status-icon" id="status-icon" data-icon="check"></span>
+        <p class="status-name" id="status-name">Loading…</p>
+        <span class="badge badge-active" id="status-badge">Active</span>
+        <p class="small" id="status-text">Your availability is currently confirmed.</p>
+      </section>
+
+      <h2 class="section-title">Availability Information</h2>
+      <section class="card">
+        <ul class="plain-list">
+          <li>Start Time: <span id="info-start">—</span></li>
+          <li>Status: <span id="info-status">—</span></li>
+          <li>Expiration: <span id="info-expiry">—</span></li>
+        </ul>
+      </section>
+
+      <h2 class="section-title">Schedule Priority</h2>
+      <section class="card priority-card" id="priority-card">
+        <p>If an ongoing scheduled class is detected, your student-facing status will automatically display <strong>In Class</strong> instead of Available.</p>
+        <p class="priority-live" id="priority-live" hidden></p>
+      </section>
+
+      <div class="spacer"></div>
+      <a class="btn" href="update-availability.html">Update Availability</a>
+    </div>
+
+    <nav data-nav="home"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/availability-details.js?v=20261126e"></script>
+</body>
+</html>

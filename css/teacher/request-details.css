@@ -1,0 +1,19 @@
+/* Request details */
+.back-link { font-size: 16px; margin-top: 14px; }
+.student-card { padding: 18px 20px; margin-top: 8px; }
+.student-name { font: 600 17px var(--font-body); margin: 0; }
+.student-id { font-size: 15px; font-weight: 700; margin: 6px 0 8px; }
+.student-course { font-size: 11px; margin: 0; }
+
+.detail-list { padding: 8px 20px; }
+.detail-item { padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.detail-item:last-child { border-bottom: 0; }
+.detail-item h3 { font: 500 15px var(--font-body); margin: 0 0 8px; }
+.detail-item p { margin: 0; font-size: 13px; line-height: 1.3; }
+
+.deadline-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 14px 16px; margin-top: 12px; }
+.deadline-card h3 { grid-column: 1 / -1; font: 500 15px var(--font-body); margin: 0; }
+.deadline-card .deadline-time { font-size: 15px; font-weight: 600; }
+.deadline-card p { margin: 0; }
+.result-card { margin-top: 12px; font-size: 13px; }
+.result-card p { margin: 4px 0 0; }

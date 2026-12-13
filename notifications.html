@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#63a7f5">
+    <title>FacultyFind | Notifications</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/notifications.css?v=20261117">
+  </head>
+  <body class="student-reference-body">
+    <main class="student-reference-screen student-notifications-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <div class="notifications-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+
+      <h1 class="notifications-title">Notifications</h1>
+      <p class="notifications-subtitle">Stay updated with your appointments.</p>
+
+      <div class="recent-notifications-heading">
+        <h2>Recent Notifications</h2>
+        <button id="mark-all-read" type="button" hidden>Mark all as read</button>
+      </div>
+
+      <section class="notification-list" id="notification-list" aria-label="Recent notifications" aria-live="polite">
+        <p class="notification-empty">No notifications yet. Appointment updates will appear here.</p>
+      </section>
+
+      <nav class="bottom-nav student-reference-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item" aria-label="Calendar"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item active" aria-label="Notifications" aria-current="page"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><img src="images/figma/profile.svg" alt=""></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student/appointments.js?v=20261126g"></script>
+    <script>
+      (() => {
+        const {
+          mine,
+          escapeHtml,
+          statusOf,
+          formatDateLabel,
+          formatClock,
+          relativeTime,
+          requestHref,
+        } = window.FacultyFindAppointments;
+
+        const READ_KEY = "facultyfind-read-notifications";
+        const list = document.querySelector("#notification-list");
+        const markAllButton = document.querySelector("#mark-all-read");
+
+        const readNotifications = () => {
+          try {
+            const stored = JSON.parse(localStorage.getItem(READ_KEY) || "[]");
+            return new Set(Array.isArray(stored) ? stored : []);
+          } catch {
+            return new Set();
+          }
+        };
+
+        const icons = {
+          pending: '<svg class="notification-card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v14H5zM8 3v5m8-5v5M5 10h14M19 14v7m-3.5-3.5h7"/></svg>',
+          confirmed: '<svg class="notification-card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h9.5L20 7v13H5V5.5c0-1.1.9-2 2-2Z"/><path d="M16 3.5V7h4M8 2v4m7-4v4M8 13l2.3 2.3L15 11"/></svg>',
+          declined: '<svg class="notification-card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>',
+        };
+
+        const buildNotification = (request) => {
+          const status = statusOf(request);
+          const faculty = escapeHtml(request.faculty);
+          const date = escapeHtml(formatDateLabel(request.date));
+          const time = escapeHtml(formatClock(request.time));
+          if (status === "confirmed") {
+            return {
+              key: `${request.id}-confirmed`,
+              className: "notification-approved",
+              status,
+              title: "Appointment Confirmed",
+              message: `${faculty} confirmed your appointment on ${date} at ${time}.`,
+            };
+          }
+          if (status === "declined") {
+            return {
+              key: `${request.id}-declined`,
+              className: "notification-declined",
+              status,
+              title: "Appointment Declined",
+              message: `${faculty} declined your appointment request.`,
+            };
+          }
+          return {
+            key: `${request.id}-pending`,
+            className: "notification-update",
+            status,
+            title: "Appointment Request Sent",
+            message: `Your request to ${faculty} is waiting for approval.`,
+          };
+        };
+
+        const render = async () => {
+          const requests = await mine();
+          const read = readNotifications();
+          const notifications = requests
+            .map((request) => ({ request, details: buildNotification(request) }))
+            .sort((a, b) =>
+              new Date(b.request.submittedAt || 0) - new Date(a.request.submittedAt || 0));
+
+          if (!notifications.length) {
+            list.innerHTML = '<p class="notification-empty">No notifications yet. Appointment updates will appear here.</p>';
+            markAllButton.hidden = true;
+            return;
+          }
+
+          list.innerHTML = notifications.map(({ request, details }) => `
+            <a class="notification-card ${details.className}${read.has(details.key) ? " is-read" : ""}"
+               href="${requestHref(request)}"
+               data-notification="${escapeHtml(details.key)}">
+              ${icons[details.status] || icons.pending}
+              <h3>${details.title}</h3>
+              <p>${details.message}</p>
+              <time${request.submittedAt ? ` datetime="${escapeHtml(request.submittedAt)}"` : ""}>${escapeHtml(relativeTime(request.submittedAt))}</time>
+            </a>`).join("");
+
+          const allRead = notifications.every(({ details }) => read.has(details.key));
+          markAllButton.hidden = false;
+          markAllButton.disabled = allRead;
+          markAllButton.textContent = allRead ? "All caught up" : "Mark all as read";
+        };
+
+        markAllButton.addEventListener("click", () => {
+          const read = readNotifications();
+          list.querySelectorAll("[data-notification]").forEach((card) => {
+            read.add(card.dataset.notification);
+            card.classList.add("is-read");
+          });
+          localStorage.setItem(READ_KEY, JSON.stringify([...read]));
+          markAllButton.disabled = true;
+          markAllButton.textContent = "All caught up";
+        });
+
+        render().catch((error) => {
+          console.error(error);
+          list.innerHTML = '<p class="notification-empty">Could not load your notifications. Please try again.</p>';
+          markAllButton.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

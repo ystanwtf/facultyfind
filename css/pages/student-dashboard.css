@@ -1,0 +1,1608 @@
+/* student-dashboard.html — complete screen stylesheet. */
+.scenic-screen {
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #1652a5 url("../../images/login-landscape.svg") center/cover no-repeat;
+}
+
+.status {
+  min-height: 1.1em;
+  margin: 5px 0;
+  color: var(--navy);
+  font-size: .7rem;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden] {
+  display: none;
+}
+
+header {
+  width: min(100%,var(--phone));
+  margin: 0 auto;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #dce4f0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav a, nav button {
+  font-size: .7rem;
+  color: #435574;
+}
+
+article {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: white;
+  margin-top: 14px;
+}
+
+article h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+@media (min-width:600px) {
+.scenic-screen {
+  padding: 40px 24px;
+}
+}
+
+.scenic-screen {
+  background: #1652a5 url("../../images/login-background.png") center/cover no-repeat;
+}
+
+.dashboard-body {
+  min-height: 100vh;
+  padding: 0;
+  background: #e9edf4 url("../../images/login-background.png") center/cover fixed no-repeat;
+  color: #082756;
+}
+
+.student-dashboard {
+  position: relative;
+  width: min(100%,410px);
+  height: 100svh;
+  min-height: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 0 28px 94px;
+  background: linear-gradient(180deg,#8cbdf2a8 0%,#87b9f0a8 54%,#6fa8e3ba 100%);
+  isolation: isolate;
+}
+
+.student-dashboard:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,#8dbdf4a8 0%,#91b9ee94 52%,#77a9dd9c 100%);
+  backdrop-filter: blur(3px);
+}
+
+.dashboard-head {
+  position: relative;
+  margin: 3px -28px 0;
+  padding: 25px 21px 14px;
+  border: 1px solid #ffffffa8;
+  border-radius: 29px;
+  background: linear-gradient(135deg,#c1dcffdd,#9dc8f5d9);
+  box-shadow: 0 13px 25px #123b6b30;
+}
+
+.dash-brand-row {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dash-brand {
+  display: block;
+  width: 190px;
+  height: 65px;
+  overflow: hidden;
+}
+
+.dash-brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.notification-button {
+  width: 35px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #092858;
+}
+
+.notification-button svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashboard-head h1 {
+  margin: 7px 0 2px;
+  font: 800 1.08rem Manrope,"DM Sans",sans-serif;
+  letter-spacing: -.025em;
+}
+
+.dash-subtitle {
+  margin: 0 0 7px;
+  font-size: .81rem;
+  color: #173960;
+}
+
+.availability-section {
+  padding-top: 20px;
+}
+
+.availability-section>h2 {
+  margin: 0 0 9px -3px;
+  font: 700 .87rem Manrope,"DM Sans",sans-serif;
+  color: #062753;
+}
+
+.faculty-list {
+  display: grid;
+  gap: 13px;
+}
+
+.faculty-card {
+  min-height: 151px;
+  padding: 11px 12px 8px;
+  border: 1px solid #ffffffb5;
+  border-radius: 25px;
+  background: linear-gradient(135deg,#e5f0ffdc,#d8e7fbce);
+  box-shadow: 0 10px 20px #102d5a35;
+  backdrop-filter: blur(16px);
+}
+
+.faculty-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 51px;
+}
+
+.avatar {
+  width: 47px;
+  height: 47px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #020406;
+  color: white;
+}
+
+.avatar svg {
+  width: 35px;
+  height: 35px;
+  fill: white;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.avatar-class svg {
+  fill: none;
+  stroke: #fff;
+}
+
+.faculty-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.faculty-copy h3 {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #101b2b;
+}
+
+.faculty-copy p {
+  margin: 0;
+  color: #303d50;
+  font-size: .68rem;
+  line-height: 1.25;
+}
+
+.availability-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 13px;
+  border-radius: 20px;
+  background: #078a53;
+  color: #fff;
+  font-size: .67rem;
+  line-height: 1.2;
+  box-shadow: 0 3px 8px #174b5230;
+}
+
+.availability-pill.in-class {
+  background: #ffbe00;
+  color: #6a4b00;
+}
+
+.faculty-arrow {
+  flex: none;
+  align-self: flex-start;
+  padding: 0 7px;
+  color: #092d5c;
+  text-decoration: none;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.availability-note {
+  margin: 4px 2px 6px;
+  color: #28374a;
+  font-size: .61rem;
+}
+
+.details-button {
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffffc9;
+  border-radius: 26px;
+  background: #ffffff9e;
+  color: #16253c;
+  text-decoration: none;
+  font-size: .79rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px #2c4a6d17;
+}
+
+.details-button:hover {
+  background: #fff;
+  text-decoration: none;
+}
+
+.class-card {
+  min-height: 188px;
+  padding: 11px 11px 11px;
+  background: linear-gradient(120deg,#e9f2ffdf 0%,#dce8f9df 57%,#ffe7c9d9 100%);
+}
+
+.requests-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 17px 0 0;
+  padding: 0 9px;
+  color: #112e55;
+  text-decoration: none;
+}
+
+.request-bell {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.requests-link strong {
+  display: block;
+  font-size: .77rem;
+  font-weight: 600;
+}
+
+.requests-link small {
+  display: block;
+  margin-top: 2px;
+  font-size: .62rem;
+  color: #243b59;
+}
+
+.request-arrow {
+  margin-left: auto;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.empty-results {
+  margin: 6px 0;
+  padding: 24px 12px;
+  border: 1px solid #ffffffb3;
+  border-radius: 22px;
+  background: #e5effbd1;
+  text-align: center;
+  font-size: .8rem;
+}
+
+.empty-results[hidden], .faculty-card[hidden] {
+  display: none;
+}
+
+.bottom-nav {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 32px;
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 7px;
+  border: 1px solid #ffffffa6;
+  border-radius: 27px;
+  background: #001c55;
+  box-shadow: 0 11px 24px #07225250;
+}
+
+.nav-item {
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #f5f8ff;
+  text-decoration: none;
+}
+
+.nav-item svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item:nth-child(2) svg, .nav-item:nth-child(4) svg {
+  fill: none;
+}
+
+.nav-item.active {
+  width: 61px;
+  height: 61px;
+  background: #ffbb00;
+  color: white;
+  box-shadow: 0 3px 7px #00143c40;
+}
+
+.nav-item.active svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-item .calendar-fill {
+  fill: #ffbb00;
+  stroke: none;
+}
+
+.dashboard-status {
+  position: absolute;
+  bottom: 2px;
+  left: 18px;
+  right: 18px;
+  text-align: center;
+  color: #fff;
+}
+
+@media (max-height:790px) {
+.student-dashboard {
+  min-height: 0;
+  padding-bottom: 88px;
+}
+
+.dashboard-head {
+  padding-top: 18px;
+}
+
+.availability-section {
+  padding-top: 15px;
+}
+
+.faculty-list {
+  gap: 9px;
+}
+
+.faculty-card {
+  min-height: 142px;
+  padding-top: 9px;
+}
+
+.class-card {
+  min-height: 178px;
+}
+
+.bottom-nav {
+  bottom: 20px;
+}
+}
+
+@media (min-width:600px) {
+.student-dashboard {
+  height: min(900px,calc(100vh - 36px));
+  min-height: 760px;
+  margin: 18px auto;
+  border: 1px solid #ffffffb3;
+  border-radius: 30px;
+  box-shadow: 0 18px 55px #09245d40;
+}
+
+.dashboard-head {
+  border-radius: 28px 28px 29px 29px;
+}
+}
+
+.dashboard-body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.student-dashboard {
+  height: auto;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-bottom: 22px;
+}
+
+.bottom-nav {
+  position: sticky;
+  left: auto;
+  right: auto;
+  bottom: 14px;
+  margin: 24px 6px 0;
+}
+
+.dashboard-status {
+  position: static;
+  margin: 4px 0 0;
+}
+
+@media (min-width:600px) {
+.student-dashboard {
+  height: auto;
+  min-height: calc(100vh - 36px);
+  overflow: visible;
+}
+}
+
+:root {
+  --phone: 402px;
+}
+
+.student-dashboard {
+  width: min(100%, 402px);
+  min-height: 874px;
+}
+
+.student-dashboard {
+  height: 874px;
+  overflow-y: auto;
+}
+
+.availability-panel > .availability-pill {
+  margin: 0 5px;
+  padding: 4px 14px;
+  font-size: .65rem;
+}
+
+.availability-pill.is-unavailable {
+  background: #b93646;
+}
+
+.student-dashboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-dashboard > .dashboard-head, .student-dashboard > .availability-section, .student-dashboard > .requests-link {
+  flex: none;
+}
+
+.student-dashboard > .bottom-nav {
+  width: auto;
+  margin: auto 6px 0;
+}
+
+.student-dashboard > .dashboard-status {
+  position: absolute;
+  bottom: 0;
+}
+
+.dashboard-head h1 {
+  font-size: 1.15rem;
+}
+
+.dash-subtitle {
+  font-size: .85rem;
+}
+
+.availability-section > h2 {
+  font-size: .93rem;
+}
+
+.faculty-copy h3 {
+  font-size: .89rem;
+}
+
+.faculty-copy p {
+  font-size: .72rem;
+}
+
+.availability-note {
+  font-size: .65rem;
+}
+
+.details-button {
+  font-size: .83rem;
+}
+
+.requests-link strong {
+  font-size: .82rem;
+}
+
+.requests-link small {
+  font-size: .66rem;
+}
+
+.dash-brand {
+  width: 210px;
+  height: 72px;
+}
+
+.dash-brand-row {
+  height: 100px;
+}
+
+.dash-brand {
+  width: 290px;
+  height: 100px;
+}
+
+.dash-brand-row {
+  height: 50px;
+}
+
+.dash-brand {
+  width: 145px;
+  height: 50px;
+}
+
+.student-dashboard {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.student-dashboard > .bottom-nav {
+  margin: 0 6px;
+}
+
+.student-dashboard {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.student-dashboard > .availability-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-dashboard .faculty-list {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.student-dashboard .available-card, .student-dashboard .class-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-dashboard .details-button, .student-dashboard .class-details {
+  margin-top: auto;
+}
+
+.student-dashboard > .bottom-nav {
+  margin: 0 6px;
+}
+
+.student-dashboard > .availability-section {
+  flex: none;
+  display: block;
+}
+
+.student-dashboard .faculty-list {
+  flex: none;
+  grid-template-rows: auto auto;
+}
+
+.student-dashboard .available-card, .student-dashboard .class-card {
+  height: auto;
+}
+
+.student-dashboard .details-button {
+  margin-top: 0;
+}
+
+.student-dashboard .class-details {
+  margin-top: 9px;
+}
+
+.dashboard-body {
+  background: #202124;
+}
+
+.notification-button {
+  flex: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.notification-button:hover {
+  text-decoration: none;
+}
+
+.notification-button:focus-visible, .nav-item:focus-visible, .requests-link:focus-visible, .details-button:focus-visible {
+  outline: 3px solid #ffbe00;
+  outline-offset: 3px;
+}
+
+.search-bottom-nav .nav-item {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+}
+
+.search-bottom-nav .nav-item img {
+  display: block;
+}
+
+.search-bottom-nav .nav-item.active {
+  width: 44px;
+  height: 44px;
+  border-radius: 24px;
+  color: white;
+  background: transparent;
+  transform: translateX(-2px);
+}
+
+.search-bottom-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+.student-dashboard {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 24px 22px;
+}
+
+.student-dashboard .dashboard-head {
+  flex: none;
+  margin: 3px -24px 0;
+  padding: 10px 21px 11px;
+  border: 1px solid #ffffffad;
+  border-radius: 0 0 25px 25px;
+  background: linear-gradient(135deg, #b6d5f8e8, #9cc5f0e0);
+  box-shadow: 0 10px 22px #123b6b2b;
+}
+
+.student-dashboard .dash-brand-row {
+  height: 70px;
+}
+
+.student-dashboard .dash-brand {
+  width: 175px;
+  height: 60px;
+}
+
+.student-dashboard .dashboard-head h1 {
+  margin: 3px 0 2px;
+  font-size: 1.12rem;
+}
+
+.student-dashboard .dash-subtitle {
+  margin: 0;
+  font-size: .79rem;
+}
+
+.student-dashboard > .requests-link {
+  flex: none;
+  margin: 9px 14px 7px;
+  padding: 0 5px;
+}
+
+.student-dashboard .request-bell svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.student-dashboard .availability-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+.student-dashboard .availability-section > h2 {
+  flex: none;
+  margin: 0 0 7px 0;
+  font-size: .86rem;
+}
+
+.student-dashboard .faculty-list {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr 1.2fr 1fr;
+  gap: 8px;
+}
+
+.student-dashboard .student-faculty-card {
+  min-height: 0;
+  height: 100%;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 23px;
+}
+
+.student-dashboard .faculty-summary {
+  min-height: 48px;
+  gap: 10px;
+}
+
+.student-dashboard .avatar {
+  width: 46px;
+  height: 46px;
+}
+
+.student-dashboard .faculty-copy h3 {
+  font-size: .82rem;
+}
+
+.student-dashboard .faculty-copy p {
+  font-size: .64rem;
+}
+
+.student-dashboard .availability-pill {
+  margin-top: 3px;
+  padding: 4px 12px;
+  font-size: .62rem;
+}
+
+.student-dashboard .availability-pill.in-class {
+  background: #ffca3d;
+  color: #624c00;
+}
+
+.student-dashboard .unavailable-pill {
+  background: #f24b4b;
+  color: #fff;
+}
+
+.student-dashboard .availability-note {
+  margin: 4px 3px 6px;
+  color: #33465d;
+  font-size: .62rem;
+}
+
+.student-dashboard .class-details {
+  margin: 6px 3px 6px;
+  padding: 7px 0 0;
+  border-top: 1px solid #ffffffb8;
+}
+
+.student-dashboard .room {
+  font-size: .71rem;
+}
+
+.student-dashboard .room small {
+  font-size: .58rem;
+}
+
+.student-dashboard .ends {
+  margin-top: 6px;
+  font-size: .66rem;
+}
+
+.student-dashboard .poke-button {
+  min-height: 34px;
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #ffffffc9;
+  border-radius: 22px;
+  background: #ffffff9c;
+  color: #172a43;
+  font: 600 .76rem "DM Sans", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 9px #2847661c;
+}
+
+.student-dashboard .poke-button svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.student-dashboard .poke-button:hover, .student-dashboard .poke-button.poke-sent {
+  background: #d9f4e7;
+  color: #087748;
+}
+
+.student-dashboard .poke-button:disabled {
+  cursor: default;
+}
+
+.student-dashboard .class-card .poke-button {
+  margin-top: auto;
+}
+
+.student-dashboard .class-card .details-button {
+  min-height: 34px;
+  margin-top: 6px;
+  font-size: .75rem;
+}
+
+.student-dashboard > .bottom-nav {
+  flex: none;
+  width: auto;
+  margin: 10px 0 0;
+}
+
+@media (min-width: 600px) {
+.student-dashboard {
+  padding-right: 24px;
+  padding-left: 24px;
+}
+}
+
+.student-dashboard .dash-brand-row {
+  height: 84px;
+}
+
+.student-dashboard .dash-brand {
+  width: 200px;
+  height: 68px;
+}
+
+.student-dashboard > .requests-link {
+  margin-bottom: 15px;
+}
+
+.student-dashboard .faculty-list {
+  margin: 0 5px;
+  grid-template-rows: 1fr 1.25fr 1fr;
+}
+
+.student-dashboard .availability-pill:not(.in-class):not(.unavailable-pill) {
+  background: #35e5a3;
+  color: #087749;
+}
+
+.student-dashboard {
+  padding-bottom: 34px;
+}
+
+.student-dashboard .dash-brand-row {
+  height: 87px;
+}
+
+.student-dashboard .dash-brand {
+  width: 210px;
+  height: 72px;
+}
+
+.student-dashboard > .requests-link {
+  margin-bottom: 28px;
+}
+
+.student-dashboard > .availability-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-dashboard .faculty-list {
+  grid-template-rows: 1fr 1.25fr 1fr;
+}
+
+.student-dashboard > .bottom-nav {
+  margin-top: 18px;
+}
+
+.dashboard-body {
+  background: #1f1f1f;
+}
+
+.student-dashboard .availability-section > h2 {
+  margin-left: 7px;
+}
+
+.student-dashboard > .requests-link {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.student-dashboard {
+  height: 874px;
+  min-height: 874px;
+  overflow: visible;
+  padding: 0 27px 32px;
+}
+
+.student-dashboard .dashboard-head {
+  height: 158px;
+  margin: 0 -27px;
+  padding: 9px 23px 10px;
+  border-radius: 0 0 25px 25px;
+}
+
+.student-dashboard .dash-brand-row {
+  height: 86px;
+}
+
+.student-dashboard .dash-brand {
+  width: 600px;
+  height: 120px;
+}
+
+.student-dashboard .dashboard-head h1 {
+  margin: 2px 0 2px;
+  font-size: 1.14rem;
+}
+
+.student-dashboard .dash-subtitle {
+  font-size: .79rem;
+}
+
+.student-dashboard > .requests-link {
+  height: 41px;
+  margin: 10px 23px 18px;
+  padding: 0;
+}
+
+.student-dashboard > .availability-section {
+  flex: none;
+  height: 541px;
+}
+
+.student-dashboard .availability-section > h2 {
+  height: 3px;
+  margin: 0 5px 10px;
+  font-size: .86rem;
+}
+
+.student-dashboard .faculty-list {
+  flex: none;
+  height: 514px;
+  margin: 0 5px;
+  grid-template-rows: 150px 191px 151px;
+  gap: 11px;
+}
+
+.student-dashboard .student-faculty-card {
+  padding: 10px 12px;
+}
+
+.student-dashboard > .bottom-nav {
+  height: 62px;
+  min-height: 62px;
+  margin: 12px 6px 0;
+}
+
+.student-dashboard {
+  display: block;
+  width: 402px;
+  height: 874px;
+  min-height: 874px;
+  padding: 0;
+  overflow: visible;
+  background: #88b8ef url("../../images/figma-dashboard-raw-1.png") -91px 0 / 583px 874px no-repeat;
+}
+
+.student-dashboard::before {
+  display: none;
+}
+
+.student-dashboard .dashboard-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 402px;
+  height: 158px;
+  margin: 0;
+  padding: 0;
+  border-radius: 25px;
+  background: rgb(255 255 255 / 30%);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(12.5px);
+}
+
+.student-dashboard .dash-brand-row {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  display: block;
+  width: 178px;
+  height: 89px;
+  overflow: visible;
+}
+
+.student-dashboard .dash-brand {
+  position: absolute;
+  top: -21px;
+  left: 13px;
+  width: 251px;
+  height: 167px;
+}
+
+.student-dashboard .dash-brand img {
+  width: 251px;
+  height: 167px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.student-dashboard .notification-button {
+  position: absolute;
+  top: 54px;
+  left: 348px;
+  width: 34px;
+  height: 32px;
+}
+
+.student-dashboard .notification-button svg {
+  width: 34px;
+  height: 32px;
+}
+
+.student-dashboard .dashboard-head h1 {
+  position: absolute;
+  top: 98px;
+  left: 26px;
+  width: 280px;
+  height: 34px;
+  margin: 0;
+  color: #09265f;
+  font: 700 20px/34px Poppins, sans-serif;
+  letter-spacing: 0;
+}
+
+.student-dashboard .dash-subtitle {
+  position: absolute;
+  top: 128px;
+  left: 28px;
+  margin: 0;
+  color: #001e55;
+  font: 500 13px/19px Montserrat, sans-serif;
+}
+
+.student-dashboard > .requests-link {
+  position: absolute;
+  top: 168px;
+  left: 45px;
+  right: 45px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  align-items: flex-start;
+  color: #000;
+  font-family: Montserrat, sans-serif;
+}
+
+.student-dashboard .request-bell {
+  width: 19px;
+  height: 21px;
+  margin-top: 1px;
+}
+
+.student-dashboard .request-bell svg {
+  width: 19px;
+  height: 21px;
+  stroke-width: 1.6;
+}
+
+.student-dashboard .requests-link strong {
+  font: 500 14px/21px Montserrat, sans-serif;
+}
+
+.student-dashboard .requests-link small {
+  margin-top: 6px;
+  color: #000;
+  font: 400 11px/19px Montserrat, sans-serif;
+  white-space: nowrap;
+}
+
+.student-dashboard .request-arrow {
+  margin-top: -4px;
+  color: #000;
+  font-size: 30px;
+}
+
+.student-dashboard > .availability-section {
+  position: absolute;
+  top: 222px;
+  left: 0;
+  width: 402px;
+  height: 538px;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.student-dashboard .availability-section > h2 {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  height: 19px;
+  margin: 0;
+  color: #000;
+  font: 600 14px/19px Montserrat, sans-serif;
+}
+
+.student-dashboard .faculty-list {
+  position: absolute;
+  top: 28px;
+  left: 31px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 340px;
+  height: 510px;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.student-dashboard .faculty-list::-webkit-scrollbar {
+  display: none;
+}
+
+.student-dashboard .student-faculty-card {
+  position: relative;
+  left: auto;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 340px;
+  height: 151px;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 20px 15px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 25px;
+  background: rgb(255 255 255 / 30%);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(12.5px);
+}
+
+.student-dashboard .available-card {
+  top: auto;
+  height: 151px;
+}
+
+.student-dashboard .class-card {
+  top: auto;
+  height: 191px;
+  background: rgb(255 255 255 / 30%);
+}
+
+.student-dashboard .unavailable-card {
+  top: auto;
+  height: 151px;
+}
+
+.student-dashboard .faculty-summary {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  right: 20px;
+  min-height: 48px;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.student-dashboard .faculty-summary:focus-visible {
+  outline: 2px solid #001e55;
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.student-dashboard .avatar {
+  width: 50px;
+  height: 48px;
+}
+
+.student-dashboard .faculty-copy h3 {
+  margin: 0;
+  overflow: hidden;
+  color: #000;
+  font: 500 14px/19px Montserrat, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-dashboard .faculty-copy p {
+  margin: 0;
+  overflow: hidden;
+  color: #000;
+  font: 400 11px/19px Montserrat, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-dashboard .availability-pill {
+  height: 25px;
+  margin-top: 0;
+  padding: 4px 14px;
+  color: #000;
+  font: 500 11px/17px Montserrat, sans-serif;
+}
+
+.student-dashboard .availability-note {
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  margin: 0;
+  color: #000;
+  font: 400 11px/16px Montserrat, sans-serif;
+}
+
+.student-dashboard .poke-button {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  width: 300px;
+  min-height: 33px;
+  height: 33px;
+  margin: 0;
+  border: 1px solid rgb(255 255 255 / 40%);
+  background: rgb(255 255 255 / 30%);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(12.5px);
+  color: #000;
+  font: 500 15px/19px Montserrat, sans-serif;
+}
+
+.student-dashboard .class-card .poke-button {
+  top: 102px;
+  bottom: auto;
+  left: 20px;
+  margin: 0;
+}
+
+.student-dashboard .class-card .details-button {
+  position: absolute;
+  top: 143px;
+  left: 20px;
+  width: 300px;
+  min-height: 33px;
+  height: 33px;
+  margin-top: 8px;
+  color: #000;
+  font: 500 15px/19px Montserrat, sans-serif;
+}
+
+.student-dashboard .class-details {
+  display: none;
+}
+
+.student-dashboard .class-card::after {
+  position: absolute;
+  top: 94px;
+  left: 17px;
+  right: 17px;
+  height: 1px;
+  background: rgb(255 255 255 / 40%);
+  content: "";
+}
+
+.student-dashboard > .bottom-nav {
+  position: absolute;
+  top: 774px;
+  right: auto;
+  bottom: auto;
+  left: 26px;
+  box-sizing: border-box;
+  width: 350px;
+  height: 65px;
+  min-height: 65px;
+  margin: 0;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+}
+
+.student-dashboard .nav-item.active {
+  width: 65px;
+  height: 44px;
+}
+
+.student-dashboard .dashboard-status {
+  display: none;
+}
+
+.student-reference-nav .nav-item {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 24px;
+  color: white;
+  background: transparent;
+}
+
+.student-reference-nav .nav-item img {
+  display: block;
+  max-width: none;
+}
+
+.student-reference-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+.dashboard-body {
+  background: #000;
+}
+
+.student-dashboard > .bottom-nav {
+  padding: 0 12px;
+  justify-content: space-around;
+  border: 1px solid #ffffff66;
+  background: #001e55;
+}
+
+.student-dashboard > .bottom-nav .nav-item {
+  position: relative;
+  z-index: 0;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  isolation: isolate;
+}
+
+.student-dashboard > .bottom-nav .nav-item img {
+  display: block;
+  max-width: none;
+}
+
+.student-dashboard > .bottom-nav .nav-item.active {
+  width: 44px;
+  height: 44px;
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.student-dashboard > .bottom-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+html, body {
+  background: #000 !important;
+}
+
+.admin-user-filters button.active {
+  border-color: #ffbd00;
+  color: #092353;
+  background: #ffbd00;
+}
+
+.admin-dashboard-card .status {
+  min-height: 0;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.admin-users-screen .admin-user-filters button.active {
+  border-color: #ffbd00;
+  color: #102343;
+  background: #ffbd00;
+}
+
+.scenic-screen {
+  width: min(100vw, 402px);
+  min-height: 874px;
+  height: 874px;
+  margin: 20px auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scenic-screen {
+  position: relative;
+  background: #f4f7fa;
+}
+
+.scenic-screen.student-login-screen {
+  background: #f4f7fa url("../../images/figma-login-student.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen {
+  background: #f4f7fa url("../../images/figma-login-teacher.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen .signin-card .logo {
+  top: 62px;
+  left: 43px;
+}
+
+.signin-card > #status, .admin-login-card > #status {
+  position: absolute;
+  top: 410px;
+  left: 17px;
+  width: 299px;
+  margin: 0;
+  font: 500 12px/16px "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+.signin-card > #status:empty, .admin-login-card > #status:empty {
+  display: none;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden], .signup-screen #teacher-details[hidden], .signup-screen #student-details[hidden] {
+  display: none;
+}
+
+.signup-screen > #status {
+  position: absolute;
+  top: 817px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.signup-screen > #status:empty {
+  display: none;
+}
+
+.teacher-header .notification-button {
+  position: absolute;
+  top: 76px;
+  right: 22px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: #061f55;
+}
+
+.teacher-header .notification-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.availability-panel > .availability-pill {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 15px;
+  border: 0;
+  border-radius: 16px;
+  background: #087c45;
+  color: #d1ffdb;
+  font: 500 10px/12px Montserrat, "DM Sans", sans-serif;
+}
+
+.availability-pill.is-unavailable {
+  background: #a63745;
+  color: #fff;
+}
+
+.teacher-bottom-nav .nav-item {
+  width: 52px;
+  height: 48px;
+  border-radius: 24px;
+  color: #fff;
+}
+
+.teacher-bottom-nav .nav-item svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.teacher-bottom-nav .nav-item:nth-child(2) svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.teacher-bottom-nav .nav-item:nth-child(4) svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.teacher-bottom-nav .nav-item.active {
+  width: 62px;
+  height: 45px;
+  background: #ffb900;
+  box-shadow: none;
+}
+
+.teacher-bottom-nav .nav-item.active svg {
+  width: 25px;
+  height: 25px;
+}

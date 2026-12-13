@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Teaching Week · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/teaching-week.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <div data-logo></div>
+      <a class="back-link icon-only" href="todays-classes.html" data-back aria-label="Back"><span data-icon="back"></span></a>
+
+      <h1 class="page-title">My Teaching Week</h1>
+
+      <a class="card week-range" href="teacher-calendar.html">
+        <span id="week-range">—</span>
+        <span data-icon="calendarOutline"></span>
+      </a>
+
+      <div id="week-days" class="week-days">
+        <p class="card empty">Loading schedule…</p>
+      </div>
+    </div>
+
+    <nav data-nav="home"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/teaching-week.js?v=20261126e"></script>
+</body>
+</html>

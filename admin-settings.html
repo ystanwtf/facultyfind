@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Settings</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-settings.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-settings-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <a class="admin-settings-back" href="admin-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        <span>Admin Dashboard</span>
+      </a>
+
+      <h1>Settings</h1>
+      <p class="admin-settings-subtitle">Manage your account and application preferences.</p>
+
+      <nav class="admin-settings-menu" aria-label="Settings">
+        <button class="admin-settings-card" type="button" aria-haspopup="dialog" aria-controls="admin-profile-dialog" data-settings-dialog="admin-profile-dialog">
+          <span class="admin-settings-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 7.7 7 9 4-1.3 7-4.4 7-9V6l-7-3Z"/><circle cx="12" cy="10.2" r="2.2"/><path d="M8.5 16.4c.8-2 2-3 3.5-3s2.7 1 3.5 3"/></svg>
+          </span>
+          <span class="admin-settings-card-copy">
+            <strong>Admin Profile</strong>
+            <small>View and update your administrator information.</small>
+          </span>
+          <svg class="admin-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <button class="admin-settings-card" type="button" aria-haspopup="dialog" aria-controls="admin-preferences-dialog" data-settings-dialog="admin-preferences-dialog">
+          <span class="admin-settings-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 8h10M9 6v4M15 11h2M16 9v4"/></svg>
+          </span>
+          <span class="admin-settings-card-copy">
+            <strong>System Preferences</strong>
+            <small>Configure application preferences.</small>
+          </span>
+          <svg class="admin-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <button class="admin-settings-card" type="button" aria-haspopup="dialog" aria-controls="admin-activity-dialog" data-settings-dialog="admin-activity-dialog">
+          <span class="admin-settings-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><circle cx="12" cy="14" r="3"/><path d="M12 12.8V14l.9.7"/></svg>
+          </span>
+          <span class="admin-settings-card-copy">
+            <strong>Activity Logs</strong>
+            <small>Review administrative activities.</small>
+          </span>
+          <svg class="admin-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <a class="admin-settings-card" href="admin-security.html">
+          <span class="admin-settings-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 7.7 7 9 4-1.3 7-4.4 7-9V6l-7-3Z"/><circle cx="12" cy="11" r="2.1"/><path d="M10.8 12.6 10 16h4l-.8-3.4"/></svg>
+          </span>
+          <span class="admin-settings-card-copy">
+            <strong>Security &amp; Access</strong>
+            <small>Manage passwords and account security.</small>
+          </span>
+          <svg class="admin-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+      </nav>
+
+      <section class="admin-settings-account-card" aria-labelledby="admin-account-title">
+        <h2 id="admin-account-title">Account Information</h2>
+        <dl>
+          <div>
+            <dt>Security &amp; Access</dt>
+            <dd>Administrator</dd>
+          </div>
+          <div>
+            <dt>Account Status</dt>
+            <dd><span class="admin-settings-badge">Active</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger selected" aria-current="page" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <dialog class="admin-settings-dialog" id="admin-profile-dialog" aria-labelledby="admin-profile-title">
+      <div class="admin-settings-sheet">
+        <header class="admin-settings-dialog-head">
+          <div>
+            <h2 id="admin-profile-title">Admin Profile</h2>
+            <p>Your administrator account information.</p>
+          </div>
+          <button class="admin-settings-close" type="button" data-close-dialog aria-label="Close admin profile">×</button>
+        </header>
+        <form class="admin-settings-form" id="admin-profile-form">
+          <label class="admin-settings-field">
+            <span>Display Name</span>
+            <input name="full_name" type="text" maxlength="80" autocomplete="name" placeholder="Administrator" required>
+          </label>
+          <label class="admin-settings-field">
+            <span>Email Address</span>
+            <input name="email" type="email" readonly aria-readonly="true">
+          </label>
+          <div class="admin-settings-meta-row">
+            <span>Account Role</span>
+            <strong>Administrator</strong>
+          </div>
+          <p class="admin-settings-feedback" id="admin-profile-feedback" role="status" aria-live="polite"></p>
+          <div class="admin-settings-dialog-actions">
+            <button class="admin-settings-signout-device" id="admin-signout-device" type="button">Sign Out</button>
+            <button class="admin-settings-primary" type="submit">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="admin-settings-dialog" id="admin-preferences-dialog" aria-labelledby="admin-preferences-title">
+      <div class="admin-settings-sheet">
+        <header class="admin-settings-dialog-head">
+          <div>
+            <h2 id="admin-preferences-title">System Preferences</h2>
+            <p>Adjust how the admin screens behave on this device.</p>
+          </div>
+          <button class="admin-settings-close" type="button" data-close-dialog aria-label="Close system preferences">×</button>
+        </header>
+        <label class="admin-settings-switch-row">
+          <span class="admin-settings-switch-copy">
+            <strong>Reduce motion</strong>
+            <small>Limit transitions and animated effects across the admin screens.</small>
+          </span>
+          <input class="admin-settings-switch-input" id="reduce-motion-toggle" type="checkbox" role="switch">
+          <span class="admin-settings-switch" aria-hidden="true"></span>
+        </label>
+        <p class="admin-settings-feedback is-success" id="admin-preferences-feedback" role="status" aria-live="polite"></p>
+        <div class="admin-settings-dialog-actions is-end">
+          <button class="admin-settings-primary" type="button" data-close-dialog>Done</button>
+        </div>
+        <p class="admin-settings-note">This preference is saved in this browser.</p>
+      </div>
+    </dialog>
+
+    <dialog class="admin-settings-dialog" id="admin-activity-dialog" aria-labelledby="admin-activity-title">
+      <div class="admin-settings-sheet">
+        <header class="admin-settings-dialog-head">
+          <div>
+            <h2 id="admin-activity-title">Activity Logs</h2>
+            <p>Administrator actions recorded in this browser.</p>
+          </div>
+          <button class="admin-settings-close" type="button" data-close-dialog aria-label="Close activity logs">×</button>
+        </header>
+        <p class="admin-settings-activity-empty" id="admin-activity-empty">No activity recorded on this device yet. Changes you make in Settings will appear here.</p>
+        <ol class="admin-settings-activity-list" id="admin-activity-list"></ol>
+        <div class="admin-settings-dialog-actions">
+          <button class="admin-settings-clear" id="admin-activity-clear" type="button">Clear Activity</button>
+          <button class="admin-settings-primary" type="button" data-close-dialog>Done</button>
+        </div>
+        <p class="admin-settings-note">Activity logs stay on this device and are not sent to the server.</p>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/app.js?v=20261126d"></script>
+    <script>
+      (() => {
+        const client = getSupabaseClient();
+        const profileForm = document.querySelector("#admin-profile-form");
+        const profileName = profileForm.elements.namedItem("full_name");
+        const profileEmail = profileForm.elements.namedItem("email");
+        const profileFeedback = document.querySelector("#admin-profile-feedback");
+        const signoutDevice = document.querySelector("#admin-signout-device");
+        const reduceToggle = document.querySelector("#reduce-motion-toggle");
+        const preferencesFeedback = document.querySelector("#admin-preferences-feedback");
+        const activityList = document.querySelector("#admin-activity-list");
+        const activityEmpty = document.querySelector("#admin-activity-empty");
+        let profileBusy = false;
+
+        const setFeedback = (element, message, success = false) => {
+          element.textContent = message;
+          element.classList.toggle("is-success", success);
+        };
+
+        const closeDialog = (dialog) => {
+          if (!dialog) return;
+          if (typeof dialog.close === "function") dialog.close();
+          else dialog.removeAttribute("open");
+        };
+
+        document.querySelectorAll("[data-settings-dialog]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const dialog = document.getElementById(button.dataset.settingsDialog);
+            if (!dialog) return;
+            if (typeof dialog.showModal === "function") {
+              if (!dialog.open) dialog.showModal();
+            } else {
+              dialog.setAttribute("open", "");
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+          button.addEventListener("click", () => closeDialog(button.closest("dialog")));
+        });
+
+        document.querySelectorAll("dialog.admin-settings-dialog").forEach((dialog) => {
+          dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) closeDialog(dialog);
+          });
+        });
+
+        const renderActivity = () => {
+          const entries = window.facultyFindSettings?.activity.list() || [];
+          activityList.replaceChildren();
+          activityEmpty.hidden = entries.length > 0;
+          entries.forEach((entry) => {
+            const item = document.createElement("li");
+            const message = document.createElement("strong");
+            const time = document.createElement("time");
+            message.textContent = entry.message;
+            time.dateTime = entry.at;
+            time.textContent = new Date(entry.at).toLocaleString([], {
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            });
+            item.append(message, time);
+            activityList.append(item);
+          });
+        };
+
+        const addActivity = (message) => {
+          window.facultyFindSettings?.activity.add(message);
+          renderActivity();
+        };
+
+        document.querySelector("#admin-activity-clear")?.addEventListener("click", () => {
+          window.facultyFindSettings?.activity.clear();
+          renderActivity();
+        });
+
+        reduceToggle.checked = Boolean(window.facultyFindSettings?.getReduceMotion());
+        reduceToggle.addEventListener("change", () => {
+          const reduced = reduceToggle.checked;
+          window.facultyFindSettings?.setReduceMotion(reduced);
+          setFeedback(preferencesFeedback, reduced ? "Reduced motion is on." : "Reduced motion is off.", true);
+          addActivity(reduced ? "Reduced motion enabled" : "Reduced motion disabled");
+        });
+
+        profileForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (profileBusy) return;
+          const name = profileName.value.trim();
+          if (!name) {
+            setFeedback(profileFeedback, "Enter a display name.");
+            profileName.focus();
+            return;
+          }
+          profileBusy = true;
+          const submit = profileForm.querySelector("[type=submit]");
+          submit.disabled = true;
+          setFeedback(profileFeedback, "Saving changes…");
+          try {
+            const { error } = await client.auth.updateUser({ data: { full_name: name } });
+            if (error) throw error;
+            setFeedback(profileFeedback, "Profile updated.", true);
+            addActivity("Administrator profile updated");
+          } catch (error) {
+            setFeedback(profileFeedback, error.message || "Could not update the profile.");
+          } finally {
+            profileBusy = false;
+            submit.disabled = false;
+          }
+        });
+
+        signoutDevice.addEventListener("click", async () => {
+          signoutDevice.disabled = true;
+          setFeedback(profileFeedback, "Signing out…");
+          addActivity("Signed out on this device");
+          try {
+            const { error } = await client.auth.signOut();
+            if (error) throw error;
+            location.replace("index.html");
+          } catch (error) {
+            setFeedback(profileFeedback, error.message || "Could not sign out.");
+            signoutDevice.disabled = false;
+          }
+        });
+
+        renderActivity();
+
+        (async () => {
+          try {
+            const { data, error } = await client.auth.getSession();
+            if (error) throw error;
+            if (!data.session) {
+              location.replace("admin-login.html");
+              return;
+            }
+            const user = data.session.user;
+            profileName.value = user.user_metadata?.full_name || "Administrator";
+            profileEmail.value = user.email || "";
+          } catch (error) {
+            setFeedback(profileFeedback, error.message || "Could not load your administrator profile.");
+          }
+        })();
+      })();
+    </script>
+  </body>
+</html>

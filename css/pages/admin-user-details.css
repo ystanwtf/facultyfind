@@ -1,0 +1,440 @@
+/* admin-user-details.html - complete screen stylesheet. */
+html,
+body {
+  background: #000 !important;
+}
+
+.admin-app-body {
+  min-height: 100svh;
+  background: #000 !important;
+}
+
+.admin-app-screen {
+  position: relative;
+  width: min(100vw, 402px);
+  height: 874px;
+  min-height: 874px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: #071f5b;
+  background: #72b1fa;
+  border-radius: 25px;
+}
+
+.admin-app-screen > .reference-wallpaper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  background: url("../../images/figma/wallpaper-original.png") center / 100% 100% no-repeat;
+}
+
+@media (min-width: 600px) {
+  .admin-app-screen.admin-user-details-screen {
+    margin: 34px auto 21px;
+  }
+}
+
+/* Header */
+.admin-app-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 112px;
+  margin: 0;
+}
+
+.admin-app-header img {
+  position: absolute;
+  top: 9px;
+  left: 4px;
+  width: 158px;
+  height: 105px;
+  max-width: none;
+  object-fit: fill;
+}
+
+.admin-bell {
+  position: absolute;
+  top: 76px;
+  right: 22px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #061e51;
+  background: transparent;
+}
+
+.admin-bell svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-user-details-screen > h1 {
+  position: absolute;
+  top: 82px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #08265a;
+  font: 800 20px/28px Manrope, sans-serif;
+}
+
+.admin-back {
+  color: #08265a;
+  font: 500 24px/24px Arial, sans-serif;
+  text-decoration: none;
+}
+
+.admin-user-details-screen > .admin-subtitle {
+  position: absolute;
+  top: 115px;
+  right: 20px;
+  left: 20px;
+  margin: 0;
+  color: #071f4e;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Profile summary */
+.admin-detail-profile {
+  position: absolute;
+  top: 140px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 16px;
+  border: 1px solid #ffffffb8;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #c4ddf7e8, #d9e8fae8);
+  box-shadow: 0 9px 16px #10264b28;
+  backdrop-filter: blur(10px);
+}
+
+.admin-detail-avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #08265a;
+}
+
+.admin-detail-avatar svg {
+  width: 27px;
+  height: 27px;
+  fill: currentColor;
+}
+
+.admin-detail-profile > strong {
+  overflow: hidden;
+  max-width: 100%;
+  color: #0a2558;
+  font: 500 14px/18px "DM Sans", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-detail-profile > span:not(.admin-detail-avatar) {
+  color: #293c58;
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.admin-detail-status {
+  display: inline-grid;
+  min-width: 58px;
+  height: 19px;
+  place-items: center;
+  padding: 0 11px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.admin-detail-status.is-active,
+.admin-user-details-screen .admin-detail-status.is-active {
+  color: #176c2c;
+  background: #a7f0af;
+}
+
+.admin-detail-status.is-pending,
+.admin-user-details-screen .admin-detail-status.is-pending {
+  color: #795500;
+  background: #ffe18a;
+}
+
+.admin-detail-status.is-inactive,
+.admin-user-details-screen .admin-detail-status.is-inactive {
+  color: #961d1d;
+  background: #ffc4c4;
+}
+
+/* Information */
+.admin-detail-heading {
+  position: absolute;
+  top: 266px;
+  left: 22px;
+  margin: 0;
+  color: #09265f;
+  font: 700 14px/19px Manrope, sans-serif;
+}
+
+.admin-detail-fields {
+  position: absolute;
+  top: 288px;
+  right: 22px;
+  left: 22px;
+  overflow: hidden;
+  border: 1px solid #ffffffb8;
+  border-radius: 24px;
+  background: #d7e6f6d9;
+  box-shadow: 0 9px 16px #10264b24;
+  backdrop-filter: blur(10px);
+}
+
+.admin-detail-fields > div {
+  display: flex;
+  min-height: 50px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #ffffffb8;
+}
+
+.admin-detail-fields > div:last-child {
+  border-bottom: 0;
+}
+
+.admin-detail-fields span {
+  color: #52627a;
+  font-size: 9px;
+  line-height: 12px;
+}
+
+.admin-detail-fields strong {
+  overflow: hidden;
+  color: #0a2558;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-detail-account-heading {
+  top: 554px;
+}
+
+.admin-detail-access {
+  position: absolute;
+  top: 576px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border: 1px solid #ffffffb8;
+  border-radius: 20px;
+  background: #d7e6f6d9;
+  box-shadow: 0 9px 16px #10264b24;
+  backdrop-filter: blur(10px);
+}
+
+.admin-detail-access > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-detail-access strong {
+  color: #0a2558;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.admin-detail-access span {
+  overflow: hidden;
+  color: #3b4d67;
+  font-size: 10px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Actions */
+.admin-detail-action-row {
+  position: absolute;
+  top: 646px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.admin-detail-edit,
+.admin-detail-password {
+  display: flex;
+  height: 42px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 22px;
+  font: 500 13px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.admin-detail-edit {
+  border: 1px solid #ffd66b;
+  color: #fff;
+  background: linear-gradient(90deg, #ffc400, #10356f);
+  box-shadow: 0 8px 14px #10264b2e;
+}
+
+.admin-detail-password {
+  border: 1px solid #6c8fbd;
+  color: #09265f;
+  background: #d0e7fa66;
+  box-shadow: 0 5px 10px #10264b14;
+}
+
+.admin-detail-edit svg,
+.admin-detail-password svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-detail-toggle {
+  position: absolute;
+  top: 700px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  border: 1px solid #a92323;
+  border-radius: 22px;
+  color: #b41f1f;
+  background: #c9d9ee66;
+  font: 500 13px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.admin-detail-toggle.is-activate {
+  border-color: #176f34;
+  color: #176f34;
+}
+
+.admin-detail-edit:disabled,
+.admin-detail-password:disabled,
+.admin-detail-toggle:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.admin-detail-feedback {
+  position: absolute;
+  top: 750px;
+  right: 22px;
+  left: 22px;
+  min-height: 14px;
+  margin: 0;
+  color: #812c27;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.admin-detail-feedback.is-success {
+  color: #176f34;
+}
+
+/* Bottom navigation */
+.admin-bottom-nav {
+  position: absolute;
+  z-index: 3;
+  right: 6.5%;
+  bottom: 27px;
+  left: 6.5%;
+  display: flex;
+  height: 63px;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 26px;
+  background: #001d58;
+  box-shadow: 0 8px 16px #00143a55;
+}
+
+.admin-bottom-nav a,
+.admin-bottom-nav button {
+  display: grid;
+  width: 58px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: #fff;
+  background: transparent;
+  font-size: 23px;
+  text-decoration: none;
+}
+
+.admin-bottom-nav svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-bottom-nav a:first-child svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.admin-bottom-nav .selected {
+  width: 65px;
+  height: 44px;
+  color: #fff;
+  background: #ffb900;
+}

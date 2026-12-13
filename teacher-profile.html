@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/teacher-profile.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <header class="page-header">
+        <div data-logo class="logo-large"></div>
+        <button class="icon-button" type="button" id="settings-btn" aria-label="Settings"><span data-icon="settings"></span></button>
+      </header>
+
+      <h1 class="page-title">My Profile</h1>
+
+      <section class="card profile-card">
+        <span class="profile-avatar" data-icon="avatar"></span>
+        <h2 class="profile-name" id="profile-name">—</h2>
+        <p class="profile-role">Faculty Member</p>
+        <span class="badge badge-active" id="profile-status">ACTIVE</span>
+      </section>
+
+      <h2 class="section-title">Faculty Information</h2>
+      <section class="card">
+        <dl class="info-list-dl">
+          <div class="info-row"><dt>Faculty ID</dt><dd id="profile-code">—</dd></div>
+          <div class="info-row"><dt>Department</dt><dd id="profile-department">—</dd></div>
+          <div class="info-row"><dt>Position</dt><dd id="profile-position">—</dd></div>
+          <div class="info-row"><dt>Email</dt><dd id="profile-email">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="spacer"></div>
+      <button class="btn btn-outline-danger" type="button" id="logout-btn">Logout</button>
+    </div>
+
+    <nav data-nav="profile"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/teacher-profile.js?v=20261126e"></script>
+</body>
+</html>

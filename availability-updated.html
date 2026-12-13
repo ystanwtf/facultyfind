@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Availability Updated · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/availability-updated.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <div data-logo></div>
+
+      <div class="success-hero fade-in">
+        <span class="success-icon" data-icon="check"></span>
+        <h1 class="success-title">Availability Updated!</h1>
+        <p class="small">Your availability has been successfully saved.</p>
+      </div>
+
+      <section class="card summary-card">
+        <h2 class="card-title">Updated Status</h2>
+        <div class="summary-row">
+          <span>Availability</span>
+          <span id="summary-badge" class="badge badge-available">Available</span>
+        </div>
+        <h3 class="summary-label">Expiration</h3>
+        <p class="summary-value" id="summary-expiry">—</p>
+        <h3 class="summary-label">Status</h3>
+        <p class="summary-value" id="summary-status">—</p>
+      </section>
+
+      <div class="spacer"></div>
+      <section class="card note-card">Reminder: Your scheduled class takes priority over your manual availability update.</section>
+
+      <a class="btn back-btn" href="teacher-dashboard.html">Back to Dashboard</a>
+    </div>
+
+    <nav data-nav="home"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/availability-updated.js?v=20261126e"></script>
+</body>
+</html>

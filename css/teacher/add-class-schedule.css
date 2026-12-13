@@ -1,0 +1,15 @@
+/* Add class schedule */
+.class-form-screen { padding: 18px 14px 34px; }
+.class-form-screen .page-title { font-size: 20px; margin: 5px 12px 0; letter-spacing: 0; }
+.class-form-screen .page-header { align-items: center; margin-bottom: 32px; }
+.class-form-screen .field { margin-bottom: 10px; gap: 4px; }
+.class-form-screen .field-label { margin-left: 6px; font-size: 13px; font-family: var(--font-body); }
+.class-form-screen .input-wrap { padding: 6px; border: 1px solid var(--glass-border); border-radius: var(--radius-pill); background: var(--glass-strong); box-shadow: var(--shadow); }
+.class-form-screen .input { height: 28px; padding: 0 18px; border-color: var(--line); background: transparent; box-shadow: none; font-size: 12px; }
+.class-form-screen .input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.class-form-screen .spacer { min-height: 34px; flex: 0.3; }
+.class-form-actions { display: grid; gap: 6px; margin: 0 12px; }
+.class-form-actions .btn { height: 30px; font-size: 12px; }
+.class-form-actions .btn-primary { background: linear-gradient(100deg, var(--gold), var(--navy) 68%); border-color: var(--navy); }
+.class-form-screen .field-error { min-height: 16px; }
+.class-form-screen .toast { bottom: 26px; }

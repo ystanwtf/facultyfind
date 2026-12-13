@@ -1,0 +1,12 @@
+/* My teaching week */
+.page-title { font-size: 23px; margin-top: 10px; }
+.week-range { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-radius: 20px; font-size: 17px; font-weight: 500; margin-top: 6px; }
+.week-range svg { width: 26px; height: 26px; }
+.week-days { margin-top: 12px; }
+.day-card { padding: 14px 22px; }
+.day-name { font: 500 17px var(--font-body); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+.day-card.is-today { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+.day-class + .day-class { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.day-time { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.day-meta { font-size: 11px; margin: 0; }
+.day-empty { font-size: 15px; font-weight: 700; margin: 0; }

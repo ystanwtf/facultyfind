@@ -1,0 +1,11 @@
+/* Today's classes */
+.date-card { padding: 14px 22px; }
+.date-title { font: 500 18px var(--font-body); margin: 0 0 6px; }
+.date-card .small { margin: 0; font-size: 13px; }
+
+.class-cards { margin-top: 12px; }
+.class-card { padding: 18px 20px 22px; }
+.class-card .card-head { align-items: flex-start; }
+.class-time { font: 500 17px var(--font-body); margin: 0; }
+.class-subject { font-size: 17px; font-weight: 700; margin: 6px 0 12px; }
+.class-meta { font-size: 11px; margin: 0; }

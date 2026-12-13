@@ -1,0 +1,130 @@
+/* Student appointment details rendered in request-details.html */
+.appointment-detail-mode .screen {
+  padding-bottom: 108px;
+}
+
+.appointment-detail-mode #request-actions {
+  display: none !important;
+}
+
+.appointment-logo {
+  display: block;
+  margin: -2px 0 2px;
+}
+
+.appointment-logo img {
+  display: block;
+  width: 158px;
+  height: 78px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.appointment-back-arrow {
+  font: 400 26px/18px Arial, sans-serif;
+  margin-right: 1px;
+}
+
+.appointment-detail-hero {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 14px 16px;
+  margin-top: 8px;
+}
+
+.appointment-detail-avatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #000;
+}
+
+.appointment-detail-avatar img {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+
+.appointment-detail-copy h2 {
+  margin: 1px 0 0;
+  font: 600 17px/22px var(--font-head);
+  overflow-wrap: anywhere;
+}
+
+.appointment-detail-copy p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: 400 11px/16px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.appointment-detail-hero .badge {
+  margin-top: 3px;
+}
+
+.appointment-detail-mode .detail-list {
+  padding: 4px 18px;
+}
+
+.appointment-detail-mode .detail-item {
+  padding: 6px 2px;
+}
+
+.appointment-detail-mode .detail-item h3 {
+  margin: 0 0 3px;
+}
+
+.appointment-detail-mode .section-title {
+  margin: 12px 4px 6px;
+}
+
+.appointment-detail-mode .detail-item p {
+  overflow-wrap: anywhere;
+}
+
+.appointment-status-note {
+  margin-top: 10px;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.appointment-status-note strong {
+  font: 600 14px/20px var(--font-body);
+}
+
+.appointment-status-note p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.appointment-status-pending {
+  background: rgba(248, 210, 74, 0.28);
+}
+
+.appointment-status-confirmed {
+  background: rgba(111, 209, 138, 0.26);
+}
+
+.appointment-status-declined {
+  background: rgba(255, 170, 170, 0.3);
+}
+
+.appointment-student-nav .nav-item {
+  width: 54px;
+}
+
+.appointment-student-nav .nav-item img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+}
+
+.appointment-student-nav .nav-item.active {
+  background: var(--gold);
+}

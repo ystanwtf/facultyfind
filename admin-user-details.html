@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | User Details</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-user-details.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-user-details-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <h1><a class="admin-back" href="admin-users.html" aria-label="Back to user management">&#8592;</a>User Details</h1>
+      <p class="admin-subtitle">View and manage user information.</p>
+
+      <section class="admin-detail-profile" aria-labelledby="detail-name">
+        <span class="admin-detail-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>
+        </span>
+        <strong id="detail-name">Loading account&hellip;</strong>
+        <span id="detail-role">Student Account</span>
+        <em class="admin-detail-status is-active" id="detail-status">Active</em>
+      </section>
+
+      <h2 class="admin-detail-heading">Personal Information</h2>
+      <section class="admin-detail-fields" aria-label="Personal information">
+        <div><span>Full Name</span><strong id="detail-full-name">&mdash;</strong></div>
+        <div><span id="detail-id-label">Student ID</span><strong id="detail-account-id">&mdash;</strong></div>
+        <div><span>Email Address</span><strong id="detail-email">&mdash;</strong></div>
+        <div><span>Department</span><strong id="detail-department">&mdash;</strong></div>
+        <div><span>Account Role</span><strong id="detail-role-value">&mdash;</strong></div>
+      </section>
+
+      <h2 class="admin-detail-heading admin-detail-account-heading">Account Status</h2>
+      <section class="admin-detail-access" aria-label="Account access">
+        <div>
+          <strong>Account Access</strong>
+          <span id="detail-access-text">User can access FacultyFind</span>
+        </div>
+        <em class="admin-detail-status is-active" id="detail-access-status">Active</em>
+      </section>
+
+      <div class="admin-detail-action-row">
+        <button class="admin-detail-edit" id="detail-edit" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5ZM14.5 6l3.5 3.5"/></svg>
+          <span>Edit User</span>
+        </button>
+        <button class="admin-detail-password" id="detail-password" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Change Password</span>
+        </button>
+      </div>
+      <button class="admin-detail-toggle" id="detail-toggle" type="button" disabled>Deactivate Account</button>
+      <p class="admin-detail-feedback" id="detail-feedback" aria-live="polite"></p>
+
+            <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const $ = (selector) => document.querySelector(selector);
+        const feedback = $("#detail-feedback");
+        const editButton = $("#detail-edit");
+        const passwordButton = $("#detail-password");
+        const toggleButton = $("#detail-toggle");
+        const userId = new URLSearchParams(location.search).get("id") || "";
+        let client;
+        let currentUser = null;
+
+        const statusLabel = (user) => {
+          if (user.status === "inactive" || user.suspended) return "Deactivated";
+          if (!user.active) return "Awaiting verification";
+          return "Active";
+        };
+        const statusClass = (user) => {
+          if (user.status === "inactive" || user.suspended) return "is-inactive";
+          if (!user.active) return "is-pending";
+          return "is-active";
+        };
+
+        const render = () => {
+          if (!currentUser) return;
+          const isTeacher = currentUser.account_type === "teacher";
+          const label = statusLabel(currentUser);
+          const stateClass = statusClass(currentUser);
+          const disabled = Boolean(currentUser.suspended || currentUser.status === "inactive");
+
+          document.title = `FacultyFind | ${currentUser.full_name || "User Details"}`;
+          $("#detail-name").textContent = currentUser.full_name || currentUser.email || "User";
+          $("#detail-role").textContent = isTeacher ? "Faculty Account" : "Student Account";
+          $("#detail-status").textContent = label;
+          $("#detail-status").className = `admin-detail-status ${stateClass}`;
+          $("#detail-full-name").textContent = currentUser.full_name || "—";
+          $("#detail-id-label").textContent = isTeacher ? "Employee ID" : "Student ID";
+          $("#detail-account-id").textContent = currentUser.account_id || "—";
+          $("#detail-email").textContent = currentUser.email || "—";
+          $("#detail-department").textContent = currentUser.department || "—";
+          $("#detail-role-value").textContent = isTeacher ? "Faculty" : "Student";
+          $("#detail-access-status").textContent = label;
+          $("#detail-access-status").className = `admin-detail-status ${stateClass}`;
+          $("#detail-access-text").textContent = disabled
+            ? "Account access is disabled."
+            : currentUser.active
+              ? "User can access FacultyFind"
+              : "Waiting for the user to verify their email.";
+          toggleButton.textContent = disabled ? "Activate Account" : "Deactivate Account";
+          toggleButton.classList.toggle("is-activate", disabled);
+          editButton.disabled = false;
+          passwordButton.disabled = false;
+          toggleButton.disabled = false;
+        };
+
+        try {
+          client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) { location.replace("admin-login.html"); return; }
+          if (!userId) throw new Error("No user was selected.");
+          const { data: result, error } = await client.functions.invoke("admin-users", { method: "GET" });
+          if (error) throw error;
+          currentUser = (result.users || []).find((user) => user.id === userId);
+          if (!currentUser) throw new Error("This account could not be found.");
+          render();
+        } catch (error) {
+          $("#detail-name").textContent = "User unavailable";
+          feedback.textContent = error.name === "FunctionsFetchError"
+            ? "Can't reach Supabase. Check your connection and try again."
+            : error.message || "Could not load this account.";
+        }
+
+        editButton.addEventListener("click", () => {
+          if (currentUser) location.href = `admin-add-user.html?edit=${encodeURIComponent(currentUser.id)}`;
+        });
+
+        passwordButton.addEventListener("click", () => {
+          if (!currentUser) return;
+          if (typeof window.openAdminPasswordDialog !== "function") {
+            feedback.textContent = "Password changes are unavailable right now.";
+            return;
+          }
+          feedback.classList.remove("is-success");
+          feedback.textContent = "";
+          window.openAdminPasswordDialog({
+            userId: currentUser.id,
+            name: currentUser.full_name || currentUser.email || "this account",
+            onSuccess: () => {
+              feedback.classList.add("is-success");
+              feedback.textContent = "Password updated. Share the new password with the account owner.";
+            },
+          });
+        });
+
+        toggleButton.addEventListener("click", async () => {
+          if (!currentUser) return;
+          const activating = Boolean(currentUser.suspended || currentUser.status === "inactive");
+          if (!confirm(activating ? "Restore access to this account?" : "Deactivate this account? The user will be signed out and unable to sign in.")) return;
+          toggleButton.disabled = true;
+          editButton.disabled = true;
+          passwordButton.disabled = true;
+          feedback.classList.remove("is-success");
+          feedback.textContent = activating ? "Activating account…" : "Deactivating account…";
+          try {
+            const { data, error } = await client.functions.invoke("admin-users", {
+              body: { action: "set_active", user_id: currentUser.id, active: activating },
+            });
+            if (error) throw error;
+            if (data?.error) throw new Error(data.error);
+            if (data?.user) currentUser = data.user;
+            render();
+            feedback.classList.add("is-success");
+            feedback.textContent = activating
+              ? currentUser.active ? "Account activated." : "Account restored. The user still needs to verify their email."
+              : "Account deactivated.";
+          } catch (error) {
+            feedback.textContent = error.message || "Could not update this account.";
+            editButton.disabled = false;
+            passwordButton.disabled = false;
+            toggleButton.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

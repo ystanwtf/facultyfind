@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Add New User</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-add-user.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-add-user-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <h1><a class="admin-back" href="admin-users.html" aria-label="Back to user management">←</a><span id="admin-add-user-title">Add New User</span></h1>
+      <p class="admin-subtitle" id="admin-add-user-subtitle">Enter the details to create a new account.</p>
+
+      <form class="admin-add-user-form" id="admin-add-user-form">
+        <label class="admin-add-field">
+          <span>Full Name</span>
+          <input name="full_name" type="text" autocomplete="name" placeholder="Enter full name" required>
+        </label>
+        <label class="admin-add-field">
+          <span>Student / Employee ID</span>
+          <input name="account_id" type="text" autocomplete="off" placeholder="Enter ID number" required>
+        </label>
+        <label class="admin-add-field">
+          <span>Email Address</span>
+          <input name="email" type="email" autocomplete="email" placeholder="Enter email address" required>
+        </label>
+        <label class="admin-add-field">
+          <span>Account Role</span>
+          <select name="account_type" required>
+            <option value="" selected disabled>Select role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Faculty</option>
+          </select>
+        </label>
+        <label class="admin-add-field">
+          <span>Program</span>
+          <select name="program" required>
+            <option value="" selected disabled>Select Program</option>
+            <option value="BSCS">BS Computer Science</option>
+            <option value="BSIS">BS Information Systems</option>
+            <option value="BSIT">BS Industrial Technology</option>
+            <option value="General">General / Not applicable</option>
+          </select>
+        </label>
+      </form>
+
+      <aside class="admin-account-status" aria-label="Account status">
+        <div><strong>Account Status</strong><span id="admin-add-user-status-note">Active by default</span></div>
+        <em id="admin-add-user-status-badge">Active</em>
+      </aside>
+      <p class="admin-add-user-feedback" id="add-user-status" aria-live="polite"></p>
+      <button class="admin-save-user" type="submit" form="admin-add-user-form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l3 3v15H4V3h1Zm3 0v6h8V3M8 21v-7h8v7M8 17h8"/></svg>
+        <span id="admin-add-user-save-label">Save User</span>
+      </button>
+      <a class="admin-add-cancel" id="admin-add-user-cancel" href="admin-users.html">Cancel</a>
+
+            <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-users.html" aria-label="Users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const form = document.querySelector("#admin-add-user-form");
+        const button = document.querySelector(".admin-save-user");
+        const status = document.querySelector("#add-user-status");
+        const title = document.querySelector("#admin-add-user-title");
+        const subtitle = document.querySelector("#admin-add-user-subtitle");
+        const saveLabel = document.querySelector("#admin-add-user-save-label");
+        const cancel = document.querySelector("#admin-add-user-cancel");
+        const statusNote = document.querySelector("#admin-add-user-status-note");
+        const statusBadge = document.querySelector("#admin-add-user-status-badge");
+        const params = new URLSearchParams(location.search);
+        const editId = params.get("edit") || "";
+        const returnTo = params.get("return") === "faculty" ? "faculty" : "user";
+        const initialRole = params.get("role") === "teacher" ? "teacher" : "";
+        const back = document.querySelector(".admin-back");
+        const navSecond = document.querySelector(".admin-bottom-nav a:nth-child(2)");
+        let client;
+        let editingUser = null;
+        const detailsHref = (user) => returnTo === "faculty"
+          ? `admin-faculty-details.html?id=${encodeURIComponent(user.id)}`
+          : `admin-user-details.html?id=${encodeURIComponent(user.id)}`;
+
+        if (returnTo === "faculty") {
+          back.href = "admin-faculty.html";
+          back.setAttribute("aria-label", "Back to faculty management");
+          cancel.href = "admin-faculty.html";
+          if (navSecond) {
+            navSecond.href = "admin-faculty.html";
+            navSecond.setAttribute("aria-label", "Faculty");
+            navSecond.classList.add("selected");
+            navSecond.setAttribute("aria-current", "page");
+          }
+          if (!editId) {
+            title.textContent = "Add New Faculty";
+            subtitle.textContent = "Enter the details to create a new faculty account.";
+            saveLabel.textContent = "Invite Faculty";
+          }
+        }
+
+        if (!editId && initialRole) {
+          form.elements.account_type.value = initialRole;
+        }
+
+        const statusText = (user) => user.status === "inactive" || user.suspended
+          ? "Deactivated"
+          : user.active ? "Active" : "Awaiting verification";
+
+        // Supabase wraps non-2xx Edge Function responses in a generic error.
+        // Read the response body so the real server message is shown.
+        const functionErrorMessage = async (error, fallback) => {
+          try {
+            const response = error?.context;
+            if (response && typeof response.clone === "function") {
+              const details = await response.clone().json();
+              if (details?.error) return details.error;
+            }
+          } catch { /* fall through to the generic message */ }
+          return error?.message || fallback;
+        };
+
+        try {
+          client = getSupabaseClient();
+          const { data, error } = await client.auth.getSession();
+          if (error) throw error;
+          if (!data.session) { location.replace("admin-login.html"); return; }
+          if (editId) {
+            const { data: result, error: functionError } = await client.functions.invoke("admin-users", { method: "GET" });
+            if (functionError) throw new Error(await functionErrorMessage(functionError, "Could not load the account."));
+            editingUser = (result.users || []).find((user) => user.id === editId);
+            if (!editingUser) throw new Error("This account could not be found.");
+            const label = statusText(editingUser);
+            document.title = `FacultyFind | Edit ${editingUser.full_name || "User"}`;
+            title.textContent = returnTo === "faculty" ? "Edit Faculty" : "Edit User";
+            subtitle.textContent = returnTo === "faculty"
+              ? "Update this faculty member's account details."
+              : "Update this user's account details.";
+            saveLabel.textContent = "Save Changes";
+            cancel.href = detailsHref(editingUser);
+            statusNote.textContent = label === "Active" ? "User can access FacultyFind" : label === "Deactivated" ? "Account access is disabled" : "Waiting for email verification";
+            statusBadge.textContent = label;
+            statusBadge.className = label === "Deactivated" ? "is-inactive" : label === "Active" ? "" : "is-pending";
+            form.elements.full_name.value = editingUser.full_name || "";
+            form.elements.account_id.value = editingUser.account_id || "";
+            form.elements.email.value = editingUser.email || "";
+            form.elements.email.readOnly = true;
+            form.elements.account_type.value = editingUser.account_type;
+            form.elements.account_type.disabled = true;
+            const programSelect = form.elements.program;
+            if (editingUser.program && ![...programSelect.options].some((option) => option.value === editingUser.program)) {
+              const option = document.createElement("option");
+              option.value = editingUser.program;
+              option.textContent = editingUser.program;
+              programSelect.append(option);
+            }
+            if (editingUser.program) programSelect.value = editingUser.program;
+          }
+        } catch (error) {
+          status.textContent = error.message || "Could not verify your administrator session.";
+        }
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          button.disabled = true;
+          status.classList.remove("is-success");
+          status.textContent = editingUser ? "Saving changes…" : "Saving user…";
+          try {
+            const values = Object.fromEntries(new FormData(form));
+            const payload = editingUser
+              ? { action: "update_user", user_id: editingUser.id, full_name: values.full_name, account_id: values.account_id, program: values.program }
+              : { action: "invite", ...values };
+            const { data, error } = await client.functions.invoke("admin-users", { body: payload });
+            if (error) throw new Error(await functionErrorMessage(error, "Could not save the user."));
+            if (data?.error) throw new Error(data.error);
+            status.classList.add("is-success");
+            status.textContent = editingUser ? "Changes saved. Returning to details…" : "Invitation sent. Returning to user management…";
+            window.setTimeout(() => {
+              location.href = editingUser
+                ? detailsHref(editingUser)
+                : returnTo === "faculty"
+                  ? "admin-faculty.html"
+                  : "admin-users.html";
+            }, 900);
+          } catch (error) {
+            status.textContent = error.message || "Could not save the user.";
+            button.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

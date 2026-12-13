@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Faculty Details</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-faculty-details.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-faculty-details-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </header>
+
+      <h1><a class="admin-back" href="admin-faculty.html" aria-label="Back to faculty management">&#8592;</a>Faculty Details</h1>
+      <p class="admin-subtitle">View and manage faculty information.</p>
+
+      <section class="admin-detail-profile" aria-labelledby="faculty-detail-name">
+        <span class="admin-detail-avatar" id="faculty-detail-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>
+        </span>
+        <strong id="faculty-detail-name">Loading faculty&hellip;</strong>
+        <span id="faculty-detail-role">Faculty Account</span>
+        <em class="admin-detail-status is-unavailable" id="faculty-detail-status">Unavailable</em>
+        <small class="admin-detail-faculty-id" id="faculty-detail-faculty-id">Faculty ID: &mdash;</small>
+      </section>
+
+      <h2 class="admin-detail-heading">Personal Information</h2>
+      <section class="admin-detail-fields" aria-label="Personal information">
+        <div><span>Full Name</span><strong id="faculty-detail-full-name">&mdash;</strong></div>
+        <div><span>Employee ID</span><strong id="faculty-detail-id">&mdash;</strong></div>
+        <div><span>Email Address</span><strong id="faculty-detail-email">&mdash;</strong></div>
+        <div><span>Department</span><strong id="faculty-detail-department">&mdash;</strong></div>
+        <div><span>Account Role</span><strong id="faculty-detail-role-value">&mdash;</strong></div>
+      </section>
+
+      <h2 class="admin-detail-heading admin-detail-availability-heading">Current Availability</h2>
+      <section class="admin-detail-availability is-unavailable" id="faculty-detail-availability" aria-label="Current availability">
+        <span class="admin-availability-icon" id="faculty-detail-availability-icon" aria-hidden="true"></span>
+        <div>
+          <strong id="faculty-detail-availability-label">Unavailable</strong>
+          <span id="faculty-detail-availability-note">No availability set right now.</span>
+        </div>
+      </section>
+
+      <h2 class="admin-detail-heading admin-detail-schedule-heading">Assigned Teaching Schedule</h2>
+      <section class="admin-detail-schedule" aria-label="Assigned teaching schedule">
+        <p class="admin-schedule-empty" id="faculty-schedule-empty">No teaching schedule assigned yet.</p>
+        <div class="admin-schedule-item" id="faculty-schedule-item" hidden>
+          <strong id="faculty-schedule-day">Monday</strong>
+          <span id="faculty-schedule-time">9:00 AM &ndash; 10:30 AM</span>
+          <span id="faculty-schedule-subject">Programming Language</span>
+          <span id="faculty-schedule-room">Room T-204</span>
+        </div>
+      </section>
+
+      <div class="admin-detail-action-row">
+        <a class="admin-detail-edit" id="faculty-detail-edit" href="admin-faculty.html" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5ZM14.5 6l3.5 3.5"/></svg>
+          <span>Edit Faculty</span>
+        </a>
+        <button class="admin-detail-password" id="faculty-detail-password" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Change Password</span>
+        </button>
+      </div>
+      <a class="admin-detail-back" href="admin-faculty.html">Back to Faculty Management</a>
+      <p class="admin-detail-feedback" id="faculty-detail-feedback" aria-live="polite"></p>
+
+            <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-faculty.html" aria-label="Faculty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const $ = (selector) => document.querySelector(selector);
+        const feedback = $("#faculty-detail-feedback");
+        const editLink = $("#faculty-detail-edit");
+        const passwordButton = $("#faculty-detail-password");
+        const facultyId = new URLSearchParams(location.search).get("id") || "";
+        const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const availabilityIcons = {
+          available: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16 9"/></svg>',
+          "in-class": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 1.8"/></svg>',
+          unavailable: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m9 9 6 6m0-6-6 6"/></svg>',
+        };
+        const availabilityLabels = { available: "Available", "in-class": "In Class", unavailable: "Unavailable" };
+        let client;
+        let currentUser = null;
+        let currentAvailability = "unavailable";
+
+        const minutesOf = (value) => {
+          const [hours, minutes] = String(value || "").split(":").map(Number);
+          return hours * 60 + (minutes || 0);
+        };
+
+        const phNow = () => {
+          const parts = Object.fromEntries(
+            new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Manila", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+            }).formatToParts(new Date()).map((part) => [part.type, part.value]),
+          );
+          const weekday = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[parts.weekday];
+          return { weekday, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+        };
+
+        const formatTime = (value) => {
+          const [hourValue, minuteValue] = String(value || "").split(":").map(Number);
+          if (Number.isNaN(hourValue)) return "";
+          const suffix = hourValue >= 12 ? "PM" : "AM";
+          const hour = hourValue % 12 || 12;
+          return `${hour}:${String(minuteValue || 0).padStart(2, "0")} ${suffix}`;
+        };
+
+        const formatExpiry = (value) => {
+          if (!value) return "";
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) return "";
+          return new Intl.DateTimeFormat("en-US", {
+            hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila",
+          }).format(date);
+        };
+
+        const renderAvatar = (avatarUrl) => {
+          const avatar = $("#faculty-detail-avatar");
+          if (!avatar) return;
+          if (avatarUrl && /^data:image\//i.test(avatarUrl)) {
+            const image = document.createElement("img");
+            image.src = avatarUrl;
+            image.alt = "";
+            avatar.replaceChildren(image);
+          }
+        };
+
+        const renderAvailability = (classes) => {
+          const card = $("#faculty-detail-availability");
+          const icon = $("#faculty-detail-availability-icon");
+          const label = $("#faculty-detail-availability-label");
+          const note = $("#faculty-detail-availability-note");
+          const status = availabilityLabels[currentAvailability];
+          card.className = `admin-detail-availability is-${currentAvailability}`;
+          icon.className = `admin-availability-icon is-${currentAvailability}`;
+          icon.innerHTML = availabilityIcons[currentAvailability];
+          label.textContent = status;
+          $("#faculty-detail-status").textContent = status;
+          $("#faculty-detail-status").className = `admin-detail-status is-${currentAvailability}`;
+
+          if (currentAvailability === "in-class") {
+            const now = phNow();
+            const classNow = classes.find((item) =>
+              Number(item.day_of_week) === now.weekday
+              && now.minutes >= minutesOf(item.start_time)
+              && now.minutes < minutesOf(item.end_time));
+            note.textContent = classNow ? `In class until ${formatTime(classNow.end_time)}.` : "Currently teaching a class.";
+            return;
+          }
+          if (currentAvailability === "available") {
+            note.textContent = availabilityExpiry ? `Available until ${formatExpiry(availabilityExpiry)}.` : "Available now.";
+            return;
+          }
+          note.textContent = currentUser?.suspended || currentUser?.status === "inactive"
+            ? "Account access is disabled."
+            : "No availability set right now.";
+        };
+
+        let availabilityExpiry = "";
+
+        const renderSchedule = (classes) => {
+          const item = $("#faculty-schedule-item");
+          const empty = $("#faculty-schedule-empty");
+          if (!classes.length) {
+            item.hidden = true;
+            empty.hidden = false;
+            empty.textContent = "No teaching schedule assigned yet.";
+            return;
+          }
+          const now = phNow();
+          const sorted = [...classes].sort((a, b) =>
+            Number(a.day_of_week) - Number(b.day_of_week) || minutesOf(a.start_time) - minutesOf(b.start_time));
+          const upcoming = sorted.find((row) => {
+            const day = Number(row.day_of_week);
+            if (day > now.weekday) return true;
+            if (day < now.weekday) return false;
+            return now.minutes < minutesOf(row.end_time);
+          }) || sorted[0];
+
+          item.hidden = false;
+          empty.hidden = true;
+          $("#faculty-schedule-day").textContent = dayNames[Number(upcoming.day_of_week)] || "Scheduled class";
+          $("#faculty-schedule-time").textContent = `${formatTime(upcoming.start_time)} – ${formatTime(upcoming.end_time)}`;
+          $("#faculty-schedule-subject").textContent = upcoming.subject || "Class";
+          const roomName = String(upcoming.room || "").trim();
+          const location = [
+            roomName ? (/^room\b/i.test(roomName) ? roomName : `Room ${roomName}`) : "",
+            upcoming.section ? `Section ${upcoming.section}` : "",
+          ].filter(Boolean).join(" · ");
+          const room = $("#faculty-schedule-room");
+          room.textContent = location;
+          room.hidden = !location;
+        };
+
+        try {
+          client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) { location.replace("admin-login.html"); return; }
+          if (!facultyId) throw new Error("No faculty member was selected.");
+
+          const [usersResult, directoryResult, availabilityResult, classesResult] = await Promise.all([
+            client.functions.invoke("admin-users", { method: "GET" }),
+            client.from("faculty_directory").select("id, faculty_code, full_name, department, position").eq("id", facultyId).maybeSingle(),
+            client.from("faculty_availability").select("status, expires_at").eq("faculty_id", facultyId).maybeSingle(),
+            client.from("class_schedules").select("subject, room, section, day_of_week, start_time, end_time").eq("faculty_id", facultyId).eq("created_by_admin", true),
+          ]);
+          if (usersResult.error) throw usersResult.error;
+          if (directoryResult.error) console.warn(directoryResult.error);
+          if (availabilityResult.error) console.warn(availabilityResult.error);
+          if (classesResult.error) console.warn(classesResult.error);
+
+          const user = (usersResult.data?.users || []).find((account) => account.id === facultyId);
+          if (!user) throw new Error("This faculty account could not be found.");
+          if (user.account_type !== "teacher") throw new Error("This account is not a faculty account.");
+
+          const directory = directoryResult.data || {};
+          currentUser = {
+            ...user,
+            full_name: directory.full_name || user.full_name || user.email || "Faculty",
+            account_id: directory.faculty_code || user.account_id || "",
+            department: directory.department || user.department || "",
+            position: directory.position || user.position || "",
+          };
+
+          const availability = availabilityResult.data;
+          const classes = classesResult.data || [];
+          const now = phNow();
+          const inClass = classes.find((item) =>
+            Number(item.day_of_week) === now.weekday
+            && now.minutes >= minutesOf(item.start_time)
+            && now.minutes < minutesOf(item.end_time));
+          const availableUntil = availability
+            && availability.status === "available"
+            && availability.expires_at
+            && new Date(availability.expires_at).getTime() > Date.now();
+          const availableWithoutExpiry = availability
+            && availability.status === "available"
+            && !availability.expires_at;
+          availabilityExpiry = availableUntil ? availability.expires_at : "";
+          currentAvailability = user.suspended || user.status === "inactive"
+            ? "unavailable"
+            : inClass ? "in-class" : (availableUntil || availableWithoutExpiry) ? "available" : "unavailable";
+
+          document.title = `FacultyFind | ${currentUser.full_name}`;
+          $("#faculty-detail-name").textContent = currentUser.full_name;
+          $("#faculty-detail-role").textContent = currentUser.department || "Faculty Account";
+          $("#faculty-detail-faculty-id").textContent = `Faculty ID: ${currentUser.account_id || "—"}`;
+          $("#faculty-detail-full-name").textContent = currentUser.full_name || "—";
+          $("#faculty-detail-id").textContent = currentUser.account_id || "—";
+          $("#faculty-detail-email").textContent = currentUser.email || "—";
+          $("#faculty-detail-department").textContent = currentUser.department || "—";
+          $("#faculty-detail-role-value").textContent = currentUser.position || "Instructor";
+          renderAvatar(currentUser.avatar_url);
+          renderAvailability(classes);
+          renderSchedule(classes);
+
+          editLink.href = `admin-edit-faculty.html?id=${encodeURIComponent(currentUser.id)}`;
+          editLink.setAttribute("aria-disabled", "false");
+          passwordButton.disabled = false;
+        } catch (error) {
+          console.error(error);
+          $("#faculty-detail-name").textContent = "Faculty unavailable";
+          feedback.textContent = error.name === "FunctionsFetchError"
+            ? "Can't reach Supabase. Check your connection and try again."
+            : error.message || "Could not load this faculty account.";
+        }
+
+        passwordButton.addEventListener("click", () => {
+          if (!currentUser) return;
+          if (typeof window.openAdminPasswordDialog !== "function") {
+            feedback.textContent = "Password changes are unavailable right now.";
+            return;
+          }
+          feedback.classList.remove("is-success");
+          feedback.textContent = "";
+          window.openAdminPasswordDialog({
+            userId: currentUser.id,
+            name: currentUser.full_name || currentUser.email || "this account",
+            onSuccess: () => {
+              feedback.classList.add("is-success");
+              feedback.textContent = "Password updated. Share the new password with the account owner.";
+            },
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

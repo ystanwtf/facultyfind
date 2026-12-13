@@ -1,0 +1,11 @@
+/* Add calendar event */
+.page-title { margin-top: 8px; }
+.page-subtitle { margin-bottom: 8px; }
+.field { margin-bottom: 6px; }
+.field .input { width: 100%; }
+.field-label { font-size: 14px; }
+select.input { cursor: pointer; }
+select.input:invalid { color: rgba(7, 31, 91, 0.55); }
+/* Hide the native picker icon but keep it clickable over our own icon */
+.input::-webkit-calendar-picker-indicator { position: absolute; right: 12px; width: 34px; height: 34px; opacity: 0; cursor: pointer; }
+.form-actions { margin-top: 18px; }

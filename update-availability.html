@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Update Availability · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/update-availability.css" />
+</head>
+<body>
+  <main class="phone">
+    <form class="screen" id="availability-form" novalidate>
+      <a class="back-link" href="teacher-dashboard.html" data-back><span data-icon="back"></span>Update Availability</a>
+
+      <h1 class="page-title">Set Your Status</h1>
+
+      <section class="card">
+        <h2 class="card-title">Select Availability</h2>
+        <div class="status-options">
+          <label class="status-option">
+            <input type="radio" name="status" value="available" checked />
+            <span class="status-option-body">
+              <span class="status-option-title">Available</span>
+              <span class="tiny">Students can see that you are available.</span>
+            </span>
+            <span class="status-check" data-icon="checkCircle"></span>
+          </label>
+          <label class="status-option">
+            <input type="radio" name="status" value="unavailable" />
+            <span class="status-option-body">
+              <span class="status-option-title">Unavailable</span>
+              <span class="tiny">Students will see that you are unavailable.</span>
+            </span>
+            <span class="status-check" data-icon="checkCircle"></span>
+          </label>
+        </div>
+      </section>
+
+      <h2 class="section-title">Expiration Time</h2>
+      <section class="card expiry-card" id="expiry-card">
+        <p class="expiry-label">Select expiration time</p>
+        <div class="time-picker">
+          <div class="select-pill">
+            <select id="expiry-hour" aria-label="Hour"></select>
+            <span data-icon="chevronDown"></span>
+          </div>
+          <span class="time-colon">:</span>
+          <div class="select-pill">
+            <select id="expiry-minute" aria-label="Minute"></select>
+            <span data-icon="chevronDown"></span>
+          </div>
+          <div class="meridiem" role="radiogroup" aria-label="AM or PM">
+            <button type="button" data-meridiem="AM" class="active">AM</button>
+            <button type="button" data-meridiem="PM">PM</button>
+          </div>
+        </div>
+        <p class="tiny applied" id="expiry-applied"></p>
+        <div class="expiry-actions">
+          <button type="button" class="link-btn" id="expiry-cancel">Cancel</button>
+          <button type="button" class="apply-btn" id="expiry-apply">Apply</button>
+        </div>
+      </section>
+
+      <div class="spacer"></div>
+      <section class="card note-card">Your availability update will automatically expire at the selected time.</section>
+
+      <button class="btn save-btn" type="submit" id="save-btn">Save Availability</button>
+    </form>
+
+    <nav data-nav="home"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/update-availability.js?v=20261126e"></script>
+</body>
+</html>

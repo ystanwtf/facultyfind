@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Request Details · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/request-details.css" />
+  <script>
+    // Old cached student links used this teacher screen for appointments.
+    // Send them to the student appointment details screen instead.
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (params.get("type") === "appointment") {
+        location.replace("appointment-details.html?" + params.toString());
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <div data-logo></div>
+      <a class="back-link" href="poke-requests.html" data-back><span data-icon="back"></span>Request Details</a>
+
+      <div id="request-content">
+        <p class="card empty">Loading request…</p>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="btn-stack" id="request-actions" hidden>
+        <button class="btn btn-success" id="confirm-btn" type="button">Confirm Request</button>
+        <a class="btn btn-outline-danger" id="decline-link" href="decline-request.html">Decline Request</a>
+      </div>
+    </div>
+
+    <nav data-nav="requests"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/request-details.js?v=20261126e"></script>
+</body>
+</html>

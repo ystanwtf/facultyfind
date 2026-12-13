@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decline Request · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/decline-request.css" />
+</head>
+<body>
+  <main class="phone">
+    <form class="screen" id="decline-form" novalidate>
+      <a class="back-link" href="poke-requests.html" data-back><span data-icon="back"></span>Decline Request</a>
+
+      <h1 class="page-title">Select a Reason</h1>
+      <p class="page-subtitle">Please choose why you are declining this request. The selected reason will be communicated to the student.</p>
+
+      <fieldset class="card reasons">
+        <legend class="sr-only">Decline reason</legend>
+        <label class="reason"><input type="radio" name="reason" value="Conflicting schedule" /><span>Conflicting schedule</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Ongoing class or academic activity" /><span>Ongoing class or academic activity</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Temporarily unavailable" /><span>Temporarily unavailable</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Please submit again at another time" /><span>Please submit again at another time</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Insufficient request details" /><span>Insufficient request details</span></label>
+        <label class="reason"><input type="radio" name="reason" value="other" /><span>Other reason</span></label>
+        <textarea id="other-reason" class="other-reason" rows="3" maxlength="300" placeholder="Type your reason…" hidden></textarea>
+      </fieldset>
+      <p class="field-error" id="reason-error" role="alert"></p>
+
+      <div class="spacer"></div>
+      <div class="btn-stack">
+        <button class="btn btn-danger" type="submit" id="confirm-decline">Confirm Decline</button>
+        <a class="btn btn-outline-navy" href="poke-requests.html" id="cancel-link">Cancel</a>
+      </div>
+    </form>
+
+    <nav data-nav="requests"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/decline-request.js?v=20261126e"></script>
+</body>
+</html>

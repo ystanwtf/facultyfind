@@ -1,0 +1,718 @@
+/* Administrator teacher-schedule screens.
+   admin-schedules.html, admin-add-schedule.html and admin-edit-schedule.html
+   share the same wallpaper, glass cards, form controls and dock spacing. */
+
+html,
+body {
+  background: #000 !important;
+}
+
+.admin-app-body {
+  min-height: 100svh;
+  background: #1e1e1e !important;
+}
+
+.admin-app-screen.admin-schedules-screen,
+.admin-app-screen.admin-schedule-form-screen {
+  position: relative;
+  width: min(100vw, 402px);
+  height: 874px;
+  min-height: 874px;
+  margin: 0 auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  color: #071f5b;
+  background: #72b1fa;
+  border-radius: 25px;
+  scrollbar-width: none;
+}
+
+.admin-app-screen.admin-schedules-screen::-webkit-scrollbar,
+.admin-app-screen.admin-schedule-form-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-app-screen.admin-schedules-screen > .reference-wallpaper,
+.admin-app-screen.admin-schedule-form-screen > .reference-wallpaper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../images/figma/wallpaper-original.png") center / cover no-repeat;
+}
+
+@media (max-width: 401px) {
+  .admin-app-screen.admin-schedules-screen,
+  .admin-app-screen.admin-schedule-form-screen {
+    width: 100vw;
+  }
+}
+
+@media (min-width: 600px) {
+  .admin-app-screen.admin-schedules-screen,
+  .admin-app-screen.admin-schedule-form-screen {
+    margin: 34px auto 21px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared admin header. */
+.admin-app-screen.admin-schedules-screen .admin-app-header,
+.admin-app-screen.admin-schedule-form-screen .admin-app-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 112px;
+  margin: 0;
+}
+
+.admin-app-screen.admin-schedules-screen .admin-app-header img,
+.admin-app-screen.admin-schedule-form-screen .admin-app-header img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 158px;
+  height: 105px;
+  max-width: none;
+  object-fit: fill;
+}
+
+.admin-app-screen.admin-schedules-screen .admin-bell,
+.admin-app-screen.admin-schedule-form-screen .admin-bell {
+  position: absolute;
+  top: 76px;
+  right: 22px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #061e51;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Shared title block. */
+.admin-schedule-title {
+  position: absolute;
+  top: 114px;
+  right: 22px;
+  left: 23px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #08265a;
+  font: 800 20px/26px Manrope, sans-serif;
+  letter-spacing: -0.2px;
+}
+
+.admin-schedule-back {
+  display: inline-flex;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  color: #08265a;
+  text-decoration: none;
+}
+
+.admin-schedule-back svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-schedule-back:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.admin-schedule-subtitle {
+  position: absolute;
+  top: 144px;
+  right: 22px;
+  left: 24px;
+  margin: 0;
+  color: #0a2450;
+  font: 400 12.5px/18px "DM Sans", sans-serif;
+}
+
+/* Schedule overview cards. */
+.admin-schedule-overview {
+  position: absolute;
+  top: 186px;
+  right: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-schedule-stat {
+  display: grid;
+  min-height: 66px;
+  padding: 10px 7px 9px;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  border: 1px solid #ffffffc4;
+  border-radius: 15px;
+  background: linear-gradient(118deg, #f8fcffd1, #d7ecffa3);
+  box-shadow: 0 9px 18px #0b3a7517;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.admin-schedule-stat strong {
+  color: #08265a;
+  font: 800 18px/1.1 Manrope, sans-serif;
+}
+
+.admin-schedule-stat span {
+  color: #31527c;
+  font: 600 9px/1.2 "DM Sans", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Search and day filters. */
+.admin-schedule-search {
+  position: absolute;
+  top: 262px;
+  right: 18px;
+  left: 18px;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid #ffffffa8;
+  border-radius: 22px;
+  background: #ffffff70;
+  box-shadow: 0 8px 15px #10264b1f;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+.admin-schedule-search svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: #08265a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-schedule-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #08265a;
+  background: transparent;
+  font: 400 12px/1 "DM Sans", sans-serif;
+}
+
+.admin-schedule-search input::placeholder {
+  color: #526784;
+  opacity: 1;
+}
+
+.admin-schedule-day-filter {
+  position: absolute;
+  top: 318px;
+  right: 0;
+  left: 18px;
+  display: flex;
+  gap: 6px;
+  padding-right: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.admin-schedule-day-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-schedule-day-chip {
+  display: inline-grid;
+  height: 30px;
+  min-width: 42px;
+  flex: 0 0 auto;
+  padding: 0 11px;
+  place-items: center;
+  border: 1px solid #ffffffb8;
+  border-radius: 15px;
+  color: #0a2a62;
+  background: #ffffff70;
+  font: 600 10.5px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-schedule-day-chip[aria-pressed="true"] {
+  border-color: #ffd45e;
+  color: #fff;
+  background: #0b347a;
+  box-shadow: 0 5px 10px #10264b26;
+}
+
+.admin-schedule-day-chip:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+/* List heading and cards. */
+.admin-schedule-list-head {
+  position: absolute;
+  top: 360px;
+  right: 18px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-schedule-list-head h2 {
+  margin: 0;
+  color: #08265a;
+  font: 700 14px/18px Manrope, sans-serif;
+}
+
+.admin-schedule-add {
+  display: inline-flex;
+  height: 30px;
+  padding: 0 12px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffdd7d;
+  border-radius: 15px;
+  color: #fff;
+  background: linear-gradient(90deg, #ffc400 0%, #e4ae0c 34%, #17457f 72%, #0d2d62 100%);
+  box-shadow: 0 6px 11px #10264b2e;
+  font: 700 10.5px/1 "DM Sans", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-schedule-add:hover {
+  filter: brightness(1.04);
+}
+
+.admin-schedule-add:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-schedule-list {
+  position: absolute;
+  top: 396px;
+  right: 16px;
+  bottom: 95px;
+  left: 17px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 0 3px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.admin-schedule-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 34px 12px 14px;
+  border: 1px solid #ffffffd2;
+  border-radius: 16px;
+  color: inherit;
+  background: linear-gradient(118deg, #eaf4ffc4 0%, #ddeafac0 55%, #d5e5f7b8 100%);
+  box-shadow: 0 9px 18px #10264b1f, inset 0 1px 0 #ffffff94;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+}
+
+.admin-schedule-card:nth-child(even) {
+  background: linear-gradient(118deg, #f4f8fed6 0%, #e6effbd1 55%, #dce9f8c9 100%);
+}
+
+.admin-schedule-card:hover {
+  background: linear-gradient(118deg, #f8fcffe8 0%, #e7f1fde2 55%, #dceafbe0 100%);
+}
+
+.admin-schedule-card:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-schedule-card-main {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.admin-schedule-card-main strong {
+  overflow: hidden;
+  color: #061527;
+  font: 700 13px/1.25 Manrope, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-schedule-card-main span,
+.admin-schedule-card-main small {
+  overflow: hidden;
+  color: #31527c;
+  font: 500 10.5px/1.3 "DM Sans", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-schedule-card-main small {
+  color: #526784;
+  font-weight: 400;
+}
+
+.admin-schedule-card-time {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+}
+
+.admin-schedule-card-time strong {
+  color: #0b347a;
+  font: 700 10.5px/1.2 Manrope, sans-serif;
+  white-space: nowrap;
+}
+
+.admin-schedule-card-time span {
+  color: #0b347a;
+  font: 600 9.5px/1.2 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.admin-schedule-chevron {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #0a2b5e;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(-50%);
+}
+
+.admin-schedule-empty {
+  margin: 0;
+  padding: 22px 18px;
+  border: 1px solid #ffffffd2;
+  border-radius: 16px;
+  color: #294265;
+  background: #ffffff8a;
+  box-shadow: 0 9px 18px #10264b17;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font: 400 12.5px/18px "DM Sans", sans-serif;
+  text-align: center;
+}
+
+.admin-schedule-group-label {
+  margin: 3px 2px 0;
+  color: #08265a;
+  font: 700 11px/1.2 Manrope, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-schedule-faculty-card {
+  display: flex;
+  min-height: 58px;
+  padding: 10px 13px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ffffffd2;
+  border-radius: 16px;
+  color: inherit;
+  background: #e8f2ffd1;
+  box-shadow: 0 9px 18px #10264b1f, inset 0 1px 0 #ffffff94;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+}
+
+.admin-schedule-faculty-card:hover {
+  background: #f3f9ffe6;
+}
+
+.admin-schedule-faculty-card:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-schedule-faculty-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #0b347a;
+  font: 700 11px/1 "DM Sans", sans-serif;
+}
+
+.admin-schedule-faculty-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.admin-schedule-faculty-copy strong {
+  overflow: hidden;
+  color: #061527;
+  font: 700 12.5px/1.25 Manrope, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-schedule-faculty-copy small {
+  overflow: hidden;
+  color: #526784;
+  font: 400 10px/1.3 "DM Sans", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-schedule-faculty-action {
+  flex: none;
+  color: #0b347a;
+  font: 700 10px/1 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.admin-schedule-toast {
+  position: absolute;
+  z-index: 30;
+  right: 20px;
+  bottom: 96px;
+  left: 20px;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #a8dfb2;
+  border-radius: 13px;
+  color: #16622b;
+  background: #ddf7e2f2;
+  box-shadow: 0 8px 16px #10264b21;
+  font: 600 11px/1.35 "DM Sans", sans-serif;
+  text-align: center;
+}
+
+.admin-schedule-toast[hidden] {
+  display: none;
+}
+
+/* Add / edit form. */
+.admin-schedule-form-card {
+  position: relative;
+  margin: 184px 18px 44px;
+  padding: 15px 15px 17px;
+  border: 1px solid #ffffffc9;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #eef7ffd9, #d7eafcd1);
+  box-shadow: 0 12px 24px #10264b1f, inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.admin-schedule-form-card h2 {
+  margin: 0 0 10px;
+  color: #08265a;
+  font: 800 15px/1.2 Manrope, sans-serif;
+}
+
+.admin-schedule-form {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-schedule-field {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-schedule-field > span {
+  color: #0a2a62;
+  font: 600 10.5px/1.2 "DM Sans", sans-serif;
+}
+
+.admin-schedule-field input,
+.admin-schedule-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #c8d8ee;
+  border-radius: 12px;
+  outline: 0;
+  color: #14335e;
+  background: #fff;
+  font: 400 12px/1 "DM Sans", sans-serif;
+}
+
+.admin-schedule-field input::placeholder {
+  color: #72839a;
+  opacity: 1;
+}
+
+.admin-schedule-field input:focus,
+.admin-schedule-field select:focus {
+  border-color: #2f66a8;
+  box-shadow: 0 0 0 3px #2f69b62b;
+}
+
+.admin-schedule-field input:disabled,
+.admin-schedule-field select:disabled {
+  opacity: 0.7;
+}
+
+.admin-schedule-time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.admin-schedule-form-error {
+  min-height: 16px;
+  margin: 0;
+  color: #b42318;
+  font: 500 10.5px/1.35 "DM Sans", sans-serif;
+}
+
+.admin-schedule-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 1px;
+}
+
+.admin-schedule-form-actions button,
+.admin-schedule-form-actions a {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font: 700 11.5px/1 "DM Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-schedule-save {
+  border: 1px solid #ffdd7d;
+  color: #fff;
+  background: linear-gradient(90deg, #ffc400 0%, #e4ae0c 34%, #17457f 72%, #0d2d62 100%);
+  box-shadow: 0 7px 12px #10264b2e;
+}
+
+.admin-schedule-save:hover {
+  filter: brightness(1.04);
+}
+
+.admin-schedule-save:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-schedule-cancel {
+  border: 1px solid #9bb4d3;
+  color: #08306f;
+  background: #ffffffb8;
+}
+
+.admin-schedule-cancel:hover {
+  background: #fff;
+}
+
+.admin-schedule-form-actions button:focus-visible,
+.admin-schedule-form-actions a:focus-visible,
+.admin-schedule-delete:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-schedule-delete {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  margin-top: 9px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2a6ad;
+  border-radius: 12px;
+  color: #a0222e;
+  background: #fff1f2;
+  font: 700 10.5px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.admin-schedule-delete:hover {
+  background: #ffe3e6;
+}
+
+.admin-schedule-delete:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.admin-schedule-delete[hidden] {
+  display: none;
+}
+
+/* Short phones scroll the screen; the dock is pinned by admin-nav.css and the
+   list keeps a usable height above it. */
+@media (max-width: 599px) and (max-height: 900px) {
+  .admin-schedule-list {
+    min-height: 210px;
+  }
+
+  .admin-schedule-form-card {
+    margin-bottom: 120px;
+  }
+}

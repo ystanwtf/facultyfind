@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Calendar Event · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/add-calendar-event.css" />
+</head>
+<body>
+  <main class="phone">
+    <form class="screen" id="event-form" novalidate>
+      <a class="back-link" href="teacher-calendar.html" data-back><span data-icon="back"></span>Add Calendar Event</a>
+
+      <h1 class="page-title">New Event</h1>
+      <p class="page-subtitle">Record your upcoming commitments.</p>
+
+      <label class="field">
+        <span class="field-label">Event Title</span>
+        <input class="input" name="title" id="title" placeholder="Enter event title..." maxlength="120" required />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Event Category</span>
+        <span class="input-wrap">
+          <select class="input" name="category" id="category" required>
+            <option value="" disabled selected>Select category</option>
+            <option>Class</option>
+            <option>Meeting</option>
+            <option>Seminar</option>
+            <option>Approved Leave</option>
+            <option>Official Travel</option>
+            <option>Other Commitment</option>
+          </select>
+          <span class="input-icon" data-icon="chevronDown"></span>
+        </span>
+        <span class="field-hint">Examples: Meeting, Seminar, Approved Leave, Official Travel, Other Commitment.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Event Date</span>
+        <span class="input-wrap">
+          <input class="input" name="event_date" id="event_date" data-picker="date" placeholder="Select Date" required />
+          <span class="input-icon" data-icon="calendarDots"></span>
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Start Time</span>
+        <span class="input-wrap">
+          <input class="input" name="start_time" id="start_time" data-picker="time" placeholder="Select start time" required />
+          <span class="input-icon" data-icon="clock"></span>
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">End Time</span>
+        <span class="input-wrap">
+          <input class="input" name="end_time" id="end_time" data-picker="time" placeholder="Select end time" required />
+          <span class="input-icon" data-icon="clock"></span>
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Location (When Applicable)</span>
+        <input class="input" name="location" id="location" placeholder="Enter location..." maxlength="120" />
+      </label>
+
+      <p class="field-error" id="form-error" role="alert"></p>
+
+      <div class="btn-stack form-actions">
+        <button class="btn" type="submit" id="save-event">Save Calendar Event</button>
+        <a class="btn btn-outline-danger" href="teacher-calendar.html">Cancel</a>
+      </div>
+    </form>
+
+    <nav data-nav="calendar"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/add-calendar-event.js?v=20261126e"></script>
+</body>
+</html>

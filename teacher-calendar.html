@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Calendar · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/teacher-calendar.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <div data-logo></div>
+
+      <h1 class="page-title">My Calendar</h1>
+      <p class="page-subtitle">Manage your teaching schedule and commitments.</p>
+
+      <section class="card month-card">
+        <div class="month-head">
+          <h2 class="month-title" id="month-title">—</h2>
+          <div class="month-nav">
+            <button type="button" class="icon-button small-btn" id="prev-month" aria-label="Previous month"><span data-icon="chevronLeft"></span></button>
+            <button type="button" class="icon-button small-btn" id="next-month" aria-label="Next month"><span data-icon="chevronRight"></span></button>
+          </div>
+        </div>
+        <div class="weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>TH</span><span>F</span><span>S</span></div>
+        <div class="days" id="days" role="grid"></div>
+      </section>
+
+      <h2 class="section-title" id="events-title">Calendar Events</h2>
+      <div id="event-list">
+        <p class="card empty">Loading events…</p>
+      </div>
+
+      <div class="spacer"></div>
+      <a class="btn add-btn" id="add-event-link" href="add-calendar-event.html">Add Calendar Event</a>
+    </div>
+
+    <nav data-nav="calendar"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/teacher-calendar.js?v=20261126e"></script>
+</body>
+</html>

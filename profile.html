@@ -3,32 +3,48 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#72aaf2">
-    <title>FacultyFind | Profile</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="theme-color" content="#63a7f5">
+    <title>FacultyFind | Student Profile</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
   </head>
-  <body class="subpage-body">
-    <main class="subpage-frame">
-      <header class="subpage-header">
-        <div class="subpage-brand"><img src="images/facultyfind-logo.png" alt="FacultyFind"></div>
-        <h1>My profile</h1>
-        <p>Your FacultyFind account.</p>
-      </header>
-      <section class="subpage-panel profile-panel">
-        <div class="subpage-avatar large-avatar" aria-hidden="true" id="profile-initials">FF</div>
-        <h2 id="profile-name">Your profile</h2>
-        <p id="profile-email" class="detail-role">Account information will appear here.</p>
-        <div class="detail-divider"></div>
-        <p class="profile-note">Your profile details are connected to the account created with your school email.</p>
-        <button class="subpage-action profile-signout" type="button" data-signout>Sign out</button>
-        <p id="status" class="status" role="status"></p>
+  <body class="student-reference-body">
+    <main class="student-reference-screen student-profile-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <div class="profile-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+      <a class="profile-settings" href="settings.html" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 2.8h3.6l.5 2.1a7.7 7.7 0 0 1 1.5.9l2.1-.6 1.8 3.1-1.6 1.5a7.7 7.7 0 0 1 0 1.8l1.6 1.5-1.8 3.1-2.1-.6a7.7 7.7 0 0 1-1.5.9l-.5 2.1h-3.6l-.5-2.1a7.7 7.7 0 0 1-1.5-.9l-2.1.6-1.8-3.1 1.6-1.5a7.7 7.7 0 0 1 0-1.8L4.3 8.3l1.8-3.1 2.1.6a7.7 7.7 0 0 1 1.5-.9l.5-2.1Z"/><circle cx="12" cy="10.7" r="3.2"/></svg>
+      </a>
+
+      <section class="profile-summary-card" aria-label="Student account summary">
+        <div class="profile-portrait" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="34" r="15" fill="currentColor"/><path d="M19 75c0-10 7-16 16-16h30c9 0 16 6 16 16v5c0 8-7 13-16 13H35c-9 0-16-5-16-13z" fill="currentColor"/></svg>
+        </div>
+        <h1 id="profile-name">Christian Paul Gogolin</h1>
+        <p class="profile-account-type">Student Account</p>
+        <span class="profile-active-pill">ACTIVE</span>
       </section>
-      <nav class="bottom-nav subpage-nav" aria-label="Main navigation">
-        <a href="student-dashboard.html" class="nav-item" data-nav-route="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg></a>
-        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></a>
-        <a href="student-dashboard.html#availability-title" class="nav-item" data-nav-route="calendar" aria-label="Availability"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></a>
-        <a href="student-dashboard.html#student-requests" class="nav-item" data-nav-route="requests" aria-label="Requests"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/></svg></a>
-        <a href="profile.html" class="nav-item active" aria-label="Profile" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8z"/></svg></a>
+
+      <h2 class="personal-information-title" id="personal-information">Personal Information</h2>
+      <section class="personal-information-card" aria-labelledby="personal-information">
+        <p><span>Full Name:</span> <span id="profile-full-name">Christian Paul P. Gogolin</span></p>
+        <p><span>Student ID:</span> <span id="profile-student-id">24-1-90876</span></p>
+        <p><span>Email:</span> <span id="profile-email">christian21@gmail.com</span></p>
+        <p><span>Department:</span> <span id="profile-department">School of Technology and Computer Studies</span></p>
+        <p><span>Course:</span> <span id="profile-course">Bachelor of Science in Computer Science</span></p>
+        <p><span>Year Level:</span> <span id="profile-year-level">3rd Year</span></p>
+        <button class="profile-edit-button" type="button">Edit Profile</button>
+      </section>
+
+      <button class="profile-logout-button" type="button" data-signout>Logout</button>
+      <p class="status profile-status" id="status" role="status"></p>
+
+      <nav class="bottom-nav student-reference-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item" aria-label="Availability"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item" aria-label="Notifications"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item active" aria-label="Profile" aria-current="page"><img src="images/figma/profile.svg" alt=""></a>
       </nav>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -37,10 +53,19 @@
     <script>
       getSupabaseClient().auth.getSession().then(({ data }) => {
         const user = data.session?.user;
-        const fullName = user?.user_metadata?.full_name || "Your profile";
+        if (!user) return;
+        const metadata = user.user_metadata || {};
+        const fullName = metadata.full_name || "Christian Paul Gogolin";
         document.querySelector("#profile-name").textContent = fullName;
-        document.querySelector("#profile-email").textContent = user?.email || "Account information will appear here.";
-        document.querySelector("#profile-initials").textContent = fullName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+        document.querySelector("#profile-full-name").textContent = metadata.full_name || "Christian Paul P. Gogolin";
+        document.querySelector("#profile-student-id").textContent = metadata.student_id || "24-1-90876";
+        document.querySelector("#profile-email").textContent = user.email || "christian21@gmail.com";
+        document.querySelector("#profile-department").textContent = metadata.school || "School of Technology and Computer Studies";
+        document.querySelector("#profile-course").textContent = metadata.program || "Bachelor of Science in Computer Science";
+        document.querySelector("#profile-year-level").textContent = metadata.year_level || "3rd Year";
+      }).catch((error) => {
+        const status = document.querySelector("#status");
+        if (status) status.textContent = error.message || String(error);
       });
     </script>
   </body>

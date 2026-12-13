@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Today's Classes · FacultyFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/teacher/base.css" />
+  <link rel="stylesheet" href="css/teacher/todays-classes.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="screen">
+      <div data-logo></div>
+
+      <h1 class="page-title">Today's Classes</h1>
+      <p class="page-subtitle">Your scheduled teaching activities.</p>
+
+      <section class="card date-card">
+        <h2 class="date-title" id="today-title">—</h2>
+        <p class="small">Daily schedule overview</p>
+      </section>
+
+      <div id="class-cards" class="class-cards">
+        <p class="card empty">Loading classes…</p>
+      </div>
+
+      <div class="spacer"></div>
+      <a class="btn" href="teaching-week.html">View Weekly Schedule</a>
+    </div>
+
+    <nav data-nav="home"></nav>
+  </main>
+
+  <script type="module" src="js/teacher/todays-classes.js?v=20261126e"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#63a7f5">
+    <title>FacultyFind | My Poke Requests</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/my-pokes.css">
+  </head>
+  <body class="student-reference-body">
+    <main class="student-reference-screen my-pokes-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <div class="my-pokes-brand"><img src="images/figma/brand-logo.png" alt="FacultyFind — Find, Check, Connect"></div>
+
+      <a class="my-pokes-back" href="student-dashboard.html"><span aria-hidden="true">‹</span>Dashboard</a>
+      <h1 class="my-pokes-title">My Poke Requests</h1>
+      <p class="my-pokes-subtitle">Track the pokes you sent to your faculty.</p>
+
+      <section class="my-pokes-stats" aria-label="Request summary">
+        <div class="my-pokes-stat"><strong id="my-pokes-pending">0</strong><span>Pending</span></div>
+        <div class="my-pokes-stat"><strong id="my-pokes-confirmed">0</strong><span>Confirmed</span></div>
+        <div class="my-pokes-stat"><strong id="my-pokes-declined">0</strong><span>Declined</span></div>
+      </section>
+
+      <section class="my-pokes-list" id="my-pokes-list" aria-live="polite">
+        <p class="my-pokes-empty">Loading your pokes…</p>
+      </section>
+
+      <p class="my-pokes-status" id="status" role="status" aria-live="polite"></p>
+
+      <nav class="bottom-nav student-reference-nav" aria-label="Main navigation">
+        <a href="student-dashboard.html" class="nav-item" aria-label="Home"><img src="images/figma/home.svg" alt=""></a>
+        <a href="faculty-search.html" class="nav-item" aria-label="Search faculty"><img src="images/figma/search-nav.svg" alt=""></a>
+        <a href="student-calendar.html" class="nav-item" aria-label="Calendar"><img src="images/figma/calendar.svg" alt=""></a>
+        <a href="notifications.html" class="nav-item active" aria-label="Requests and notifications" aria-current="page"><img src="images/figma/document.svg" alt=""></a>
+        <a href="profile.html" class="nav-item" aria-label="Profile"><img src="images/figma/profile.svg" alt=""></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student/my-pokes.js"></script>
+  </body>
+</html>

@@ -6,7 +6,8 @@
     <title>
       FacultyFind | Create account
     </title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/signup.css">
   </head>
   <body class="signup-body">
     <main class="phone signup-screen">
@@ -28,6 +29,18 @@
             Faculty / Employee ID
           </label>
           <input id="account-id" placeholder="Enter your faculty ID">
+        </div>
+        <div id="student-fields">
+          <label for="account-id-student">
+            Student ID Number
+          </label>
+          <input id="account-id-student" placeholder="Enter your student ID">
+        </div>
+        <label for="email">
+          School Email Address
+        </label>
+        <input id="email" type="email" placeholder="Enter your school email" autocomplete="email" required>
+        <div id="teacher-details" hidden>
           <label for="teacher-department">
             Department
           </label>
@@ -60,16 +73,15 @@
             </option>
           </select>
         </div>
-        <div id="student-fields">
-          <label for="account-id-student">
-            Student ID Number
-          </label>
-          <input id="account-id-student" placeholder="Enter your student ID">
+        <div id="student-details">
           <label for="student-department">
             Department
           </label>
           <select id="student-department" required>
-            <option value="STCS" selected>
+            <option value="" disabled selected>
+              Select your department
+            </option>
+            <option value="STCS">
               School of Technology and Computer Studies (STCS)
             </option>
           </select>
@@ -77,20 +89,18 @@
             Course / Program
           </label>
           <select id="program" required>
-            <option value="">
-              Select your course / program
+            <option value="" selected disabled>
+              Choose your Course
             </option>
-            <optgroup data-school="STCS" label="School of Technology and Computer Studies (STCS)">
-              <option value="BSCS">
-                Bachelor of Science in Computer Science (BSCS)
-              </option>
-              <option value="BSIS">
-                Bachelor of Science in Information Systems (BSIS)
-              </option>
-              <option value="BSIT">
-                Bachelor of Science in Industrial Technology (BSIT)
-              </option>
-            </optgroup>
+            <option value="BSCS" data-school="STCS">
+              Bachelor of Science in Computer Science (BSCS)
+            </option>
+            <option value="BSIS" data-school="STCS">
+              Bachelor of Science in Information Systems (BSIS)
+            </option>
+            <option value="BSIT" data-school="STCS">
+              Bachelor of Science in Industrial Technology (BSIT)
+            </option>
           </select>
           <label for="year-level">
             Year Level
@@ -113,18 +123,15 @@
             </option>
           </select>
         </div>
-        <label for="email">
-          School Email Address
-        </label>
-        <input id="email" type="email" placeholder="Enter your school email" autocomplete="email" required>
         <label for="password">
           Password
         </label>
-        <input id="password" type="password" placeholder="Enter your password" minlength="8" autocomplete="new-password" required>
-        <label for="confirm-password">
-          Confirm Password
-        </label>
-        <input id="confirm-password" type="password" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+        <div class="password-field">
+          <input id="password" type="password" placeholder="Enter your password" minlength="8" autocomplete="new-password" required>
+          <button class="eye" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.2 9.5-6.2S21.5 12 21.5 12s-3.5 6.2-9.5 6.2S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.8"></circle><path d="M4.5 4.5l15 15"></path></svg>
+          </button>
+        </div>
         <button class="gradient-button" type="submit">
           Sign Up
         </button>
@@ -142,7 +149,7 @@
     </script>
     <script src="js/supabase.js">
     </script>
-    <script src="js/app.js">
+    <script src="js/app.js?v=20261119b">
     </script>
   </body>
 </html>

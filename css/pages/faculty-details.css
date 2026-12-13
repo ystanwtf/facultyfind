@@ -1,0 +1,816 @@
+/* faculty-details.html — complete screen stylesheet. */
+.scenic-screen {
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #1652a5 url("../../images/login-landscape.svg") center/cover no-repeat;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden] {
+  display: none;
+}
+
+header {
+  width: min(100%,var(--phone));
+  margin: 0 auto;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #dce4f0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav a, nav button {
+  font-size: .7rem;
+  color: #435574;
+}
+
+article {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: white;
+  margin-top: 14px;
+}
+
+article h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+@media (min-width:600px) {
+.scenic-screen {
+  padding: 40px 24px;
+}
+}
+
+.scenic-screen {
+  background: #1652a5 url("../../images/login-background.png") center/cover no-repeat;
+}
+
+.bottom-nav {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 32px;
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 7px;
+  border: 1px solid #ffffffa6;
+  border-radius: 27px;
+  background: #001c55;
+  box-shadow: 0 11px 24px #07225250;
+}
+
+.nav-item {
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #f5f8ff;
+  text-decoration: none;
+}
+
+.nav-item svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item:nth-child(2) svg, .nav-item:nth-child(4) svg {
+  fill: none;
+}
+
+.nav-item.active {
+  width: 61px;
+  height: 61px;
+  background: #ffbb00;
+  color: white;
+  box-shadow: 0 3px 7px #00143c40;
+}
+
+.nav-item.active svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-item .calendar-fill {
+  fill: #ffbb00;
+  stroke: none;
+}
+
+@media (max-height:790px) {
+.bottom-nav {
+  bottom: 20px;
+}
+}
+
+.bottom-nav {
+  position: sticky;
+  left: auto;
+  right: auto;
+  bottom: 14px;
+  margin: 24px 6px 0;
+}
+
+:root {
+  --phone: 402px;
+}
+
+.student-dashboard > .bottom-nav {
+  width: auto;
+  margin: auto 6px 0;
+}
+
+.student-dashboard > .bottom-nav {
+  margin: 0 6px;
+}
+
+.student-dashboard > .bottom-nav {
+  margin: 0 6px;
+}
+
+.nav-item:focus-visible {
+  outline: 3px solid #ffbe00;
+  outline-offset: 3px;
+}
+
+.search-bottom-nav .nav-item {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+}
+
+.search-bottom-nav .nav-item img {
+  display: block;
+}
+
+.search-bottom-nav .nav-item.active {
+  width: 44px;
+  height: 44px;
+  border-radius: 24px;
+  color: white;
+  background: transparent;
+  transform: translateX(-2px);
+}
+
+.search-bottom-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+.student-dashboard > .bottom-nav {
+  flex: none;
+  width: auto;
+  margin: 10px 0 0;
+}
+
+.student-dashboard > .bottom-nav {
+  margin-top: 18px;
+}
+
+.student-dashboard > .bottom-nav {
+  height: 62px;
+  min-height: 62px;
+  margin: 12px 6px 0;
+}
+
+.student-dashboard > .bottom-nav {
+  position: absolute;
+  top: 774px;
+  right: auto;
+  bottom: auto;
+  left: 26px;
+  box-sizing: border-box;
+  width: 350px;
+  height: 65px;
+  min-height: 65px;
+  margin: 0;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+}
+
+.student-dashboard .nav-item.active {
+  width: 65px;
+  height: 44px;
+}
+
+.student-reference-body {
+  min-height: 100svh;
+  background: #68aafa;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+.student-reference-screen {
+  position: relative;
+  width: min(100vw, 402px);
+  height: min(100svh, 874px);
+  min-height: 700px;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  color: #001e55;
+  background: #68aafa;
+}
+
+.reference-wallpaper {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 -91px;
+  width: 583px;
+  background: url("../../images/figma/wallpaper-original.png") center / 100% 100% no-repeat;
+}
+
+.student-reference-nav {
+  position: absolute;
+  z-index: 3;
+  left: 27px;
+  right: 25px;
+  bottom: 34px;
+  width: auto;
+  height: 65px;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0;
+  border: 1px solid #ffffff45;
+  border-radius: 25px;
+  background: #001e55;
+  box-shadow: 0 10px 24px #00173d48;
+  backdrop-filter: blur(12px);
+}
+
+.student-reference-nav .nav-item {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 24px;
+  color: white;
+  background: transparent;
+}
+
+.student-reference-nav .nav-item img {
+  display: block;
+  max-width: none;
+}
+
+.student-reference-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+@media (max-width: 401px) {
+.student-reference-screen {
+  width: 100vw;
+}
+
+.reference-wallpaper {
+  left: -22.6vw;
+}
+
+.student-reference-nav {
+  left: 6.7%;
+  right: 6.2%;
+}
+}
+
+.student-reference-screen {
+  height: 874px;
+  min-height: 874px;
+}
+
+.student-reference-body {
+  background: #000;
+}
+
+.student-reference-screen {
+  border-radius: 25px;
+}
+
+@media (min-width: 600px) {
+.student-reference-screen {
+  margin: 18px auto 0;
+}
+}
+
+.student-dashboard > .bottom-nav {
+  padding: 0 12px;
+  justify-content: space-around;
+  border: 1px solid #ffffff66;
+  background: #001e55;
+}
+
+.student-dashboard > .bottom-nav .nav-item {
+  position: relative;
+  z-index: 0;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  isolation: isolate;
+}
+
+.student-dashboard > .bottom-nav .nav-item img {
+  display: block;
+  max-width: none;
+}
+
+.student-dashboard > .bottom-nav .nav-item.active {
+  width: 44px;
+  height: 44px;
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.student-dashboard > .bottom-nav .nav-item.active::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  background: #ffb900;
+  box-shadow: 0 3px 7px #00143c40;
+  content: "";
+}
+
+.faculty-profile-screen {
+  color: #001e55;
+}
+
+.faculty-profile-back {
+  position: absolute;
+  z-index: 1;
+  top: 44px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #08192f;
+  text-decoration: none;
+  font: 400 14px "DM Sans", sans-serif;
+}
+
+.faculty-profile-back span {
+  font: 400 26px/20px Arial, sans-serif;
+}
+
+.faculty-profile-screen .glass-card {
+  position: absolute;
+  border: 1px solid #ffffff9a;
+  border-radius: 26px;
+  background: linear-gradient(145deg,#c9def8dc,#e2e8f6e0);
+  box-shadow: 0 12px 18px #001d4d38;
+  backdrop-filter: blur(13px);
+}
+
+.faculty-profile-summary {
+  top: 78px;
+  left: 30px;
+  width: 342px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 29px;
+  text-align: center;
+}
+
+.faculty-profile-avatar {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #000;
+}
+
+.faculty-profile-avatar img {
+  display: block;
+}
+
+.faculty-profile-summary h1 {
+  margin: 17px 0 2px;
+  color: #111;
+  font: 500 15px/20px Montserrat, "DM Sans", sans-serif;
+}
+
+.faculty-profile-summary p {
+  margin: 0;
+  color: #172235;
+  font: 400 11px/16px Montserrat, "DM Sans", sans-serif;
+}
+
+.faculty-profile-status {
+  display: grid;
+  min-width: 70px;
+  height: 24px;
+  padding: 0 11px;
+  place-items: center;
+  border-radius: 18px;
+  color: white;
+  font: 500 11px "DM Sans", sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 7px 12px #17345330;
+}
+
+.faculty-profile-summary > .faculty-profile-status {
+  margin-top: 13px;
+}
+
+.faculty-profile-details {
+  position: absolute;
+  top: 296px;
+  left: 29px;
+  width: 344px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.faculty-information-title, .faculty-availability-title {
+  position: static;
+  margin: 0 0 8px 5px;
+  color: #001e55;
+  font: 600 14px/20px "DM Sans", sans-serif;
+}
+
+.faculty-availability-title {
+  margin-top: 35px;
+}
+
+.faculty-profile-details .faculty-information-card,
+.faculty-profile-details .faculty-availability-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+}
+
+.faculty-information-card {
+  min-height: 114px;
+  padding: 13px 18px;
+  color: #171c28;
+  font: 400 13px/20px Montserrat, "DM Sans", sans-serif;
+}
+
+.faculty-information-card p {
+  margin: 0;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.faculty-availability-card {
+  min-height: 92px;
+  padding: 12px 17px;
+  color: #101827;
+  font: 400 14px/19px Montserrat, "DM Sans", sans-serif;
+}
+
+.availability-status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 26px;
+}
+
+.availability-status-row > span:first-child {
+  padding-top: 1px;
+}
+
+.availability-status-row .faculty-profile-status {
+  margin: 0;
+}
+
+.faculty-profile-screen[data-status="available"] .faculty-profile-status {
+  background: #55d47d;
+}
+
+.faculty-profile-screen[data-status="in-class"] .faculty-profile-status {
+  background: #f1ca42;
+  color: #5a4900;
+}
+
+.faculty-profile-screen[data-status="unavailable"] .faculty-profile-status {
+  background: #fa5148;
+}
+
+.availability-details {
+  display: none;
+}
+
+.faculty-profile-screen[data-status="available"] .availability-available, .faculty-profile-screen[data-status="in-class"] .availability-in-class, .faculty-profile-screen[data-status="unavailable"] .availability-unavailable {
+  display: block;
+}
+
+.availability-available p {
+  margin: 2px 0;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.faculty-profile-screen[data-status="in-class"] .faculty-email-line {
+  display: none;
+}
+
+.faculty-profile-screen[data-status="in-class"] .faculty-availability-card {
+  min-height: 200px;
+  height: auto;
+}
+
+.availability-in-class {
+  text-align: center;
+}
+
+.availability-in-class p {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 7px;
+  font: 400 13px/16px Montserrat, "DM Sans", sans-serif;
+}
+
+.availability-in-class p + p {
+  border-top: 1px solid #ffffff8a;
+}
+
+.availability-in-class strong {
+  font-weight: 600;
+}
+
+.faculty-profile-screen[data-status="unavailable"] .faculty-availability-card {
+  min-height: 116px;
+  height: auto;
+}
+
+.availability-unavailable {
+  max-width: 100%;
+  margin-top: 1px;
+  font: 400 13px/16px Montserrat, "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.availability-unavailable p {
+  margin: 0;
+}
+
+.faculty-request-appointment {
+  position: absolute;
+  top: 718px;
+  left: 31px;
+  width: 342px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: #087748;
+  box-shadow: 0 8px 13px #073c2a35;
+  color: white;
+  text-decoration: none;
+  font: 500 14px "DM Sans", sans-serif;
+}
+
+.faculty-profile-screen .student-reference-nav {
+  bottom: 34px;
+  left: 26px;
+  right: 25px;
+  width: auto;
+}
+
+@media (max-width: 401px) {
+.faculty-profile-summary {
+  left: 7.5%;
+  width: 85%;
+}
+
+.faculty-profile-details {
+  left: 7.2%;
+  width: 85.6%;
+}
+
+.faculty-request-appointment {
+  left: 7.7%;
+  width: 85%;
+}
+}
+
+html, body {
+  background: #000 !important;
+}
+
+.admin-app-screen > .reference-wallpaper {
+  left: -74px;
+  width: 560px;
+}
+
+.admin-user-filters button.active {
+  border-color: #ffbd00;
+  color: #092353;
+  background: #ffbd00;
+}
+
+.admin-app-screen.admin-overview-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+}
+
+.admin-app-screen.admin-users-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+}
+
+.admin-users-screen .admin-user-filters button.active {
+  border-color: #ffbd00;
+  color: #102343;
+  background: #ffbd00;
+}
+
+.admin-app-screen.admin-add-user-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+}
+
+.request-details-screen .glass-card {
+  position: absolute;
+  border: 1px solid #ffffff9a;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#c9def8e3,#e2e8f6e6);
+  box-shadow: 0 11px 17px #001d4d36;
+  backdrop-filter: blur(13px);
+}
+
+.scenic-screen {
+  width: min(100vw, 402px);
+  min-height: 874px;
+  height: 874px;
+  margin: 20px auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scenic-screen {
+  position: relative;
+  background: #f4f7fa;
+}
+
+.scenic-screen.student-login-screen {
+  background: #f4f7fa url("../../images/figma-login-student.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen {
+  background: #f4f7fa url("../../images/figma-login-teacher.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen .signin-card .logo {
+  top: 62px;
+  left: 43px;
+}
+
+.signin-card > #status, .admin-login-card > #status {
+  position: absolute;
+  top: 410px;
+  left: 17px;
+  width: 299px;
+  margin: 0;
+  font: 500 12px/16px "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+.signin-card > #status:empty, .admin-login-card > #status:empty {
+  display: none;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden], .signup-screen #teacher-details[hidden], .signup-screen #student-details[hidden] {
+  display: none;
+}
+
+.signup-screen > #status {
+  position: absolute;
+  top: 817px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.signup-screen > #status:empty {
+  display: none;
+}
+
+.teacher-dashboard > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+  background-size: cover;
+}
+
+.teacher-bottom-nav .nav-item {
+  width: 52px;
+  height: 48px;
+  border-radius: 24px;
+  color: #fff;
+}
+
+.teacher-bottom-nav .nav-item svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.teacher-bottom-nav .nav-item:nth-child(2) svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.teacher-bottom-nav .nav-item:nth-child(4) svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.teacher-bottom-nav .nav-item.active {
+  width: 62px;
+  height: 45px;
+  background: #ffb900;
+  box-shadow: none;
+}
+
+.teacher-bottom-nav .nav-item.active svg {
+  width: 25px;
+  height: 25px;
+}
+
+.admin-app-screen.admin-faculty-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+}
+
+.teacher-availability-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+  background-size: cover;
+}
+
+.teacher-update-availability-screen > .reference-wallpaper {
+  inset: 0;
+  width: 100%;
+  background-position: center;
+  background-size: cover;
+}

@@ -1,0 +1,26 @@
+/* Teacher calendar */
+.page-title { margin-top: 10px; }
+.month-card { padding: 14px 14px 12px; }
+.month-head { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 6px; }
+.month-title { font: 500 15px var(--font-body); margin: 0; }
+.month-nav { display: flex; }
+.small-btn { width: 30px; height: 30px; }
+.small-btn svg { width: 18px; height: 18px; }
+.weekdays, .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.weekdays span { font-size: 11px; padding: 6px 0; }
+.days { row-gap: 4px; }
+.day {
+  position: relative; justify-self: center;
+  width: 32px; height: 26px; border: 0; border-radius: var(--radius-pill);
+  background: none; font-size: 11px; color: var(--navy); cursor: pointer;
+}
+.day:hover { background: rgba(255, 255, 255, 0.6); }
+.day.is-today { background: var(--gold); font-weight: 700; }
+.day.is-selected { box-shadow: 0 0 0 1.5px var(--navy); }
+.day.has-event::after { content: ""; position: absolute; bottom: 1px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--blue); }
+
+.event-card { padding: 14px 18px 18px; }
+.event-card .card-head { align-items: flex-start; }
+.event-title { font: 500 17px var(--font-body); margin: 0 0 6px; }
+.event-meta { font-size: 11px; margin: 0; }
+.add-btn { width: 92%; align-self: center; }

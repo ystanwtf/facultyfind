@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#69aaf2">
+    <title>FacultyFind | Faculty Management</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages/admin-faculty.css?v=20261126d">
+    <link rel="stylesheet" href="css/pages/admin-nav.css?v=20261126d">
+  </head>
+  <body class="admin-app-body">
+    <main class="admin-app-screen admin-faculty-screen">
+      <div class="reference-wallpaper" aria-hidden="true"></div>
+      <header class="admin-app-header">
+        <img src="images/facultyfind-logo.png" alt="FacultyFind">
+        <button class="admin-bell" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7c-3.5 0-6.1 2.6-6.1 6.1v4.3c0 2.4-.9 3.6-1.8 4.6-.5.6 0 1.6.8 1.6h14.2c.8 0 1.3-1 .8-1.6-.9-1-1.8-2.2-1.8-4.6V8.8c0-3.5-2.6-6.1-6.1-6.1Z"/><path d="M9.6 21.3a2.6 2.6 0 0 0 4.8 0"/></svg>
+        </button>
+      </header>
+
+      <h1><a class="admin-back" href="admin-dashboard.html" aria-label="Back to dashboard"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m5-6-5 6 5 6"/></svg></a>Faculty Management</h1>
+      <p class="admin-subtitle">Manage faculty profiles and information.</p>
+
+      <p class="admin-faculty-label admin-faculty-label-search" id="faculty-search-label">Search Faculty</p>
+      <label class="admin-faculty-search" aria-labelledby="faculty-search-label">
+        <span class="admin-faculty-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m15.9 15.9 5.1 5.1"/></svg></span>
+        <span class="admin-faculty-search-field"><input id="faculty-search" type="search" placeholder="Search user by name or ID..." aria-label="Search faculty"></span>
+      </label>
+
+      <p class="admin-faculty-label admin-faculty-label-department" id="faculty-department-label">Filter by Department</p>
+      <div class="admin-faculty-filter">
+        <select id="faculty-department" aria-labelledby="faculty-department-label">
+          <option value="all">All Program</option>
+        </select>
+      </div>
+
+      <div class="admin-section-row admin-faculty-directory">
+        <h2 class="admin-section-title">Faculty Directory</h2>
+        <span id="faculty-total">0 Faculty</span>
+      </div>
+
+      <section class="admin-faculty-list" id="faculty-list" aria-live="polite">
+        <p class="admin-faculty-empty">Loading faculty accounts…</p>
+      </section>
+      <p class="admin-faculty-empty" id="faculty-empty" hidden>No faculty match this search.</p>
+
+      <a class="admin-add-user admin-add-faculty" href="admin-add-user.html?role=teacher&amp;return=faculty">+ Add New Faculty</a>
+
+            <nav class="admin-bottom-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-7v-6h-4v6H3z"/></svg></a>
+        <a class="selected" aria-current="page" href="admin-faculty.html" aria-label="Faculty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1m1-11a4 4 0 1 0 0-8m2 12a6 6 0 0 1 3 5v1"/></svg></a>
+        <a href="admin-schedules.html" aria-label="Teacher schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M7 2.5v4m10-4v4M3 9.5h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></a>
+        <a class="admin-settings-trigger" href="admin-settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.58.78.97 1.4.99H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.01Z"/></svg></a>
+      </nav>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js?v=20261126d"></script>
+    <script>
+      (async () => {
+        const list = document.querySelector("#faculty-list");
+        const search = document.querySelector("#faculty-search");
+        const department = document.querySelector("#faculty-department");
+        const total = document.querySelector("#faculty-total");
+        const empty = document.querySelector("#faculty-empty");
+        let faculty = [];
+
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+          })[character]);
+
+        const minutesOf = (value) => {
+          const [hours, minutes] = String(value || "").split(":").map(Number);
+          return hours * 60 + (minutes || 0);
+        };
+        const phNow = () => {
+          const parts = Object.fromEntries(
+            new Intl.DateTimeFormat("en-US", {
+              timeZone: "Asia/Manila", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+            }).formatToParts(new Date()).map((part) => [part.type, part.value]),
+          );
+          const weekday = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[parts.weekday];
+          return { weekday, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+        };
+        const statusFor = (user, availability, classes) => {
+          if (user.suspended || user.status === "inactive") return "unavailable";
+          const now = phNow();
+          const inClass = (classes || []).some((item) =>
+            Number(item.day_of_week) === now.weekday
+            && now.minutes >= minutesOf(item.start_time)
+            && now.minutes < minutesOf(item.end_time));
+          if (inClass) return "in-class";
+          const active = availability
+            && availability.status === "available"
+            && (!availability.expires_at || new Date(availability.expires_at).getTime() > Date.now());
+          return active ? "available" : "unavailable";
+        };
+        const statusLabel = (status) =>
+          status === "in-class" ? "In Class" : status === "available" ? "Available" : "Unavailable";
+        const initials = (name) => String(name || "F")
+          .split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+
+        const render = () => {
+          const query = search.value.trim().toLowerCase();
+          const selected = department.value;
+          const matches = faculty.filter((teacher) => {
+            const haystack = `${teacher.name} ${teacher.code} ${teacher.department} ${teacher.position}`.toLowerCase();
+            return haystack.includes(query) && (selected === "all" || teacher.department === selected);
+          });
+
+          total.textContent = `${matches.length} Faculty`;
+          list.hidden = matches.length === 0;
+          empty.hidden = matches.length > 0 || !faculty.length;
+          if (!faculty.length) {
+            empty.hidden = false;
+            empty.textContent = "No faculty accounts are registered yet.";
+          } else if (!matches.length) {
+            empty.textContent = "No faculty match this search.";
+          }
+
+          list.innerHTML = matches.map((teacher) => `
+            <article class="admin-faculty-card" data-name="${escapeHtml(teacher.name)}" data-id="${escapeHtml(teacher.code)}" data-department="${escapeHtml(teacher.department)}">
+              <span class="admin-faculty-avatar" aria-hidden="true"><span class="admin-faculty-initials">${escapeHtml(initials(teacher.name))}</span></span>
+              <div class="admin-faculty-info">
+                <strong>${escapeHtml(teacher.name)}</strong>
+                <small>${escapeHtml(teacher.code)}</small>
+                <small>${escapeHtml(teacher.department)}</small>
+              </div>
+              <a class="admin-faculty-chevron" href="admin-faculty-details.html?id=${encodeURIComponent(teacher.id)}" aria-label="View ${escapeHtml(teacher.name)}'s profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6.5 6-6.5 6"/></svg></a>
+              <span class="admin-faculty-status is-${teacher.status}">${statusLabel(teacher.status)}</span>
+              <a class="admin-faculty-view" href="admin-faculty-details.html?id=${encodeURIComponent(teacher.id)}">View Details</a>
+            </article>`).join("");
+        };
+
+        search.addEventListener("input", render);
+        department.addEventListener("change", render);
+
+        try {
+          const client = getSupabaseClient();
+          const { data: sessionData, error: sessionError } = await client.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData.session) { location.replace("admin-login.html"); return; }
+
+          const [usersResult, directoryResult, availabilityResult, classesResult] = await Promise.all([
+            client.functions.invoke("admin-users", { method: "GET" }),
+            client.from("faculty_directory").select("id, faculty_code, full_name, department, position"),
+            client.from("faculty_availability").select("faculty_id, status, expires_at"),
+            client.from("class_schedules").select("faculty_id, day_of_week, start_time, end_time").eq("created_by_admin", true),
+          ]);
+          if (usersResult.error) throw usersResult.error;
+          if (directoryResult.error) console.warn(directoryResult.error);
+          if (availabilityResult.error) console.warn(availabilityResult.error);
+          if (classesResult.error) console.warn(classesResult.error);
+
+          const directories = new Map((directoryResult.data || []).map((teacher) => [teacher.id, teacher]));
+          const availabilities = new Map((availabilityResult.data || []).map((row) => [row.faculty_id, row]));
+          const classes = new Map();
+          (classesResult.data || []).forEach((row) => {
+            if (!classes.has(row.faculty_id)) classes.set(row.faculty_id, []);
+            classes.get(row.faculty_id).push(row);
+          });
+
+          faculty = (usersResult.data?.users || [])
+            .filter((user) => user.account_type === "teacher")
+            .map((user) => {
+              const directory = directories.get(user.id) || {};
+              return {
+                id: user.id,
+                name: directory.full_name || user.full_name || user.email || "Faculty",
+                code: directory.faculty_code || user.account_id || "—",
+                department: directory.department || user.department || "Unassigned department",
+                position: directory.position || "",
+                status: statusFor(user, availabilities.get(user.id), classes.get(user.id)),
+              };
+            })
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+          const selected = department.value;
+          const departments = [...new Set(faculty.map((teacher) => teacher.department).filter(Boolean))].sort();
+          department.replaceChildren(
+            new Option("All Program", "all"),
+            ...departments.map((name) => new Option(name, name)),
+          );
+          department.value = departments.includes(selected) ? selected : "all";
+          render();
+        } catch (error) {
+          console.error(error);
+          list.hidden = true;
+          empty.hidden = false;
+          empty.textContent = error.name === "FunctionsFetchError"
+            ? "Can't reach Supabase. Check your connection and make sure the admin-users function is deployed."
+            : error.message || "Could not load faculty accounts.";
+          total.textContent = "0 Faculty";
+        }
+      })();
+    </script>
+  </body>
+</html>

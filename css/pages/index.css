@@ -1,0 +1,562 @@
+/* index.html — complete screen stylesheet. */
+.phone {
+  width: min(100%,var(--phone));
+  min-height: 100svh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.welcome-body {
+  background: #e9edf4;
+}
+
+.welcome-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.welcome-content {
+  width: 100%;
+  padding: 40px 36px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--navy);
+  font: 800 1.45rem Manrope,Arial,sans-serif;
+  letter-spacing: -.06em;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo small {
+  display: block;
+  margin-top: 1px;
+  font: 700 .43rem "DM Sans",sans-serif;
+  letter-spacing: .24em;
+  color: var(--navy);
+}
+
+.welcome-content h1 {
+  margin: 26px 0 5px;
+  font: 800 1.15rem Manrope,Arial,sans-serif;
+}
+
+.intro {
+  margin: 0 0 18px;
+  font-size: .79rem;
+}
+
+.role-button {
+  width: 100%;
+  height: 67px;
+  margin: 0 0 15px;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #728ab6;
+  border-radius: 10px;
+  background: white;
+  color: var(--navy);
+  text-align: left;
+  text-decoration: none;
+}
+
+.role-button:hover {
+  background: #f7f9ff;
+  text-decoration: none;
+}
+
+.role-button strong {
+  font-size: .86rem;
+}
+
+.role-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #edf2fc;
+  font-size: 1.25rem;
+}
+
+.arrow {
+  margin-left: auto;
+  padding-right: 8px;
+}
+
+.corner {
+  position: absolute;
+  width: 135px;
+  height: 110px;
+  background: #eff2f8;
+  z-index: 0;
+}
+
+.corner-top {
+  top: -72px;
+  right: -58px;
+  border-radius: 0 0 0 90%;
+}
+
+.corner-bottom {
+  bottom: -74px;
+  left: -55px;
+  border-radius: 0 90% 0 0;
+}
+
+.corner:after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--gold);
+  border-radius: inherit;
+}
+
+.dot-grid {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background-image: radial-gradient(var(--gold) 1.4px,transparent 1.4px);
+  background-size: 7px 7px;
+}
+
+.dots-top {
+  top: 60px;
+  right: 42px;
+}
+
+.dots-bottom {
+  bottom: 53px;
+  left: 38px;
+}
+
+.scenic-screen {
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #1652a5 url("../../images/login-landscape.svg") center/cover no-repeat;
+}
+
+.signin-card .logo {
+  margin-bottom: 20px;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden] {
+  display: none;
+}
+
+header {
+  width: min(100%,var(--phone));
+  margin: 0 auto;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #dce4f0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav a, nav button {
+  font-size: .7rem;
+  color: #435574;
+}
+
+article {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: white;
+  margin-top: 14px;
+}
+
+article h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+@media (min-width:600px) {
+.phone {
+  min-height: min(844px,calc(100vh - 40px));
+  margin: 20px auto;
+  border-radius: 25px;
+  box-shadow: 0 18px 55px #09245d28;
+}
+
+.scenic-screen {
+  padding: 40px 24px;
+}
+
+.welcome-screen {
+  min-height: min(844px,calc(100vh - 40px));
+}
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.logo {
+  width: min(250px,100%);
+  height: 66px;
+  overflow: hidden;
+}
+
+.welcome-screen {
+  background: #fff url("../../images/welcome-background.png") center/100% 100% no-repeat;
+}
+
+.welcome-screen .corner, .welcome-screen .dot-grid {
+  display: none;
+}
+
+.welcome-content .logo {
+  margin-bottom: 8px;
+}
+
+.scenic-screen {
+  background: #1652a5 url("../../images/login-background.png") center/cover no-repeat;
+}
+
+.signin-card .logo {
+  margin: 0 auto 16px;
+}
+
+@media (min-width:600px) {
+.welcome-screen {
+  background-size: 100% 100%;
+}
+}
+
+.role-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #09245d;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.welcome-content .logo {
+  width: 218px;
+  height: 56px;
+  margin-bottom: 10px;
+}
+
+.welcome-content h1 {
+  margin-top: 22px;
+}
+
+.role-button {
+  height: 68px;
+  margin-bottom: 14px;
+}
+
+.signin-card .logo {
+  width: 218px;
+  height: 56px;
+  margin: 0 auto 17px;
+}
+
+:root {
+  --phone: 402px;
+}
+
+.phone {
+  width: min(100%, 402px);
+  height: 874px;
+  min-height: 874px;
+  overflow-y: auto;
+}
+
+@media (min-width: 600px) {
+.phone {
+  height: 874px;
+  min-height: 874px;
+}
+}
+
+.welcome-body {
+  min-height: 100svh;
+  background: #000 !important;
+  display: grid;
+  place-items: center;
+}
+
+html, body {
+  background: #000 !important;
+}
+
+.welcome-screen {
+  position: relative;
+  min-height: 874px;
+  height: 874px;
+  justify-content: initial;
+  align-items: initial;
+  border-radius: 25px;
+}
+
+.welcome-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: center;
+}
+
+.welcome-content .logo {
+  position: absolute;
+  top: 148px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.welcome-content h1 {
+  position: absolute;
+  top: 265px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font: 700 17px/23px Manrope, sans-serif;
+}
+
+.welcome-content .intro {
+  position: absolute;
+  top: 294px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font: 400 12px/18px "DM Sans", sans-serif;
+}
+
+.welcome-content .role-button {
+  position: absolute;
+  left: 50%;
+  width: 270px;
+  height: 121px;
+  margin: 0;
+  padding: 12px;
+  gap: 16px;
+  transform: translateX(-50%);
+  border: 1px solid #092e70;
+  border-radius: 16px;
+  background: #ffffffa8;
+  box-shadow: none;
+}
+
+.welcome-content .role-button:nth-of-type(2) {
+  top: 335px;
+}
+
+.welcome-content .role-button:nth-of-type(3) {
+  top: 489px;
+}
+
+.welcome-content .role-icon {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  background: #eaf0fa;
+}
+
+.welcome-content .role-icon svg {
+  width: 39px;
+  height: 39px;
+}
+
+.welcome-content .role-button strong {
+  margin-left: 8px;
+  font: 700 16px "DM Sans", sans-serif;
+}
+
+.welcome-content .role-button .arrow {
+  margin-left: auto;
+  padding: 0 7px 0 0;
+  font-size: 22px;
+}
+
+.admin-welcome-link {
+  position: absolute;
+  top: 733px;
+  left: 0;
+  width: 100%;
+  color: #091e4e;
+  text-align: center;
+}
+
+.admin-welcome-link p {
+  margin: 0 0 7px;
+  font: 400 12px/17px "DM Sans", sans-serif;
+}
+
+.admin-welcome-link a {
+  color: #071f5b;
+  text-decoration: none;
+  font: 700 16px/22px Manrope, sans-serif;
+}
+
+.admin-welcome-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 401px) {
+.welcome-content .role-button {
+  width: min(270px, calc(100% - 64px));
+}
+}
+
+.admin-dashboard-card .brand-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.admin-login-card .logo {
+  width: 218px;
+  height: 56px;
+  margin: 0 auto 13px;
+}
+
+.scenic-screen {
+  width: min(100vw, 402px);
+  min-height: 874px;
+  height: 874px;
+  margin: 20px auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scenic-screen {
+  position: relative;
+  background: #f4f7fa;
+}
+
+.scenic-screen.student-login-screen {
+  background: #f4f7fa url("../../images/figma-login-student.png") center / 100% 100% no-repeat;
+}
+
+.scenic-screen.teacher-login-screen {
+  background: #f4f7fa url("../../images/figma-login-teacher.png") center / 100% 100% no-repeat;
+}
+
+.signin-card .logo, .admin-login-card .logo {
+  position: absolute;
+  top: 53px;
+  left: 37px;
+  width: 261px;
+  height: 89px;
+  max-width: none;
+  margin: 0;
+  transform: none;
+  overflow: visible;
+}
+
+.scenic-screen.teacher-login-screen .signin-card .logo, .admin-login-card .logo {
+  top: 62px;
+  left: 43px;
+}
+
+.admin-login-card .logo {
+  top: 61px;
+}
+
+.signin-card .logo img, .admin-login-card .logo img {
+  position: absolute;
+  top: -54px;
+  left: -19px;
+  display: block;
+  width: 300px;
+  height: 200px;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.signin-card > #status, .admin-login-card > #status {
+  position: absolute;
+  top: 410px;
+  left: 17px;
+  width: 299px;
+  margin: 0;
+  font: 500 12px/16px "DM Sans", Arial, sans-serif;
+  text-align: center;
+}
+
+.signin-card > #status:empty, .admin-login-card > #status:empty {
+  display: none;
+}
+
+.signup-screen #teacher-fields[hidden], .signup-screen #student-fields[hidden], .signup-screen #teacher-details[hidden], .signup-screen #student-details[hidden] {
+  display: none;
+}
+
+.signup-screen > #status {
+  position: absolute;
+  top: 817px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.signup-screen > #status:empty {
+  display: none;
+}
+
+.welcome-content .intro {
+  color: #64748b;
+  font: 400 13px/19px "DM Sans", sans-serif;
+}
+
+.welcome-content .role-button {
+  background: #fff;
+}
+
+.welcome-content .role-button strong {
+  color: #001e55;
+  font-size: 17px;
+}
+
+.welcome-content .role-button .arrow {
+  color: #001e55;
+}
+
+.admin-welcome-link p {
+  color: #64748b;
+  font: 400 13px/19px "DM Sans", sans-serif;
+}
+
+.admin-welcome-link a {
+  color: #001e55;
+  font: 700 17px/23px Manrope, sans-serif;
+}

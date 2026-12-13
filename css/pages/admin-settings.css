@@ -1,0 +1,864 @@
+/* Admin Settings and Security & Access screens.
+   Both pages share the same wallpaper, glass cards, dialogs and dock spacing. */
+
+.admin-app-body {
+  min-height: 100svh;
+  background: #000;
+}
+
+.admin-app-screen.admin-settings-screen,
+.admin-app-screen.admin-security-screen {
+  position: relative;
+  width: min(100vw, 402px);
+  height: 874px;
+  min-height: 874px;
+  margin: 0 auto;
+  padding: 54px 20px 112px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  color: #071f5b;
+  background: #72b1fa;
+  border-radius: 25px;
+  scrollbar-width: none;
+}
+
+.admin-app-screen.admin-settings-screen::-webkit-scrollbar,
+.admin-app-screen.admin-security-screen::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .admin-app-screen.admin-settings-screen,
+  .admin-app-screen.admin-security-screen {
+    margin: 34px auto 21px;
+  }
+}
+
+.admin-app-screen.admin-settings-screen > .reference-wallpaper,
+.admin-app-screen.admin-security-screen > .reference-wallpaper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../images/figma/wallpaper-original.png") center / cover no-repeat;
+}
+
+/* Shared header and intro copy. */
+.admin-settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #08265a;
+  font: 600 13px/1.2 "DM Sans", sans-serif;
+  text-decoration: none;
+}
+
+.admin-settings-back svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-settings-back:hover span {
+  text-decoration: underline;
+}
+
+.admin-settings-back:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.admin-settings-screen > h1,
+.admin-security-screen > h1 {
+  margin: 14px 0 0;
+  color: #08265a;
+  font: 800 26px/1.15 Manrope, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.admin-settings-subtitle {
+  max-width: 310px;
+  margin: 7px 0 0;
+  color: #163b68;
+  font: 400 12px/1.45 "DM Sans", sans-serif;
+}
+
+/* Settings menu cards. */
+.admin-settings-menu {
+  display: grid;
+  gap: 11px;
+  margin-top: 23px;
+}
+
+.admin-settings-card {
+  display: flex;
+  width: 100%;
+  min-height: 84px;
+  padding: 15px 15px 15px 16px;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #ffffffc4;
+  border-radius: 15px;
+  color: #08265a;
+  background: linear-gradient(120deg, #f8fcffd1, #d7ecffa3);
+  box-shadow: 0 9px 18px #0b3a7517;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-settings-card:hover {
+  background: linear-gradient(120deg, #ffffffdf, #e1f2ffbf);
+  box-shadow: 0 11px 21px #0b3a7521;
+}
+
+.admin-settings-card:active {
+  transform: scale(0.985);
+}
+
+.admin-settings-card:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-settings-card-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  color: #08265a;
+}
+
+.admin-settings-card-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-settings-card-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.admin-settings-card-copy strong {
+  font: 700 13.5px/1.25 Manrope, sans-serif;
+}
+
+.admin-settings-card-copy small {
+  color: #294b71;
+  font: 400 10.5px/1.35 "DM Sans", sans-serif;
+}
+
+.admin-settings-chevron {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: #08265a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Account information card. */
+.admin-settings-account-card {
+  margin-top: 16px;
+  padding: 17px 18px 13px;
+  border: 1px solid #ffffffc4;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffffc2, #dceeffa1);
+  box-shadow: 0 9px 18px #0b3a7517;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-settings-account-card h2 {
+  margin: 0;
+  color: #08265a;
+  font: 700 14px/1.25 Manrope, sans-serif;
+}
+
+.admin-settings-account-card dl {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 0;
+}
+
+.admin-settings-account-card dl > div {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-settings-account-card dt {
+  color: #234a75;
+  font: 400 10.5px/1.3 "DM Sans", sans-serif;
+}
+
+.admin-settings-account-card dd {
+  margin: 0;
+  color: #08265a;
+  font: 700 10.5px/1.3 "DM Sans", sans-serif;
+  text-align: right;
+}
+
+.admin-settings-badge {
+  display: inline-flex;
+  min-height: 20px;
+  padding: 3px 11px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #0aab1b;
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+  font: 700 9.5px/1 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.admin-settings-badge.is-muted {
+  color: #3b5472;
+  background: #e3edf8;
+  box-shadow: inset 0 0 0 1px #c6d8ec;
+}
+
+/* Security & Access status card. */
+.admin-security-status-card {
+  display: flex;
+  margin-top: 16px;
+  padding: 14px;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #ffffffc4;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #f8fcffd1, #d7ecffa3);
+  box-shadow: 0 9px 18px #0b3a7517;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-security-shield {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  color: #08265a;
+}
+
+.admin-security-shield svg {
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-security-status-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-security-status-card h2 {
+  margin: 0;
+  color: #08265a;
+  font: 700 13.5px/1.25 Manrope, sans-serif;
+}
+
+.admin-security-status-card p {
+  margin: 3px 0 0;
+  color: #2c4e73;
+  font: 400 10px/1.35 "DM Sans", sans-serif;
+}
+
+.admin-security-status-card .admin-settings-badge {
+  margin-left: auto;
+}
+
+/* Password form. */
+.admin-security-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.admin-settings-field {
+  display: block;
+}
+
+.admin-settings-field > span:first-child {
+  display: block;
+  margin: 0 0 6px 4px;
+  color: #0a2a62;
+  font: 600 10.5px/1.2 "DM Sans", sans-serif;
+}
+
+.admin-security-input,
+.admin-settings-input {
+  position: relative;
+  display: block;
+}
+
+.admin-security-input input,
+.admin-settings-field > input {
+  width: 100%;
+  height: 47px;
+  padding: 0 46px 0 16px;
+  border: 1px solid #ffffffb8;
+  border-radius: 24px;
+  outline: 0;
+  color: #14335e;
+  background: #f1f9ffc7;
+  box-shadow: 0 7px 14px #0b3a750f;
+  font: 400 11.5px/1 "DM Sans", sans-serif;
+}
+
+.admin-settings-field > input {
+  padding-right: 14px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.admin-security-input input::placeholder,
+.admin-settings-field > input::placeholder {
+  color: #5d7895;
+  opacity: 1;
+}
+
+.admin-security-input input:focus,
+.admin-settings-field > input:focus {
+  border-color: #2f66a8;
+  box-shadow: 0 0 0 3px #2f69b62b;
+}
+
+.admin-security-input input:disabled,
+.admin-settings-field > input:disabled {
+  opacity: 0.65;
+}
+
+.admin-security-eye {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #34516f;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.admin-security-eye:hover {
+  background: #dcecfa;
+}
+
+.admin-security-eye.is-visible {
+  color: #0b347a;
+  background: #dcecfa;
+}
+
+.admin-security-eye svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-security-eye:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.admin-security-hint {
+  margin: 0 0 -2px 4px;
+  color: #24466b;
+  font: 400 9.5px/1.4 "DM Sans", sans-serif;
+}
+
+.admin-security-status {
+  min-height: 15px;
+  margin: 0 4px;
+  color: #b42318;
+  font: 500 10px/1.4 "DM Sans", sans-serif;
+}
+
+.admin-security-status.is-success {
+  color: #11632a;
+}
+
+.admin-security-update {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #ffe98d;
+  border-radius: 16px;
+  color: #08265a;
+  background: linear-gradient(180deg, #ffe567, #ffc21c);
+  box-shadow: 0 8px 15px #7a5b1033;
+  font: 700 12.5px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.admin-security-update:hover {
+  filter: brightness(1.04);
+}
+
+.admin-security-update:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+/* Account security details. */
+.admin-security-info-card {
+  margin-top: 14px;
+  padding: 2px 16px;
+  border: 1px solid #ffffffc4;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffffc2, #dceeffa1);
+  box-shadow: 0 9px 18px #0b3a7517;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-security-info-card dl {
+  margin: 0;
+}
+
+.admin-security-info-card dl > div {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #ffffff8f;
+}
+
+.admin-security-info-card dl > div:last-child {
+  border-bottom: 0;
+}
+
+.admin-security-info-card dt {
+  color: #234a75;
+  font: 400 10.5px/1.35 "DM Sans", sans-serif;
+}
+
+.admin-security-info-card dd {
+  margin: 0;
+  color: #234a75;
+  font: 400 10px/1.35 "DM Sans", sans-serif;
+  text-align: right;
+}
+
+.admin-security-signout-status {
+  min-height: 15px;
+  margin: 6px 4px 2px;
+  color: #b42318;
+  font: 500 10px/1.4 "DM Sans", sans-serif;
+  text-align: center;
+}
+
+.admin-security-signout-status.is-success {
+  color: #11632a;
+}
+
+.admin-security-signout {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #ffffffc4;
+  border-radius: 16px;
+  color: #08265a;
+  background: #eaf4ffbd;
+  box-shadow: 0 8px 16px #0b3a7514;
+  font: 600 12.5px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-security-signout:hover {
+  background: #f6fbffe0;
+}
+
+.admin-security-signout:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-security-update:focus-visible,
+.admin-security-signout:focus-visible,
+.admin-security-eye:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-settings-badge,
+.admin-settings-back {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Shared dialogs used by the Settings landing page. */
+.admin-settings-dialog {
+  width: min(356px, calc(100vw - 28px));
+  max-height: calc(100vh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  color: #071f5b;
+  background: #f2f8ff;
+  box-shadow: 0 24px 60px #00143a66;
+}
+
+.admin-settings-dialog:not([open]) {
+  display: none;
+}
+
+.admin-settings-dialog::backdrop {
+  background: #00143a99;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.admin-settings-sheet {
+  max-height: calc(100vh - 40px);
+  padding: 18px;
+  overflow: auto;
+}
+
+.admin-settings-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-settings-dialog-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-settings-dialog-head h2 {
+  margin: 0;
+  color: #08265a;
+  font: 800 17px/1.2 Manrope, sans-serif;
+}
+
+.admin-settings-dialog-head p {
+  margin: 4px 0 0;
+  color: #64718a;
+  font: 400 10.5px/1.4 "DM Sans", sans-serif;
+}
+
+.admin-settings-close {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #27446f;
+  background: #e5eefb;
+  font: 500 1.25rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.admin-settings-close:hover {
+  background: #d5e4f6;
+}
+
+.admin-settings-close:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-settings-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.admin-settings-field > input[readonly] {
+  color: #52627a;
+  background: #eaf1fa;
+}
+
+.admin-settings-meta-row {
+  display: flex;
+  min-height: 30px;
+  padding: 0 2px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #52627a;
+  font: 400 10.5px/1.3 "DM Sans", sans-serif;
+}
+
+.admin-settings-meta-row strong {
+  color: #08265a;
+  font-weight: 700;
+}
+
+.admin-settings-feedback {
+  min-height: 16px;
+  margin: 0;
+  color: #b42318;
+  font: 500 10.5px/1.4 "DM Sans", sans-serif;
+}
+
+.admin-settings-feedback.is-success {
+  color: #176c2c;
+}
+
+.admin-settings-dialog-actions {
+  display: flex;
+  margin-top: 1px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-settings-dialog-actions.is-end {
+  justify-content: flex-end;
+}
+
+.admin-settings-primary,
+.admin-settings-clear,
+.admin-settings-signout-device {
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 13px;
+  font: 700 11px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.admin-settings-primary {
+  border: 1px solid #ffe98d;
+  color: #08265a;
+  background: linear-gradient(180deg, #ffe567, #ffc21c);
+  box-shadow: 0 6px 12px #7a5b1030;
+}
+
+.admin-settings-primary:hover {
+  filter: brightness(1.04);
+}
+
+.admin-settings-clear {
+  border: 1px solid #c8d8ee;
+  color: #08306f;
+  background: #fff;
+}
+
+.admin-settings-clear:hover {
+  background: #edf4fd;
+}
+
+.admin-settings-signout-device {
+  padding: 0 4px;
+  border: 0;
+  color: #b42318;
+  background: transparent;
+}
+
+.admin-settings-signout-device:hover {
+  text-decoration: underline;
+}
+
+.admin-settings-primary:disabled,
+.admin-settings-clear:disabled,
+.admin-settings-signout-device:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-settings-primary:focus-visible,
+.admin-settings-clear:focus-visible,
+.admin-settings-signout-device:focus-visible {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+.admin-settings-note {
+  margin: 13px 0 0;
+  color: #64718a;
+  font: 400 9.5px/1.45 "DM Sans", sans-serif;
+}
+
+/* Preference switch. */
+.admin-settings-switch-row {
+  position: relative;
+  display: flex;
+  margin-top: 17px;
+  padding: 14px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #dbe4f2;
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-settings-switch-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.admin-settings-switch-copy strong {
+  color: #08265a;
+  font: 700 11.5px/1.25 Manrope, sans-serif;
+}
+
+.admin-settings-switch-copy small {
+  color: #64718a;
+  font: 400 9.5px/1.4 "DM Sans", sans-serif;
+}
+
+.admin-settings-switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.admin-settings-switch {
+  position: relative;
+  width: 43px;
+  height: 25px;
+  flex: 0 0 43px;
+  border-radius: 999px;
+  background: #bfd1e6;
+  box-shadow: inset 0 0 0 1px #adc2da;
+  transition: background-color 140ms ease;
+}
+
+.admin-settings-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px #0b3a7533;
+  content: "";
+  transition: transform 140ms ease;
+}
+
+.admin-settings-switch-input:checked + .admin-settings-switch {
+  background: #0aab1b;
+  box-shadow: inset 0 0 0 1px #079316;
+}
+
+.admin-settings-switch-input:checked + .admin-settings-switch::after {
+  transform: translateX(18px);
+}
+
+.admin-settings-switch-input:focus-visible + .admin-settings-switch {
+  outline: 2px solid #ffb900;
+  outline-offset: 2px;
+}
+
+/* Activity log list. */
+.admin-settings-activity-empty {
+  margin: 17px 0 0;
+  padding: 14px;
+  border: 1px dashed #c9d9ec;
+  border-radius: 13px;
+  color: #64718a;
+  background: #ffffff80;
+  font: 400 10.5px/1.45 "DM Sans", sans-serif;
+  text-align: center;
+}
+
+.admin-settings-activity-empty[hidden] {
+  display: none;
+}
+
+.admin-settings-activity-list {
+  display: grid;
+  max-height: 260px;
+  gap: 8px;
+  margin: 17px 0 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.admin-settings-activity-list:empty {
+  display: none;
+}
+
+.admin-settings-activity-list li {
+  display: grid;
+  padding: 10px 12px;
+  gap: 3px;
+  border: 1px solid #dfe9f5;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.admin-settings-activity-list strong {
+  color: #08265a;
+  font: 600 10.5px/1.35 "DM Sans", sans-serif;
+}
+
+.admin-settings-activity-list time {
+  color: #64718a;
+  font: 400 9px/1.3 "DM Sans", sans-serif;
+}
+
+.admin-settings-activity-list + .admin-settings-dialog-actions {
+  margin-top: 14px;
+}
+
+/* Keep the shared dock above the wallpaper on both screens. */
+.admin-settings-screen .admin-bottom-nav,
+.admin-security-screen .admin-bottom-nav {
+  z-index: 15;
+}
+
+/* Short phone screens scroll instead of clipping the password form. */
+@media (max-width: 599px) and (max-height: 900px) {
+  .admin-app-screen.admin-settings-screen,
+  .admin-app-screen.admin-security-screen {
+    padding-top: 46px;
+    padding-bottom: 112px;
+  }
+}
